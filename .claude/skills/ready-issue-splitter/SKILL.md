@@ -26,6 +26,7 @@ disable-model-invocation: true
 - 작업 구분: 일반 / 엄격
 - 이번에 하지 않는 것: …
 - 선행 · 짝 이슈: … / 일정: …
+- AI 사용: ready-issue-splitter
 ```
 
 마지막에 **순서표**(선행, 병렬로 할 수 있는 묶음), **파일 겹침표**, ❓ 목록. `gh issue create`는 실행하지 않는다.
