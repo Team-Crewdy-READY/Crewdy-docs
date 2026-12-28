@@ -313,36 +313,46 @@
 ```json
 {
   "types": [
-    { "part": 5, "type": "전치사", "solved": 10, "correct": 4, "accuracy": 40, "accuracyReason": null, "change": -10, "changeReason": null, "weak": true },
-    { "part": 5, "type": "시제", "solved": 3, "correct": 2, "accuracy": null, "accuracyReason": "INSUFFICIENT_SAMPLE", "change": null, "changeReason": "NOT_AVAILABLE", "weak": false }
+    { "part": 5, "type": "품사", "solved": 9, "correct": 7, "accuracy": 78, "accuracyReason": null, "change": -2, "changeReason": null, "weak": false },
+    { "part": 5, "type": "문장 구조", "solved": 9, "correct": 8, "accuracy": 89, "accuracyReason": null, "change": 9, "changeReason": null, "weak": false },
+    { "part": 5, "type": "시제", "solved": 20, "correct": 15, "accuracy": 75, "accuracyReason": null, "change": 35, "changeReason": null, "weak": false },
+    { "part": 5, "type": "준동사", "solved": 8, "correct": 7, "accuracy": 88, "accuracyReason": null, "change": 8, "changeReason": null, "weak": false },
+    { "part": 5, "type": "전치사", "solved": 12, "correct": 5, "accuracy": 42, "accuracyReason": null, "change": 2, "changeReason": null, "weak": true },
+    { "part": 5, "type": "접속사", "solved": 9, "correct": 4, "accuracy": 44, "accuracyReason": null, "change": -16, "changeReason": null, "weak": false },
+    { "part": 5, "type": "문맥 어휘", "solved": 8, "correct": 7, "accuracy": 88, "accuracyReason": null, "change": 8, "changeReason": null, "weak": false },
+    { "part": 5, "type": "관용 표현", "solved": 8, "correct": 7, "accuracy": 88, "accuracyReason": null, "change": 8, "changeReason": null, "weak": false }
   ],
   "minSolved": 5,
-  "initialDiagnosis": { "solved": 39, "required": 20 },
+  "initialDiagnosis": { "solved": 84, "required": 20 },
   "typeGroups": [
-    { "code": "TG01", "name": "품사·문장 구조", "solved": 12, "correct": 9, "accuracy": 75, "accuracyReason": null },
-    { "code": "TG02", "name": "동사·준동사", "solved": 3, "correct": 2, "accuracy": null, "accuracyReason": "INSUFFICIENT_SAMPLE" },
-    { "code": "TG03", "name": "전치사·접속사", "solved": 10, "correct": 4, "accuracy": 40, "accuracyReason": null },
-    { "code": "TG04", "name": "어휘·표현", "solved": 14, "correct": 11, "accuracy": 79, "accuracyReason": null }
+    { "code": "TG01", "name": "품사·문장 구조", "solved": 18, "correct": 15, "accuracy": 83, "accuracyReason": null },
+    { "code": "TG02", "name": "동사·준동사", "solved": 28, "correct": 22, "accuracy": 79, "accuracyReason": null },
+    { "code": "TG03", "name": "전치사·접속사", "solved": 21, "correct": 9, "accuracy": 43, "accuracyReason": null },
+    { "code": "TG04", "name": "어휘·표현", "solved": 16, "correct": 14, "accuracy": 88, "accuracyReason": null }
   ],
-  "levels": [ { "part": 5, "level": 3 } ],
-  "causes": [ { "cause": "TRAP", "count": 4 }, { "cause": "RUSHED", "count": 2 } ],
-  "solvedThisWeek": 34,
-  "correctThisWeek": 24,
+  "levels": [ { "part": 5, "level": 5 } ],
+  "causes": [ { "cause": "TRAP", "count": 10 }, { "cause": "UNKNOWN", "count": 6 }, { "cause": "RUSHED", "count": 2 }, { "cause": "VOCA", "count": 2 }, { "cause": "GRAMMAR", "count": 1 }, { "cause": "CONCEPT", "count": 1 } ],
+  "solvedThisWeek": 44,
+  "correctThisWeek": 33,
   "wrongThisWeek": 10,
-  "excludedThisWeek": 0,
-  "lastWeek": { "counted": 5, "target": 20, "achievementRate": 25 },
-  "studySecondsToday": 780,
-  "studySecondsThisWeek": 3120,
-  "studyDates": ["2027-01-11", "2027-01-12"],
+  "excludedThisWeek": 1,
+  "studySecondsToday": 0,
+  "studySecondsThisWeek": 1218,
+  "studyDates": ["2027-01-07", "2027-01-08", "2027-01-11", "2027-01-12"],
   "estimatedScore": { "status": "NOT_READY", "missing": ["LC", "PART6", "PART7"], "lc": null, "rc": null, "total": null }
 }
+```
+
+3문제만 푼 유형은 `types`에 이렇게 들어간다.
+
+```json
+{ "part": 5, "type": "시제", "solved": 3, "correct": 2, "accuracy": null, "accuracyReason": "INSUFFICIENT_SAMPLE", "change": null, "changeReason": "NOT_AVAILABLE", "weak": false }
 ```
 
 - `solved`와 `correct`는 최근 첫 풀이 20문제까지만 센다. `minSolved`보다 적게 푼 유형은 `accuracy`가 `null`이다.
 - `change`는 지난주가 끝났을 때의 정답률과 지금의 차이(%p)다. 비교할 수 없으면 `null`.
 - **값이 없는 이유:** `accuracy`가 `null`이면 `accuracyReason`은 `INSUFFICIENT_SAMPLE`(표본 부족)이고 화면은 "3/5문제 풀었어요"를 보인다. `change`가 `null`이면 `changeReason`은 `NOT_AVAILABLE`(미산정)이고 화면은 "아직 비교할 기록이 없어요"를 보인다. 값이 있으면 이유는 `null`이다 (기획안 5-3).
-- `solvedThisWeek`는 **푼 문제 수**이고 화면에는 "이번 주에 해결한 문제"로 보인다. `correctThisWeek`(맞힘), `wrongThisWeek`(틀림), `excludedThisWeek`(채점 제외)를 더하면 이 수와 같다. "모르겠어요"는 틀림에 넣는다. 채점 제외는 1개 이상일 때만 보인다 (D-042, D-043). 목표에 들어간 문제는 6장 `plan`의 `countedThisWeek`다.
-- `lastWeek`는 월요일 00:00에 확정한 지난주 실적이다: 목표 인정량, 이번 주 목표, 주간 달성률(%). 확정한 뒤에는 바뀌지 않는다. 실적이 없으면 `null`이고, 목표가 0이었으면 `achievementRate`만 `null`이다 (D-043, D-054). 화면에 보일지는 화면 담당이 정한다(제안).
+- `solvedThisWeek`는 **푼 문제 수**이고 화면에는 "이번 주에 해결한 문제"로 보인다. `correctThisWeek`(맞힘), `wrongThisWeek`(틀림), `excludedThisWeek`(채점 제외)를 더하면 이 수와 같다. "모르겠어요"는 틀림에 넣는다. 채점 제외는 1개 이상일 때만 보인다 (D-042, D-043). 목표에 들어간 문제와 지난주 실적은 6장 `plan`의 `countedThisWeek`와 `lastWeek`다.
 - `initialDiagnosis`는 첫 진단이다. `solved`는 지금까지의 첫 풀이 수(오늘의 학습, 자유 학습, 짧은 진단)이고, 숨긴 문제도 센다(제안). 이 수가 `required`보다 적으면 유형 묶음의 결과를 보이지 않는다.
 - `typeGroups`는 첫 결과의 유형 묶음 네 개이고 늘 모두 준다. `solved`와 `correct`는 `types`와 같은 풀이를 묶음별로 더한 값이고, `minSolved`보다 적으면 `accuracy`가 `null`이다. 화면은 "아직 확인 중"이라고 표시하고 "약한 유형"이라고 부르지 않는다 (D-045, D-058).
 - `causes`는 첫 풀이만 센다. 알 수 없는 원인을 학습자가 골랐으면 고른 원인으로 세고, 건너뛰었으면 `UNKNOWN`으로 센다. 숨긴 문제와 "모르겠어요"는 세지 않는다. 처음 붙은 원인은 그대로 두고 고른 값은 따로 저장한다.
@@ -465,12 +475,14 @@
   "countedThisWeek": 34,
   "targetThisWeek": 140,
   "achievementRate": 24,
+  "lastWeek": { "counted": 40, "target": 80, "achievementRate": 50 },
   "comment": { "status": "FALLBACK", "message": "이번 주는 전치사에 집중해요.", "tips": [] }
 }
 ```
 
 - `countedThisWeek`는 **목표 인정량**이다. 자유 학습과 짧은 진단을 넣지 않는다. 이 둘까지 센 푼 문제 수는 5장 `progress`의 `solvedThisWeek`다.
 - `targetThisWeek`는 이번 주 목표, `achievementRate`는 주간 달성률(%)이다. 목표가 0이면 `achievementRate`는 `null`(미산정)이다. 산식은 기획안 5-7에 있다.
+- `lastWeek`는 월요일 00:00에 확정한 지난주 실적이다: 목표 인정량, 그 주의 목표, 주간 달성률(%). 확정한 뒤에는 바뀌지 않는다. 가입한 주이거나 지난주에 계획이 없었으면 `null`이고, 목표가 0이었으면 `achievementRate`만 `null`이다 (D-043, D-054, 기획안 5-7). 화면에 보일지는 화면 담당이 정한다(제안).
 - `focusTypes`는 약한 유형(10문제부터) 최대 2개다. 비어 있으면 "여러 유형 고르게"라고 보인다.
 - `decidedBy`는 M1에서 항상 `RULE`이다. `AI`는 AI의 조정을 켠 뒤에만 나온다 (D-056). `chosenByLearner`가 `true`면 학습자가 직접 고른 하루 문제 수다.
 - `comment.status`의 뜻은 분석과 같고 `NONE`은 없다. M1은 계획에 AI를 부르지 않으므로 항상 `FALLBACK`이고 `message`는 정해진 문장이다. 점수가 오른다고 쓰지 않는다.
@@ -654,7 +666,7 @@
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
-| 2026-12-28 | 내 학습 현황에 맞힘·틀림·채점 제외, 값이 없는 이유, 지난주 실적을 더함 (D-043) | #34 |
+| 2026-12-28 | 내 학습 현황에 맞힘·틀림·채점 제외와 값이 없는 이유를, 학습 계획에 지난주 실적을 더함 (D-043). 현황의 예시 숫자를 한 학습자의 기록으로 맞춤 | #34 |
 | 2026-12-28 | 목표(바꾼 칸만 저장), AI 분석, 학습 계획을 고치고 내 학습 현황에 유형 묶음과 첫 진단을 더함. 푼 문제 다시 보기, 문제 오류 알리기, 8장 콘텐츠 관리자를 더함. 계획은 규칙으로 정하는 예시로 바꾸고(D-056) `solvedThisWeek`를 `countedThisWeek`로 바꿈 | #34 |
 | 2026-12-28 | 1장의 공통 규칙을 채움: 목록, 날짜, 값이 없을 때, 중복 요청, 오류마다 화면이 할 일, 예외 예시. `CSRF_INVALID`·`QUESTION_HIDDEN`·`REVIEW_ALREADY_DUE`·`FILE_TOO_LARGE`·`UNSUPPORTED_REQUEST`·`INTERNAL_ERROR`를 더함 | #34 |
 | 2026-12-24 | 반 코드를 없애고 이메일 확인·재설정·자유 학습 추가, `pickedBy`·`decidedBy`·`source` 추가(D-023~D-029), 분석 응답에 `lesson`·`wrongAnswerIds` 추가, 수정 기록 추가, 새 폴더 구조에 맞춤 | #10 |
