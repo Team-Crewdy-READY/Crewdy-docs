@@ -1,4 +1,4 @@
-# CodeRabbit 설정. AI 리뷰는 참고용이고 승인은 사람이 한다 (CONTRIBUTING 3장).
+# CodeRabbit 설정. CodeRabbit 리뷰는 참고용이고 승인으로 세지 않는다 (CONTRIBUTING 3장).
 language: "ko-KR"
 tone_instructions: "짧은 한국어 평서문. 근거 파일:줄과 기획안 장 번호·결정 번호(D-xxx)를 함께 적는다."
 early_access: false
