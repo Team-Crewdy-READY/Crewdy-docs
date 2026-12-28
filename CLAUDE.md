@@ -45,5 +45,5 @@
 
 - 사용자가 시킬 때만 커밋·push·PR을 한다. `develop`·`main`에 직접 커밋·push하지 않는다. force push 금지.
 - 작업 브랜치는 최신 `develop`에서 따고 PR도 `develop`으로 연다 (CONTRIBUTING 2장).
-- `main` 대상 PR은 사용자가 PR 번호를 지정해 지시하기 전에는 머지하지 않는다. PR 승인도 하지 않는다.
+- 머지는 사람이 직접 한다. AI는 머지하지 않는다. PR 승인은 `ready-pr-review` 4장의 조건이 모두 맞을 때만 한다 (D-068).
 - 커밋·PR 본문에 AI 공동 작성자 표기를 넣지 않는다 (pr-check가 막는다).
