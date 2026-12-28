@@ -7,7 +7,7 @@
 | 폴더 | 내용 |
 | --- | --- |
 | [docs](docs/README.md) | 문서 목차 |
-| [frontend](frontend) | React · TypeScript · Vite (스캐폴딩 전) |
+| [frontend](frontend) | React · TypeScript · Vite |
 | [backend](backend) | Java 21 · Spring Boot 4 · MySQL (스캐폴딩 전) |
 
 | 알고 싶은 것 | 문서 |
