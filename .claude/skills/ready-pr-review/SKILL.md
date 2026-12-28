@@ -9,7 +9,8 @@ description: PR을 머지 전에 점검한다. PR diff·본문·CI를 개발규�
 
 ## 1. 가져오기
 
-- PR이 있으면: `gh pr view <n> --json title,body,baseRefName,headRefName,headRefOid,isDraft,author,commits,files`로 **커밋(`headRefOid`)을 먼저 적고** 나서 diff를 읽는다 · `gh pr diff <n>` · `gh pr checks <n>` · `gh issue view <n>`
+- PR이 있으면: `gh pr view <n> --json title,body,baseRefName,headRefName,headRefOid,isDraft,author,commits,files,reviews,comments`로 **커밋(`headRefOid`)을 먼저 적고** 나서 diff를 읽는다 · `gh pr diff <n>` · `gh pr checks <n>` · `gh issue view <n>`
+- 코드 줄에 단 댓글은 위 명령에 나오지 않는다. `gh api --paginate "repos/{owner}/{repo}/pulls/<n>/comments"`로 따로 읽는다.
 - PR 전이면: `git fetch origin` · `git diff origin/develop...HEAD`
 - 열린 결정: `gh issue list --label decision --state open`
 
@@ -59,12 +60,15 @@ description: PR을 머지 전에 점검한다. PR diff·본문·CI를 개발규�
 - base가 `develop`이고 Draft가 아니다.
 - PR 작성자와 커밋 작성자에 지금 로그인한 계정(`gh api user --jq .login`)이 없다.
 - blocker와 major가 0이다.
+- **풀리지 않은 변경 요청과 답하지 않은 팀원 댓글이 없다.** 리뷰, PR 댓글, 코드 줄 댓글을 모두 본다.
+  - 변경 요청은 그 팀원이 나중에 승인했거나 요청이 취소(`DISMISSED`)돼야 풀린 것이다. 작성자의 답이나 새 커밋만으로는 풀리지 않는다.
+  - 고쳐 달라는 댓글은 최신 커밋에 반영됐거나, 반영하지 않는 까닭에 그 팀원이 동의해야 한다. 질문은 답이 있어야 한다. 애매하면 답하지 않은 것으로 본다.
 - 필수 검사 `docs`·`frontend`·`backend`·`pr-check` 네 개가 **모두 있고 모두 통과**했다. 하나라도 없거나 `gh pr checks`의 상태가 `pass`가 아니면(도는 중, `skipping` 포함) 아니다. 다른 검사에 ❌가 있어도 아니다.
 - **엄격 대상이 아니다.** 본문의 「작업 구분」이 아니라 바뀐 파일과 내용으로 판단한다 ([ai-rules](../../rules/ai-rules.md)). 권한·정답 노출·개인정보·AI에 보내는 값·승인 규칙을 **정하는 문서**를 고친 것도 엄격이다. 애매하면 엄격이다.
 
 **올리는 방법**
 
-1. 올리기 직전에 `headRefOid`를 다시 조회해 1장에서 적은 커밋과 비교한다. 에이전트가 점검했으면 에이전트가 적은 "점검한 커밋"과 비교한다. 다르거나 모르면 올리지 않고 새 커밋을 다시 점검한다.
+1. 올리기 직전에 `headRefOid`를 다시 조회해 1장에서 적은 커밋과 비교한다. 에이전트가 점검했으면 에이전트가 적은 "점검한 커밋"과 비교한다. 다르거나 모르면 올리지 않고 새 커밋을 다시 점검한다. 리뷰와 댓글도 이때 다시 읽어 그사이 새로 달린 것이 있는지 본다.
 2. 승인: `gh pr review <n> --approve --body-file <파일>`. 본문 첫 줄은 `AI 자동 승인 (커밋 <짧은 SHA>)`.
 3. 코멘트만: `gh pr review <n> --comment --body-file <파일>`. 승인하지 않은 이유를 한 줄 적는다.
 4. 쓴 스킬·에이전트 이름은 코멘트에 적지 않는다. 공개 레포이므로 2장 표의 1번(D-010)을 코멘트에도 지킨다.
