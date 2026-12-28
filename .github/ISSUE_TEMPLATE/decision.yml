@@ -28,3 +28,11 @@ body:
     id: deadline
     attributes:
       label: 언제까지 정해야 하나
+  - type: input
+    id: ai
+    attributes:
+      label: AI 사용
+      description: 이 이슈를 쓰는 데 쓴 AI 도구·스킬·에이전트 이름. 안 썼으면 「없음」
+      placeholder: "ready-issue-splitter"
+    validations:
+      required: true
