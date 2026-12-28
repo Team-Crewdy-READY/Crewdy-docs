@@ -168,6 +168,39 @@
 { "code": "INTERNAL_ERROR", "message": "잠시 뒤 다시 시도해 주세요.", "fields": [] }
 ```
 
+### 1-8. API별 권한
+
+누가 어떤 API를 쓸 수 있는지는 이 표가 원본이다. 행위별 권한과 남길 기록은 [업무분석_백오피스](../02-planning/업무분석_백오피스.md) 2장에 있다. O는 쓸 수 있음, 숫자는 받는 상태다.
+
+| API | 로그인 안 함 | 학습자 | 콘텐츠 관리자 | 운영 관리자 | 404가 나는 때 |
+| --- | --- | --- | --- | --- | --- |
+| `POST /api/auth/email-codes` · `signup` · `login` · `password-resets`, `PUT /api/auth/password-resets` | O | O | O | O | - |
+| `POST /api/auth/logout`, `GET /api/me`, `PUT /api/me/password` | 401 | O | O | O | - |
+| `PUT /api/me/goal` · `ai-consent` | 401 | O | 403 | 403 | - |
+| `GET /api/me/plan` · `progress` · `analysis` | 401 | 본인 것 | 403 | 403 | - |
+| `POST /api/study/today` · `free` · `short-diagnosis` | 401 | 본인 것 | 403 | 403 | - |
+| `POST /api/study/items/{itemId}/answer` | 401 | 본인 것 | 403 | 403 | 없거나 남의 세트 문제 |
+| `GET /api/answers` | 401 | 본인 것 | 403 | 403 | - |
+| `GET /api/answers/{answerId}`, `PUT /api/answers/{answerId}/cause`, `POST /api/answers/{answerId}/report` | 401 | 본인 것 | 403 | 403 | 없거나 남의 풀이 |
+| `GET /api/reviews` · `reviews/today` | 401 | 본인 것 | 403 | 403 | - |
+| `POST /api/reviews/{reviewId}/answer` · `early-practice` | 401 | 본인 것 | 403 | 403 | 없거나 남의 복습 |
+| `GET /api/words`, `POST /api/words/today` | 401 | 본인 것 | 403 | 403 | - |
+| `POST /api/words/items/{itemId}/answer` | 401 | 본인 것 | 403 | 403 | 없거나 남의 테스트 문제 |
+| `GET /api/lessons/today` | 401 | O | 403 | 403 | - |
+| `GET /api/lessons/{lessonId}` | 401 | O | 403 | 403 | 없거나 숨긴 자료 |
+| `GET /api/admin/questions` · `question-stock` · `words` · `lessons` · `question-reports` | 401 | 403 | O | 403 | - |
+| `POST /api/admin/questions/import` · `words/import` · `lessons/import` | 401 | 403 | O | 403 | - |
+| `GET /api/admin/questions/{questionId}`, `PATCH /api/admin/questions/{questionId}`, `PUT /api/admin/questions/{questionId}/explanation` · `replacement` | 401 | 403 | O | 403 | 없는 번호 |
+| `PATCH /api/admin/words/{wordId}` · `lessons/{lessonId}`, `POST /api/admin/question-reports/{questionId}/close` | 401 | 403 | O | 403 | 없는 번호 |
+
+- **로그인 안 함의 401은 `UNAUTHENTICATED`, 역할이 다를 때의 403은 `FORBIDDEN`이다.** 로그인에 실패한 401은 `LOGIN_FAILED`로 따로 있다.
+- 역할을 먼저 보고 그다음에 있는지와 본인 것인지를 본다(1-6). 그래서 관리자가 학습자의 번호를 넣어도 404가 아니라 403이다. 있는 번호인지 드러나지 않는다.
+- 남의 것은 403이 아니라 404다. 없는 번호와 응답이 같다.
+- `GET`이 아닌 요청은 CSRF 토큰이 없으면 이 표보다 먼저 403 `CSRF_INVALID`다. 표의 401은 토큰이 맞을 때다. 로그인하지 않고 쓰는 가입과 로그인도 토큰이 있어야 한다.
+- 역할은 요청마다 지금 값을 본다. 권한을 바꾸면 그 계정의 세션도 끊는다(이벤트스토밍 EV-O3). 그래서 다음 요청은 401이고, 다시 로그인하면 새 역할로 본다.
+- **만들었는데 이 표에 없는 API는 막는다.** 로그인하지 않으면 401, 로그인했으면 어느 역할이든 403이다. 새 API를 만들면 이 표에 먼저 더한다. 로그인한 사람이 없는 주소를 부르면 404, 메서드가 틀리면 405다(1-6).
+- 운영 관리자만 쓰는 API는 M1에 없다. M2에 정하면 콘텐츠 관리자와 학습자는 403이다.
+
 ## 2. 가입·로그인
 
 `POST /api/auth/email-codes` → 204. 요청은 `{ "email": "…" }`. 이미 가입한 이메일이어도 응답은 같다.
@@ -663,9 +696,9 @@
 | `GET /api/admin/questions` | 문제 목록 | M0 | 400 | FR-CNT-004 |
 | `GET /api/admin/questions/{questionId}` | 문제 하나와 정답, 해설 | M0 | 404 | FR-CNT-004 |
 | `PATCH /api/admin/questions/{questionId}` | 숨기기, 다시 공개 | M0 | 400, 404, 409 `INVALID_QUESTION_STATUS` | FR-CNT-004 |
-| `GET /api/admin/question-stock` | 안 푼 문제 수 | M0 | - | 새 기능 (B-09) |
-| `PUT /api/admin/questions/{questionId}/explanation` | 해설 고치기 | M1 | 400, 404, 409 `INVALID_QUESTION_STATUS` | 새 기능 (B-04) |
-| `PUT /api/admin/questions/{questionId}/replacement` | 고친 문제로 바꾸기 | M1 | 400, 404, 409 `INVALID_QUESTION_STATUS` | 새 기능 (B-05) |
+| `GET /api/admin/question-stock` | 안 푼 문제 수 | M0 | - | FR-CNT-009 |
+| `PUT /api/admin/questions/{questionId}/explanation` | 해설 고치기 | M1 | 400, 404, 409 `INVALID_QUESTION_STATUS` | FR-CNT-007 |
+| `PUT /api/admin/questions/{questionId}/replacement` | 고친 문제로 바꾸기 | M1 | 400, 404, 409 `INVALID_QUESTION_STATUS` | FR-CNT-008 |
 | `POST /api/admin/questions/import` · `words/import` · `lessons/import` | 파일 등록 | M1 | 400, 413 `FILE_TOO_LARGE` | FR-CNT-001~003 |
 | `GET /api/admin/words` · `lessons` | 어휘, 개념 자료 목록 | M1 | 400 | FR-CNT-002, 003 |
 | `PATCH /api/admin/words/{wordId}` · `lessons/{lessonId}` | 어휘, 개념 자료 숨기기와 다시 공개 | M1 | 400, 404, 409 `INVALID_QUESTION_STATUS` | FR-CNT-002, 003 |
@@ -731,6 +764,7 @@
 - `status`는 `HIDDEN`(숨기기) 또는 `PUBLISHED`(다시 공개). 이미 그 상태면 409이고 기록을 남기지 않는다.
 - `reasonCode`는 숨길 때 꼭 넣는다: `WRONG_ANSWER`(정답 오류) `WRONG_CONTENT`(그 밖의 내용 오류) `RIGHTS`(권리 확인) `OTHER`. 다시 공개할 때는 넣지 않는다. `reason`은 둘 다 꼭 넣고 200자까지다.
 - 고친 문제로 바꾼 옛 문제는 다시 공개할 수 없다(409). 같은 문제가 두 번 나오기 때문이다.
+- 허락 상태가 "허용"이 아닌 문제도 다시 공개할 수 없다(409). 화면은 이런 문제에 [다시 공개]를 보이지 않는다. 권리 때문에 숨긴 문제가 이유만 적으면 다시 나오는 일을 막는다.
 - 숨기면 새 세트와 복습에서 바로 빠진다. 푼 기록은 남는다 (D-042). 화면은 확인창을 먼저 보인다.
 
 ### 8-2. 안 푼 문제 수
@@ -778,19 +812,19 @@
 { "fileName": "fake-questions.csv", "importedCount": 100, "importedAt": "2027-01-13T10:20:00+09:00" }
 ```
 
-- 칸은 기획안 6장과 같고, 거기서 이름을 정하지 않은 칸은 이렇게 받는다. 보기별 오답 이유는 `reason_a`~`reason_d`(정답 보기는 비움), 제공처는 `provider`, 허락 상태는 `permission_status`로 받는다. 이 둘은 자료마다 저장하므로(D-052) 어휘와 개념 자료에도 꼭 있어야 한다. `permission_status`는 `확인 전` `허용` `중지`이고 **`허용`이 아닌 줄이 있으면 등록을 거절한다.**
+- 칸은 기획안 6장과 같다. 제공처와 허락 상태는 자료마다 저장한다(D-052).
 - 한 줄이라도 틀리면 하나도 저장하지 않고 400으로 틀린 줄을 모두 준다. 줄의 모양은 1장의 예시와 같다.
 - 등록하면 바로 공개된다(D-041). 다음에 만드는 세트부터 나온다. 내용이 모두 같은 파일을 다시 올리면 처음 결과를 준다.
 
 `GET /api/admin/words?status=PUBLISHED&page=0&size=20` → 200. 최근에 등록한 것부터다.
 
 ```json
-{ "items": [ { "wordId": 501, "word": "postpone", "meaning": "미루다", "example": "They postponed the meeting.", "exampleMeaning": "그들은 회의를 미뤘다.", "level": 2, "status": "PUBLISHED" } ], "page": 0, "hasNext": false }
+{ "items": [ { "wordId": 501, "word": "postpone", "meaning": "미루다", "example": "They postponed the meeting.", "exampleMeaning": "그들은 회의를 미뤘다.", "level": 2, "status": "PUBLISHED", "permissionStatus": "ALLOWED" } ], "page": 0, "hasNext": false }
 ```
 
-`GET /api/admin/lessons`도 같고 `items`는 `lessonId` `part` `type` `title` `body` `status`다.
+`GET /api/admin/lessons`도 같고 `items`는 `lessonId` `part` `type` `title` `body` `status` `permissionStatus`다.
 
-`PATCH /api/admin/words/{wordId}`와 `PATCH /api/admin/lessons/{lessonId}` → 200. 요청은 `{ "status": "HIDDEN", "reason": "뜻이 틀림" }`이고 응답은 목록의 하나와 같다. `reason`은 꼭 넣는다. 이미 그 상태면 409다. 고치는 화면은 M2다.
+`PATCH /api/admin/words/{wordId}`와 `PATCH /api/admin/lessons/{lessonId}` → 200. 요청은 `{ "status": "HIDDEN", "reason": "뜻이 틀림" }`이고 응답은 목록의 하나와 같다. `reason`은 꼭 넣는다. 이미 그 상태이거나, 허락 상태가 "허용"이 아닌 것을 다시 공개하면 409다. 고치는 화면은 M2다.
 
 ### 8-5. 문제 오류 처리
 
@@ -818,13 +852,14 @@
 
 ## 9. 아직 정하지 않은 것
 
-- 비밀번호 변경, 운영 관리자(M2), 실제 성적 입력, 음원·지문 묶음의 값. 맡은 사람이 구현을 시작할 때 이 문서에 더한다.
-- 이 문서의 CSRF 쿠키 방식, 405·413·415와 필터에서 난 오류도 1-6의 모양으로 나오는지는 스캐폴딩 때 실제로 되는지 확인한다.
+- 비밀번호 변경, 탈퇴, 운영 관리자(M2), 실제 성적 입력, 음원·지문 묶음의 값. 맡은 사람이 구현을 시작할 때 이 문서에 더한다.
+- 이 문서의 CSRF 쿠키 방식, 405·413·415와 필터에서 난 오류도 1-6의 모양으로 나오는지, 없는 주소와 표에 없는 API가 1-8대로 나뉘는지는 스캐폴딩 때 실제로 되는지 확인한다.
 
 ## 수정 기록
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-28 | 1-8에 API별 권한표(허용, 401·403·404)를 더함. 허락 상태가 "허용"이 아닌 자료는 다시 공개하지 못하게 하고, 콘텐츠 관리자 API에 요구 번호(FR-CNT-007~009)를 적음. 파일의 칸은 기획안 6장을 가리킴 | #34 |
 | 2026-12-28 | 내 학습 현황에 맞힘·틀림·채점 제외와 값이 없는 이유를, 학습 계획에 지난주 실적을 더함 (D-043). 현황의 예시 숫자를 한 학습자의 기록으로 맞춤 | #34 |
 | 2026-12-28 | 목표(바꾼 칸만 저장), AI 분석, 학습 계획을 고치고 내 학습 현황에 유형 묶음과 첫 진단을 더함. 푼 문제 다시 보기, 문제 오류 알리기, 8장 콘텐츠 관리자를 더함. 계획은 규칙으로 정하는 예시로 바꾸고(D-056) `solvedThisWeek`를 `countedThisWeek`로 바꿈 | #34 |
 | 2026-12-28 | 3·4장을 고치고 7장 어휘를 더함: "모르겠어요", 원인 고르기, 짧은 진단, 오늘 복습 5개와 나머지, 미리 풀기, 보기별 오답 이유, 숨긴 문제. `weakTypes`를 `typeReasons`로 바꾸고 `pickedBy`의 예시를 규칙에 맞춤. 짧은 진단과 오늘 복습에 D-064, D-065 반영 | #34 |
