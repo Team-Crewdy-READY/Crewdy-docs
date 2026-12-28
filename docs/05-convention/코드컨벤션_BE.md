@@ -22,7 +22,7 @@ com.ready.toeic.learning
 | 도메인 | 부를 수 있는 도메인 |
 | --- | --- |
 | `account` | — |
-| `content` | `ai` (② 유사 문제 초안) |
+| `content` | `ai` (M2 유사 문제 초안) |
 | `ai` | — |
 | `learning` | `account`, `content`, `ai` |
 | `global` | — |
@@ -48,4 +48,5 @@ com.ready.toeic.learning
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-28 | 단계 표기를 M2로 바꿈 | #19 |
 | 2026-12-24 | 처음 작성 (팀 노션 양식에 맞춤), 방향 결정(D-023~D-034) 반영 | #10 |
