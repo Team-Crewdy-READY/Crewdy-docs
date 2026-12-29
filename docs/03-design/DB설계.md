@@ -122,45 +122,47 @@ erDiagram
 
 ### 1-4. 엔티티의 뜻과 주인
 
-**주인**은 그 데이터를 쓰는 하나뿐인 책임이다. 다른 책임은 주인이 공개한 값만 읽는다 (D-037). "지금 표"는 2장에 이미 있는 이름이다.
+**주인**은 그 데이터를 쓰는 하나뿐인 책임이다. 다른 책임은 주인이 공개한 값만 읽는다 (D-037). "지금 표"는 3장에 이미 있는 이름이고, ❓였던 곳의 표 이름은 [2장](#2-논리-erd)에서 정했다 (제안).
 
 | 엔티티 | 뜻 | 주인 | 지금 표 |
 | --- | --- | --- | --- |
 | 계정 | 로그인하는 사람 하나. 역할 하나와 동의 상태를 가진다 | 회원·목표 | `account` |
 | 인증번호 | 메일 주소를 확인하는 번호 | 회원·목표 | `email_code` |
 | 학습 목표 | 목표 점수, 시험일, 직접 고른 하루 문제 수 | 회원·목표 | `learning_goal` |
-| 권한 기록 | 누구의 권한을 누가, 언제, 왜 바꿨는지. 3년 보관 (D-049) | ❓ | 없음 |
-| 조회 기록 | 운영 관리자가 어느 계정을 찾아봤는지. 1년 보관 (D-049) | ❓ | 없음 |
-| 탈퇴 처리 기록 | 탈퇴를 처리한 사람과 날짜만 남긴다. 누가 탈퇴했는지는 남기지 않는다 (제안) | ❓ | 없음. 보관 기간도 ❓ |
-| 유형 | 문제를 나누는 세부 유형. M1 Part 5의 유형은 묶음 하나에만 든다 (D-058) | 콘텐츠 (제안) | 없음. 저장할 곳 ❓ |
-| 유형 묶음 | 세부 유형을 합친 네 개의 큰 분류. 임시 기준 (D-058) | 콘텐츠 (제안) | 없음. 저장할 곳 ❓ |
-| 등록 파일 | 한 번에 올린 자료. **내용이 같은지 비교할 값과 처음 등록 결과**를 함께 기억해, 같은 파일을 다시 올리면 처음 결과를 준다 (D-052) | 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 등록 파일. 표 이름 ❓ |
+| 권한 기록 | 누구의 권한을 누가, 언제, 왜 바꿨는지. 3년 보관 (D-049) | ❓ 계정 운영 (제안) | `role_change_log` (제안) |
+| 조회 기록 | 운영 관리자가 어느 계정을 찾아봤는지. 1년 보관 (D-049) | ❓ 계정 운영 (제안) | `account_view_log` (제안) |
+| 탈퇴 처리 기록 | 탈퇴를 처리한 사람과 날짜만 남긴다. 누가 탈퇴했는지는 남기지 않는다 (제안) | ❓ 계정 운영 (제안) | `withdrawal_log` (제안). 보관 기간 ❓ |
+| 유형 | 문제를 나누는 세부 유형. M1 Part 5의 유형은 묶음 하나에만 든다 (D-058) | 콘텐츠 (제안) | `question_type` (제안). 표로 둘지 ❓ |
+| 유형 묶음 | 세부 유형을 합친 네 개의 큰 분류. 임시 기준 (D-058) | 콘텐츠 (제안) | `type_group` (제안). 표로 둘지 ❓ |
+| 등록 파일 | 한 번에 올린 자료. **내용이 같은지 비교할 값과 처음 등록 결과**를 함께 기억해, 같은 파일을 다시 올리면 처음 결과를 준다 (D-052) | 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 등록 파일 → `import_file` (제안) |
 | 문제 | 문장, 보기, 정답, 해설. 지우지 않고 숨긴다 | 콘텐츠 | `question`, `question_choice` |
 | 이어진 문제 | 정답이 틀린 옛 문제와 고친 새 문제의 관계 (D-042) | ❓ 콘텐츠 (제안) | `question`의 이어진 새 문제 |
 | 지문 묶음 (M2) | 지문이나 음원 하나를 함께 쓰는 문제들 | 콘텐츠 | `question_group`, `passage`, `media` |
 | 단어 · 개념 자료 | 외울 단어 · 유형을 설명하는 글 | 콘텐츠 | `word` · `lesson` |
-| 고친 이력 | 공개한 문제의 해설과 해석을 누가, 언제, 왜 고쳤는지 | ❓ 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 고친 이력. 표 이름 ❓ |
-| 콘텐츠 작업 기록 | 문제, 단어, 개념 자료를 누가, 언제, 왜 숨기거나 다시 공개했는지 | ❓ 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 콘텐츠 작업 기록. 표 이름 ❓ |
-| 문제 오류 알리기 | 학습자가 알린 오류와 그 처리 결과 (D-041) | ❓ | [D02](../02-planning/domains/D02_콘텐츠.md)의 문제 오류. 표 이름 ❓ |
+| 고친 이력 | 공개한 문제의 해설과 해석을 누가, 언제, 왜 고쳤는지 | ❓ 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 고친 이력 → `question_edit_log` (제안) |
+| 콘텐츠 작업 기록 | 문제, 단어, 개념 자료를 누가, 언제, 왜 숨기거나 다시 공개했는지 | ❓ 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 콘텐츠 작업 기록 → `content_status_log` (제안) |
+| 문제 오류 알리기 | 학습자가 알린 오류와 그 처리 결과 (D-041) | ❓ 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 문제 오류 → `question_report` (제안) |
 | 학습 세트 | 한 번에 내는 문제들. **오늘의 학습, 자유 학습, 짧은 진단**의 세 종류. 고른 이유도 함께 남긴다 | 세트·풀이·복습 | `study_set`. 짧은 진단은 고른 방법 `DIAGNOSIS`로 구분한다 |
 | 세트 문제 | 세트에 담긴 문제 하나 | 세트·풀이·복습 | `study_item` |
 | 첫 풀이 | 처음 낸 답과 결과, 푼 시간, 틀린 원인. 고치지 않는다 | 세트·풀이·복습 | `answer` |
-| 고른 원인 | 틀린 원인이 "알 수 없음"일 때 학습자가 고른 원인. 첫 풀이마다 하나까지다. 처음 붙은 원인은 그대로 두고, 원인별 수는 고른 것으로 센다. 건너뛰면 남기지 않는다 (D-047) | 세트·풀이·복습 | 없음. 저장할 곳 ❓ |
+| 고른 원인 | 틀린 원인이 "알 수 없음"일 때 학습자가 고른 원인. 첫 풀이마다 하나까지다. 처음 붙은 원인은 그대로 두고, 원인별 수는 고른 것으로 센다. 건너뛰면 남기지 않는다 (D-047) | 세트·풀이·복습 | `answer_cause` (제안) |
 | 수준 | 파트마다 1~5 | 세트·풀이·복습 | `learner_level` |
 | 오답 복습 | 틀린 문제의 복습 단계와 다음 복습일 | 세트·풀이·복습 | `review` |
-| 오늘 복습 | 그날 내기로 고른 오답 복습. 복습 이행률의 "그날 낸 수"가 된다 (D-065) | 세트·풀이·복습 | 없음. 저장할 곳 ❓ |
+| 오늘 복습 | 그날 내기로 고른 오답 복습. 복습 이행률의 "그날 낸 수"가 된다 (D-065) | 세트·풀이·복습 | `today_review` (제안) |
 | 복습 풀이 | 복습일이 되어 푼 답 | 세트·풀이·복습 | `review_answer` |
-| 미리 풀기 | 복습일 전에 푼 기록. 학습 시간에만 넣고 복습 단계를 바꾸지 않는다 (D-057). 두 번 온 요청은 **복습과 `attemptId`**로 가려내며, 이 둘이 같은 기록은 하나뿐이다 | 세트·풀이·복습 | 없음. 저장할 곳 ❓ |
+| 미리 풀기 | 복습일 전에 푼 기록. 학습 시간에만 넣고 복습 단계를 바꾸지 않는다 (D-057). 두 번 온 요청은 **복습과 `attemptId`**로 가려내며, 이 둘이 같은 기록은 하나뿐이다 | 세트·풀이·복습 | `early_practice` (제안) |
 | 어휘 테스트 · 문항 | 하루의 단어들과 단어마다 낸 답 | 세트·풀이·복습 | `word_set` · `word_item` |
 | 단어 복습 | 단어의 복습 단계와 다음 복습일 | 세트·풀이·복습 | `word_review` |
 | 공식 성적 (M2) | 동의한 학습자가 넣는 실제 점수 | 세트·풀이·복습 ❓ | `official_score` |
 | 이번 주 계획 | 이번 주의 하루 문제 수와 집중할 유형. 규칙으로 계산한 값만 담는다 | 추천·계획 | `study_plan` |
-| 확정한 주간 실적 | 월요일 00:00에 확정한 지난주의 목표 인정량과 이번 주 목표 (D-043, D-054) | ❓ 추천·계획 (제안) | `weekly_result` (제안) |
+| 확정한 주간 실적 | 월요일 00:00에 확정한 지난주의 목표 인정량과 이번 주 목표 (D-043, D-054) | 추천·계획 (D03 책임 표) | `weekly_result` (제안) |
 | AI 결과 | 분석 글과 구성안, 쓰지 못한 이유 | AI 분석 | `ai_report` |
 
 **저장하지 않고 계산하는 것:** 정답률, 약한 유형, 푼 문제 수, 목표 인정량, 이번 주 달성률, 학습 시간, 복습 이행률. 첫 풀이, 고른 원인, 오늘 복습, 복습 풀이, 미리 풀기, 어휘 테스트, 세트, 계획이 있으면 다시 계산할 수 있다. 지금 남길 곳이 없는 값은 1-5에 적었다. 그래서 집계·현황은 주인인 데이터가 없다.
 
 ### 1-5. 논리 ERD 전에 정할 것
+
+> 무엇으로 정했는지는 [2-1](#2-1-1-5에서-정한-것)에 있다.
 
 | ❓ | 정하지 않으면 | 누구와 |
 | --- | --- | --- |
@@ -174,18 +176,147 @@ erDiagram
 | 탈퇴할 때 권한 기록을 지울지 | 탈퇴와 보관 기간이 부딪친다 | 회원·목표, 계정 운영 |
 | 지문 묶음의 고르던 답(D-047, M2)과 파일럿 지표의 주 1회 합계(PRD)를 저장할 곳과 주인 | M2와 파일럿을 시작할 때 표를 다시 고친다 | 세트·풀이·복습, 집계·현황 |
 
-## 2. 테이블 정의
+## 2. 논리 ERD
+
+> 🟡 1장의 엔티티를 표로 옮겼다. 칸과 UNIQUE는 D01~D04의 「테이블」 표를 따르고, 거기 없는 표와 칸은 **(제안)**이다. 칸 이름은 `snake_case`이고(코드컨벤션_BE), 데이터 타입, 길이, 인덱스, `ON DELETE`는 첫 마이그레이션 때 정한다 (3장). **M2 표(`question_group`, `passage`, `media`, `official_score`)는 넣지 않았다.** `question`의 묶음 칸만 남긴다.
+
+### 2-1. 1-5에서 정한 것
+
+| # | 질문 (1-5) | 이렇게 둔다 | 근거 | 확인할 사람 |
+| --- | --- | --- | --- | --- |
+| 1 | 미리 풀기, 고른 원인, 오늘 복습을 담을 곳 | **새 표 셋** `early_practice`, `answer_cause`, `today_review` (제안) | 첫 풀이는 고치지 않으므로 `answer`에 칸을 더해 나중에 채울 수 없다 (D-009). `review_answer`는 (복습, 회차) UNIQUE인데 미리 풀기는 회차를 바꾸지 않아 여러 번 담을 수 없다 (D-057). 오늘 복습은 하루에 여러 줄이다 (D-065) | 세트·풀이·복습 |
+| 2 | AI의 구성과 견줄 규칙의 구성 | 새 표 없음. 규칙의 구성은 `study_set.pick_reason`(추천 이유), AI의 구성은 `ai_report.result_json` | D03 「오늘 세트의 문제 고르기」, D04 「규칙과 견주는 방법」에 이미 적혀 있다 | 추천·계획, AI 분석 |
+| 3 | 확정한 주간 실적의 주인과 저장 | 추천·계획이 `weekly_result`에 쓴다 | D03 「책임」 표, D-043 (지난주 달성률은 저장한다) | 추천·계획, 집계·현황 |
+| 4 | 유형과 유형 묶음을 표로 둘지 | ❓ **표로 두자** `question_type`, `type_group` (제안) | 순서를 칸(`sort_order`)으로 두고, 문제와 개념 자료가 외래키로 가리켜 없는 유형을 DB가 막는다. 묶음은 임시 기준이라(D-058) 바꾸기 쉬워야 한다 | 콘텐츠 |
+| 5 | 단어의 여러 뜻과 예문 | ❓ 그대로 둔다. `word`는 뜻 하나다 | 뜻마다 줄을 나누면 어휘 테스트의 보기가 어느 뜻인지도 정해야 한다 | 콘텐츠 |
+| 6 | 기록을 한곳에 둘지, 기록의 주인 | **나눈다** (제안): 고친 이력, 콘텐츠 작업 기록, 권한 기록, 조회 기록, 탈퇴 처리 기록이 표 하나씩. ❓ 권한·조회·탈퇴 처리 기록의 주인은 계정 운영 (제안) | 보관 기간(3년, 1년, ❓)과 칸이 다르다 (D-049, D02). 운영 관리자가 계정·권한·탈퇴를 다룬다 (D-049) | 콘텐츠, 계정 운영, 회원·목표 |
+| 7 | 문제 오류 알리기의 주인 | ❓ 콘텐츠 (제안). 학습은 콘텐츠의 공개 UseCase로 접수만 부탁한다 | 표와 처리 API가 D02에 있고, 의존은 학습 → 콘텐츠 한쪽뿐이다 (D-038) | 콘텐츠, 세트·풀이·복습 |
+| 8 | 탈퇴할 때 권한 기록을 지울지 | ❓ 그대로. 그래서 권한 기록과 조회 기록의 **대상 계정에 외래키를 걸지** 정하지 않았다. 지우지 않기로 하면 번호만 남긴다 | 기획안 8장(지운다)과 D-049(3년)가 부딪친다 | 회원·목표, 계정 운영 |
+| 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | ❓ 그대로. M2 표와 함께 이번에는 빼 둔다 | M2, 파일럿 | 세트·풀이·복습, 집계·현황 |
+
+### 2-2. 관계 그림
+
+모든 표는 `id`가 기본키다. `answer_cause`만 `answer_id`가 기본키다. 선 이름은 외래키 칸이다. 한 사람(`*_by`) 칸은 관리자 계정을 가리키고, 그림이 복잡해지지 않게 선을 그리지 않았다.
+
+```mermaid
+erDiagram
+  account ||--o| learning_goal : account_id
+  account ||--o{ role_change_log : "target_account_id ❓"
+  account ||--o{ account_view_log : "target_account_id ❓"
+  type_group |o--o{ question_type : type_group_id
+  question_type ||--o{ question : type_id
+  question_type ||--o{ lesson : type_id
+  import_file |o--o{ question : import_file_id
+  import_file |o--o{ word : import_file_id
+  import_file |o--o{ lesson : import_file_id
+  question ||--|{ question_choice : question_id
+  question |o--o| question : replaced_by_id
+  question ||--o{ question_edit_log : question_id
+  question |o--o{ content_status_log : question_id
+  word |o--o{ content_status_log : word_id
+  lesson |o--o{ content_status_log : lesson_id
+  question ||--o{ question_report : question_id
+  account |o--o{ question_report : reporter_account_id
+```
+
+```mermaid
+erDiagram
+  account ||--o{ learner_level : account_id
+  account ||--o{ study_set : account_id
+  study_set ||--o{ study_item : study_set_id
+  question ||--o{ study_item : question_id
+  study_item ||--o| answer : study_item_id
+  answer ||--o| answer_cause : answer_id
+  account ||--o{ review : account_id
+  question ||--o{ review : question_id
+  study_set ||--o{ today_review : study_set_id
+  review ||--o{ today_review : review_id
+  review ||--o{ review_answer : review_id
+  review ||--o{ early_practice : review_id
+  account ||--o{ word_set : account_id
+  word_set ||--|{ word_item : word_set_id
+  word ||--o{ word_item : word_id
+  account ||--o{ word_review : account_id
+  word ||--o{ word_review : word_id
+  account ||--o{ study_plan : account_id
+  account ||--o{ weekly_result : account_id
+  account ||--o{ ai_report : account_id
+```
+
+- `answer`와 `review`는 외래키로 잇지 않고 (계정, 문제)로 만난다. 고친 문제로 넘어간 복습은 새 문제의 첫 풀이가 없어 만나지 않는다 (D-065, D-067).
+- `ai_report.target_id`는 종류에 따라 `study_set`이나 `study_plan`을 가리켜 외래키를 걸지 않는다 (D04).
+- `today_review`는 그날의 오늘 세트(`seq` 0)를 가리킨다. 오늘 세트는 하루 하나라 (세트, 복습) UNIQUE가 "한 복습은 하루에 한 번"을 지킨다.
+- 학습자가 탈퇴하면 그 계정의 학습 표는 함께 지운다 (기획안 8장). `question_report.reporter_account_id`만 비운다 (D02).
+
+### 2-3. 표마다 칸과 키
+
+FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸 모두 제안이다. 칸의 뜻은 도메인 문서의 「테이블」 표에 있다. 영어 칸 이름은 여기서 처음 붙였고 (제안), 합의하면 도메인 문서도 같이 고친다.
+
+**D01 `account`**
+
+| 표 | 칸 | FK | UK |
+| --- | --- | --- | --- |
+| `account` | id, email, password_hash, name, role, consented_at, consent_version, ai_consented_at | | (email) |
+| `email_code` | id, email, purpose, code_hash, expires_at, fail_count | | (email, purpose) |
+| `learning_goal` | id, account_id, target_score, exam_date, daily_count, updated_at | account_id → account | (account_id) |
+| `role_change_log` (제안) | id, target_account_id, before_role, after_role, reason, changed_by, changed_at | target_account_id ❓(2-1 #8), changed_by → account | |
+| `account_view_log` (제안) | id, target_account_id, viewed_by, viewed_at | target_account_id ❓(2-1 #8), viewed_by → account | |
+| `withdrawal_log` (제안) | id, processed_by, processed_on | processed_by → account | |
+
+**D02 `content`**
+
+| 표 | 칸 | FK | UK |
+| --- | --- | --- | --- |
+| `type_group` (제안) | id, code(`TG01`~), name, sort_order | | (code) |
+| `question_type` (제안) | id, part, name, type_group_id, sort_order | type_group_id → type_group (M1 Part 5만) | (part, name) |
+| `import_file` (제안) | id, kind, file_name, content_hash, row_count, uploaded_by, uploaded_at | uploaded_by → account | (kind, content_hash) |
+| `question` | id, question_no, part, group_id, group_order, type_id, body, answer, explanation, translation, difficulty, source, provider, permission_status, status, version, replaced_by_id, import_file_id, reviewed_by, reviewed_at | type_id → question_type, replaced_by_id → question, import_file_id → import_file, reviewed_by → account, group_id → question_group (M2 ❓) | (question_no), (replaced_by_id) |
+| `question_choice` | id, question_id, label, body, wrong_reason, choice_trap | question_id → question | (question_id, label) |
+| `word` | id, word, meaning, example, example_meaning, difficulty, provider, permission_status, status, import_file_id | import_file_id → import_file | (word) |
+| `lesson` | id, part, type_id, title, body, provider, permission_status, status, import_file_id | type_id → question_type, import_file_id → import_file | (part, type_id, title) |
+| `question_edit_log` (제안) | id, question_id, before_explanation, after_explanation, before_translation, after_translation, reason, edited_by, edited_at | question_id → question, edited_by → account | |
+| `content_status_log` (제안) | id, question_id, word_id, lesson_id, action, reason_kind, reason, before_value, after_value, acted_by, acted_at | question_id, word_id, lesson_id → 각 표 (**셋 중 하나만** 채운다, CHECK), acted_by → account | |
+| `question_report` (제안) | id, question_id, reporter_account_id, reason, reported_at, result, closed_by, closed_at | question_id → question, reporter_account_id → account (탈퇴하면 비움), closed_by → account | (reporter_account_id, question_id) |
+
+- `content_status_log`의 before_value, after_value는 허락 상태를 고친 기록에만 쓴다 (D02).
+
+**D03 `learning`**
+
+| 표 | 칸 | FK | UK |
+| --- | --- | --- | --- |
+| `study_plan` | id, account_id, week_start, plan_no, daily_count, is_custom, focus_types, created_at | account_id → account | (account_id, week_start, plan_no) |
+| `weekly_result` (제안) | id, account_id, week_start, credited_count, weekly_target, confirmed_at | account_id → account | (account_id, week_start) |
+| `learner_level` | id, account_id, part, level, leveled_at | account_id → account | (account_id, part) |
+| `study_set` | id, account_id, study_date, seq, free_part, free_type_id, requested_count, picked_by, pick_reason | account_id → account, free_type_id → question_type | (account_id, study_date, seq) |
+| `study_item` | id, study_set_id, question_id, item_order | study_set_id → study_set, question_id → question | (study_set_id, question_id) |
+| `answer` | id, account_id, question_id, study_item_id, choice, is_correct, elapsed_ms, cause, level_at, answered_at | account_id → account, question_id → question, study_item_id → study_item | (account_id, question_id), (study_item_id) |
+| `answer_cause` (제안) | answer_id, cause, picked_at | answer_id → answer (기본키) | |
+| `review` | id, account_id, question_id, stage, round, next_review_on | account_id → account, question_id → question | (account_id, question_id) |
+| `today_review` (제안) | id, study_set_id, review_id, pick_order | study_set_id → study_set, review_id → review | (study_set_id, review_id) |
+| `review_answer` | id, review_id, stage, round, choice, is_correct, elapsed_ms, answered_at | review_id → review | (review_id, round) |
+| `early_practice` (제안) | id, review_id, attempt_id, choice, is_correct, elapsed_ms, answered_at | review_id → review | (review_id, attempt_id) |
+| `word_set` | id, account_id, study_date | account_id → account | (account_id, study_date) |
+| `word_item` | id, word_set_id, word_id, choices, choice, is_correct, elapsed_ms | word_set_id → word_set, word_id → word | (word_set_id, word_id) (제안) |
+| `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
+
+**D04 `ai`**
+
+| 표 | 칸 | FK | UK |
+| --- | --- | --- | --- |
+| `ai_report` | id, account_id, kind, target_id, report_date, status, fixed_text_json, result_json, fail_reason, goal_snapshot, consented_at_snapshot, model, token_count, latency_ms, created_at | account_id → account. target_id는 걸지 않음 | (kind, target_id) |
+
+## 3. 테이블 정의
 
 | 도메인 | 테이블 |
 | --- | --- |
-| D01 `account` | `account`, `email_code`, `learning_goal` |
-| D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `lesson` |
-| D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `review`, `review_answer`, `word_set`, `word_item`, `word_review`, `official_score`(M2) |
+| D01 `account` | `account`, `email_code`, `learning_goal`, `role_change_log`(제안), `account_view_log`(제안), `withdrawal_log`(제안) |
+| D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `lesson`, `type_group`(제안), `question_type`(제안), `import_file`(제안), `question_edit_log`(제안), `content_status_log`(제안), `question_report`(제안) |
+| D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`(제안), `review`, `today_review`(제안), `review_answer`, `early_practice`(제안), `word_set`, `word_item`, `word_review`, `official_score`(M2) |
 | D04 `ai` | `ai_report` |
 
 데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다 ❓. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장).
 
-## 3. 이력과 삭제
+## 4. 이력과 삭제
 
 | 대상 | 방법 | 원본 |
 | --- | --- | --- |
@@ -199,6 +330,7 @@ erDiagram
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-29 | 2장 논리 ERD를 더함: 1-5의 답, 관계 그림, 표마다 칸과 키. ❓였던 표 이름을 정함 (제안). 2·3장을 3·4장으로 바꿈 | #134 |
 | 2026-12-29 | 정해진 두 가지를 논리 ERD 전에 정할 것에서 뺌: 새 문제가 0개인 날에도 오늘 세트를 저장하고, 안 푼 문제가 숨겨진 시각은 콘텐츠 작업 기록에서 읽음 (D03) | #19 |
 | 2026-12-28 | AI 분석의 도메인 번호를 D05에서 D04로 바꿈 (D-053) | #19 |
 | 2026-12-28 | 1-4에서 D02에 이미 있는 등록 파일, 이어진 문제, 고친 이력, 콘텐츠 작업 기록, 문제 오류의 저장할 곳을 적음 | #19 |
