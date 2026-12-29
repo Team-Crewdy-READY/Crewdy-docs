@@ -9,7 +9,7 @@
 | 계층 | 하는 일 |
 | --- | --- |
 | `presentation` | 요청·응답만. Controller와 `dto/`. 업무 규칙을 두지 않는다 |
-| `application` | 일의 순서와 트랜잭션. `service/`, 밖에 공개하는 `usecase/`, 바깥에 바라는 `port/`, 상대가 구현할 인터페이스 `spi/` |
+| `application` | 일의 순서와 트랜잭션. `service/`, 밖에 공개하는 `usecase/`, 바깥에 바라는 `port/` |
 | `domain` | 업무 규칙. 순수 함수, 나눈 모델(`model/`)과 그 저장소 인터페이스(`repository/`), 나누지 않은 Entity와 Spring Data Repository(`entity/`), 이벤트(`event/`) |
 | `infrastructure` | DB(`persistence/`), Port의 구현(`adapter/`), 외부 호출(`gateway/`), 이벤트 받기(`event/`) |
 
@@ -28,34 +28,43 @@ com.ready.toeic
 
 - **다른 도메인은 Port → Adapter → 그 도메인의 공개 UseCase로만 부른다.** 남의 Repository와 Entity를 직접 쓰지 않는다. Entity 대신 필요한 값(record)을 주고받는다.
 - `learning` 안의 세 책임끼리는 상대의 공개 UseCase를 바로 부른다. 남의 표를 읽지 않는다.
-- **다른 영역에 보이는 것은 `usecase/`, `spi/`, `domain/event/` 세 폴더뿐이다.** 값(record)도 여기에 둔다. 이벤트를 받는 쪽은 `infrastructure/event/`에 둔다.
-- 인터페이스는 **밖에 공개하는 UseCase, Port, `spi/`, 나눈 모델의 저장소에만** 만든다. 자기 Controller는 Service를 바로 부른다.
-- **저장은 두 가지다.** 모델을 나누지 않은 표는 Entity와 Spring Data Repository를 `domain/entity/`에 두고 Service가 바로 쓴다. 모델을 나눈 표(3장)는 `domain/repository/`의 인터페이스를 `infrastructure/persistence/`가 구현한다.
+- **다른 영역에 보이는 것은 `application/usecase/`와 `domain/event/`뿐이다.** 값(record)도 여기에 둔다. `domain/`의 enum은 밖에 내보내지 않고 공개하는 값으로 바꿔 준다. 이벤트를 받는 쪽은 `infrastructure/event/`에 둔다.
+- 인터페이스는 **밖에 공개하는 UseCase와 Port에만** 만든다. 나눈 모델의 저장소 인터페이스도 Port로 본다. 자기 Controller는 Service를 바로 부른다.
+- **저장은 두 가지다** 🟡. 모델을 나누지 않은 표는 Entity와 Spring Data Repository를 `domain/entity/`에 두고 Service가 바로 쓴다. 모델을 나눈 표(3장)는 `domain/repository/`의 인터페이스를 `infrastructure/persistence/`가 구현한다.
 - 이벤트는 세트 완료와 AI 호출에만 쓴다. AI 분석 요청은 답을 커밋한 직후 새 트랜잭션에서 한다.
 
 | 영역 | 부를 수 있는 곳 |
 | --- | --- |
 | `account` | — |
 | `content` | `ai` (M2 유사 문제 초안) |
+| `learning/shared` | — (세 책임이 모두 쓴다) |
 | `learning/practice` | `content` |
 | `learning/progress` | `practice`, `content` |
 | `learning/planning` | `progress`, `practice`, `account`, `content`, `ai` |
 | `ai` | — (AI 제공사만) |
 | `global` | — |
 
-**인터페이스를 구현하는 쪽은 예외다.** 정한 쪽의 `spi/`에 두고 구현하는 쪽의 `infrastructure/adapter/`가 구현한다. 탈퇴는 `account`가 삭제 인터페이스를 정하고 도메인마다 구현한다. AI 결과를 저장하기 전의 "아직 유효한가"는 `ai`가 정하고 `planning`이 구현한다.
+**Port를 상대가 구현하는 세 곳은 예외다.** 정한 쪽의 `port/`를 구현하는 쪽의 `infrastructure/adapter/`가 구현한다.
+
+| Port | 정한 쪽 | 구현하는 쪽 |
+| --- | --- | --- |
+| 탈퇴한 사람의 기록 지우기 | `account` | `content`, `practice`, `planning`, `ai` |
+| 분석이 아직 유효한가 | `ai` | `planning` |
+| 푼 사람 수와 안 푼 문제 수 (제안, [D02](../02-planning/domains/D02_콘텐츠.md)) | `content` | `practice` |
 
 **ArchUnit으로 검사하는 다섯 가지** (`./gradlew build`에 들어간다)
 
 | # | 막는 것 |
 | --- | --- |
-| 1. 남의 안쪽 접근 | 위의 표에 없는 영역을 씀, 표에 있어도 공개하는 세 폴더 밖을 씀, 다른 도메인을 `infrastructure` 밖에서 부름 |
+| 1. 남의 안쪽 접근 | 위의 표에 없는 영역을 씀, 표에 있어도 공개하는 두 폴더 밖을 씀, 다른 도메인을 `infrastructure` 밖에서 부름, `global`이 도메인을 씀 |
 | 2. 순환 | 도메인 사이의 순환 |
 | 3. `domain` | 다른 계층을 씀. `domain/entity/` 밖에서 Spring·JPA를 씀 |
-| 4. 계층 | `application`이 `infrastructure`·`presentation`을 씀. Controller가 모델·Entity·Repository·`infrastructure`를 씀 |
+| 4. `application` | `infrastructure`를 씀 |
 | 5. 시각 | `Clock` 없이 `now()`나 `System.currentTimeMillis()`를 부름 |
 
-순환과 `domain`·`application`·Controller 규칙은 검사할 클래스가 하나도 없으면 실패한다. 그 계층의 첫 클래스와 함께 넣는다.
+Controller가 Repository를 바로 쓰는지, `new Date()`나 `Instant::now`를 쓰는지는 리뷰로 본다. 영역을 새로 만들면 표와 테스트의 목록에 함께 더한다.
+
+순환과 `domain`·`application` 규칙은 검사할 클래스가 하나도 없으면 실패한다. 그 계층의 첫 클래스와 함께 넣는다.
 
 <details>
 <summary>스캐폴딩 때 넣을 <code>ArchitectureTest.java</code></summary>
@@ -97,14 +106,21 @@ class ArchitectureTest {
             "learning.progress", List.of("learning.practice", "content", "learning.shared"),
             "learning.planning", List.of("learning.progress", "learning.practice", "account", "content", "ai", "learning.shared"));
 
+    /** 영역 → 그 영역이 대신 구현하는 Port의 주인 */
+    static final Map<String, List<String>> IMPLEMENTED_BY = Map.of(
+            "content", List.of("account"),
+            "ai", List.of("account"),
+            "learning.practice", List.of("account", "content"),
+            "learning.planning", List.of("account", "ai"));
+
     @ArchTest
     static void 영역은_표에_있는_곳의_공개_폴더만_쓴다(JavaClasses classes) {
         ALLOWED.forEach((area, allowed) -> {
             String[] others = ALLOWED.keySet().stream().filter(a -> !a.equals(area)).map(a -> ROOT + a + "..").toArray(String[]::new);
             String[] open = Stream.concat(
-                    Stream.of(ROOT + "account.application.spi.."),   // 탈퇴의 삭제 인터페이스는 모두가 구현한다
+                    IMPLEMENTED_BY.getOrDefault(area, List.of()).stream().map(a -> ROOT + a + ".application.port.."),
                     allowed.stream().flatMap(a -> a.equals("learning.shared") ? Stream.of(ROOT + a + "..")
-                            : Stream.of("application.usecase", "application.spi", "domain.event").map(p -> ROOT + a + "." + p + "..")))
+                            : Stream.of("application.usecase", "domain.event").map(p -> ROOT + a + "." + p + "..")))
                     .toArray(String[]::new);
             noClasses().that().resideInAPackage(ROOT + area + "..")
                     .should().dependOnClassesThat(resideInAnyPackage(others).and(not(resideInAnyPackage(open))))
@@ -123,6 +139,11 @@ class ArchitectureTest {
     }
 
     @ArchTest
+    static final ArchRule global은_도메인을_모른다 = noClasses().that().resideInAPackage(ROOT + "global..")
+            .should().dependOnClassesThat().resideInAnyPackage(ROOT + "account..", ROOT + "content..", ROOT + "learning..", ROOT + "ai..")
+            .allowEmptyShould(true);
+
+    @ArchTest
     static final ArchRule 도메인_사이에_순환이_없다 = slices().matching(ROOT + "(*)..").should().beFreeOfCycles();
 
     @ArchTest
@@ -135,12 +156,8 @@ class ArchitectureTest {
             .should().dependOnClassesThat().resideInAnyPackage("org.springframework..", "jakarta.persistence..");
 
     @ArchTest
-    static final ArchRule application은_infrastructure와_presentation을_모른다 = noClasses().that().resideInAPackage("..application..")
-            .should().dependOnClassesThat().resideInAnyPackage("..infrastructure..", "..presentation..");
-
-    @ArchTest
-    static final ArchRule Controller는_모델과_저장소를_모른다 = noClasses().that().resideInAPackage("..presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..domain.model..", "..domain.entity..", "..domain.repository..", "..infrastructure..");
+    static final ArchRule application은_infrastructure를_모른다 = noClasses().that().resideInAPackage("..application..")
+            .should().dependOnClassesThat().resideInAPackage("..infrastructure..");
 
     @ArchTest
     static final ArchRule 지금은_Clock에서만_얻는다 = noClasses().should().callMethodWhere(DescribedPredicate.describe(
@@ -176,6 +193,6 @@ class ArchitectureTest {
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
-| 2026-12-29 | 나누지 않은 Entity와 Repository를 둘 폴더, 다른 영역에 보이는 세 폴더, 이벤트를 받는 자리를 정하고 ArchUnit 다섯 규칙이 막는 것과 테스트 코드를 적음 | #17 |
+| 2026-12-29 | 나누지 않은 Entity와 Repository를 둘 폴더, 다른 영역에 보이는 두 폴더, 상대가 구현하는 Port, 이벤트를 받는 자리를 적고 ArchUnit 다섯 규칙이 막는 것과 테스트 코드를 적음 | #17 |
 | 2026-12-28 | 계층과 Port·Adapter, D03 안의 의존 방향, 모델을 나누는 곳, ArchUnit 검사를 D-037·D-038에 맞추고 단계 표기를 M2로 바꿈 | #19 |
 | 2026-12-24 | 처음 작성 (팀 노션 양식에 맞춤), 방향 결정(D-023~D-034) 반영 | #10 |
