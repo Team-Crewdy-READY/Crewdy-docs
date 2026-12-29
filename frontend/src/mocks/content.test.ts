@@ -29,7 +29,7 @@ test('[FR-CNT-004] 유형과 상태로 거른다', async () => {
   expect(items.every(({ type }) => type === '전치사')).toBe(true)
   expect((await getQuestions({ part: 6 })).items).toEqual([])
   expect((await getQuestions({ status: 'HIDDEN' })).items).toEqual([])
-  await expect(getQuestions({ status: 'DRAFT' as 'HIDDEN' })).rejects.toMatchObject({ status: 400 })
+  await expect(getQuestions({ part: 8, status: 'DRAFT' as 'HIDDEN' })).rejects.toMatchObject({ status: 400, fields: [{ name: 'part' }, { name: 'status' }] })
 })
 
 test('[API명세서 8-1] 숨기고 다시 공개하면 버전이 하나씩 늘고, 이미 그 상태면 409다', async () => {

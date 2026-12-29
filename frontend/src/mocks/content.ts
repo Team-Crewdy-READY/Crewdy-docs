@@ -61,7 +61,7 @@ export function stopPermission(questionId: number) {
   Object.assign(find(questionId), {
     status: 'HIDDEN',
     permissionStatus: 'STOPPED',
-    hidden: { reasonCode: 'RIGHTS', reason: '사용 허락이 끝남', at: `${me.today}T10:00:00+09:00` },
+    hidden: { reasonCode: 'RIGHTS', reason: '사용 허락이 끝남', at: `${me.today}T09:00:00+09:00` },
     version: 2,
   } satisfies Partial<QuestionDetail>)
 }
@@ -83,8 +83,10 @@ function getList(query: URLSearchParams): QuestionPage {
   const part = query.get('part')
   const type = query.get('type')
   const status = query.get('status')
-  if (part !== null && !['5', '6', '7'].includes(part)) throw invalid([{ name: 'part', message: '파트를 골라 주세요.' }])
-  if (status !== null && !STATUSES.includes(status)) throw invalid([{ name: 'status', message: '상태를 골라 주세요.' }])
+  const fields: FieldError[] = []
+  if (part !== null && !/^[1-7]$/.test(part)) fields.push({ name: 'part', message: '파트를 골라 주세요.' })
+  if (status !== null && !STATUSES.includes(status)) fields.push({ name: 'status', message: '상태를 골라 주세요.' })
+  if (fields.length) throw invalid(fields)
   const matched = details.filter(
     (item) => (part === null || item.part === Number(part)) && (type === null || item.type === type) && (status === null || item.status === status),
   )
@@ -108,7 +110,7 @@ function changeStatus(questionId: number, body: unknown): QuestionDetail {
     throw new MockError(409, 'INVALID_QUESTION_STATUS', '지금 상태에서는 바꿀 수 없어요.')
   }
   detail.status = change.status
-  detail.hidden = change.status === 'HIDDEN' ? { reasonCode: change.reasonCode, reason: change.reason, at: `${me.today}T10:00:00+09:00` } : null
+  detail.hidden = change.status === 'HIDDEN' ? { reasonCode: change.reasonCode, reason: change.reason, at: `${me.today}T09:00:00+09:00` } : null
   detail.version += 1
   return detail
 }

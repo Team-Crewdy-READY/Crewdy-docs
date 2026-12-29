@@ -34,7 +34,8 @@ export interface QuestionDetail extends QuestionSummary {
   choices: Partial<Record<ChoiceKey, string>>
   answer: ChoiceKey
   explanation: string
-  choiceReasons: Partial<Record<ChoiceKey, string>> | null
+  /** 오답 이유가 하나도 없으면 {}다 */
+  choiceReasons: Partial<Record<ChoiceKey, string>>
   translation: string | null
   provider: string
   /** ALLOWED가 아니면 다시 공개할 수 없다 */
