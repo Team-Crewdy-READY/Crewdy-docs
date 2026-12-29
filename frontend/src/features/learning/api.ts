@@ -1,15 +1,5 @@
 import { request } from '@/shared/api/client'
-import type {
-  AnswerRequest,
-  AnswerResult,
-  Progress,
-  StudySet,
-  TodayReviews,
-  WordAnswerRequest,
-  WordPage,
-  WordResult,
-  WordTest,
-} from './types'
+import type { AnswerRequest, AnswerResult, Plan, Progress, StudySet, TodayReviews, WordAnswerRequest, WordPage, WordResult, WordTest } from './types'
 
 /** 여러 번 불러도 같은 세트를 준다. */
 export const openTodayStudy = () => request<StudySet>('POST', '/api/study/today')
@@ -28,3 +18,5 @@ export const getWords = (page: number) => request<WordPage>('GET', `/api/words?p
 
 export const submitWord = ({ itemId, ...body }: WordAnswerRequest) =>
   request<WordResult>('POST', `/api/words/items/${itemId}/answer`, body)
+
+export const getPlan = () => request<Plan>('GET', '/api/me/plan')
