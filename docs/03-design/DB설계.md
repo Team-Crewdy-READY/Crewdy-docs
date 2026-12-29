@@ -290,7 +290,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `content_status_log` | id, question_id, word_id, lesson_id, action, reason_kind, reason, before_value, after_value, acted_by, processed_note, acted_at | question_id, word_id, lesson_id → 각 표 (**셋 중 하나만** 채운다, CHECK), acted_by → account | |
 | `question_report` | id, question_id, reporter_account_id, reason, reported_at, result, closed_by, closed_at | question_id → question, reporter_account_id → account (탈퇴하면 비움), closed_by → account | (reporter_account_id, question_id) |
 
-- `content_status_log`의 before_value, after_value는 허락 상태를 고친 기록에만 쓴다 (D02). M1에는 허락 상태와 어휘·개념 자료를 개발팀이 고치므로(D02, 업무분석_백오피스), 그 기록은 acted_by를 비우고 processed_note에 개발팀원의 GitHub 아이디를 남긴다. 어휘·개념 자료를 고친 기록은 before_value, after_value에 바꾼 칸을 남긴다.
+- `content_status_log`의 before_value, after_value는 허락 상태를 고친 기록과 M1에 개발팀이 어휘·개념 자료를 고친 기록에만 쓴다 (D02). M1에는 허락 상태와 어휘·개념 자료를 개발팀이 고치므로(D02, 업무분석_백오피스), 그 기록은 acted_by를 비우고 processed_note에 개발팀원의 GitHub 아이디를 남긴다. 어휘·개념 자료를 고친 기록은 before_value, after_value에 바꾼 칸을 남긴다.
 
 **D03 `learning`**
 
