@@ -10,7 +10,7 @@
 | `ready-issue-coder` | 스킬 | 이슈 구현, 버그 | 엄격 대상은 계획 **승인** 뒤, 나머지는 바로 구현 → 검증 → 보고 |
 | `ready-pr-review` | 스킬 | PR 리뷰, PR 올리기 전 (엄격 대상은 필수) | 아래 에이전트를 골라 돌리고 결론·지적·빠진 테스트. PR 번호를 받으면 코멘트와 조건부 승인까지 (D-068) |
 | `ready-rules-reviewer` | 에이전트 | 모든 점검 | 규칙·결정·M0 범위·문서·화면 규칙 |
-| `ready-contract-checker` | 에이전트 | `types.ts`·`api.ts`·`mocks/`·API명세서·`domains/` (M1부터 Controller·DTO) | 명세 ↔ 타입 ↔ mock 응답, 풀이 전 응답의 정답 노출 (M0은 mock을 서버로 본다) |
+| `ready-contract-checker` | 에이전트 | `types.ts`·`api.ts`·`mocks/`·API명세서·`domains/` (M1부터 Controller·DTO) | 명세 ↔ 타입 ↔ mock 응답, 풀이 전 응답의 정답 노출 (M0은 개발규칙 1장의 M0 예외대로) |
 | `ready-test-checker` | 에이전트 | 로직·테스트 파일 | verification 「빠뜨리기 쉬운 경계」 테스트가 있는지 |
 | `ready-release-check` | 스킬 | 시연·릴리스 전 | Go / 조건부 / No-go 근거 |
 
