@@ -21,7 +21,7 @@ erDiagram
   type["유형"]
   file["등록 파일"]
   question["문제"]
-  group["지문 묶음 (M2)"]
+  group["지문 묶음"]
   word["단어"]
   lesson["개념 자료"]
   edit_log["고친 이력"]
@@ -129,15 +129,15 @@ erDiagram
 | 계정 | 로그인하는 사람 하나. 역할 하나와 동의 상태를 가진다 | 회원·목표 | `account` |
 | 인증번호 | 메일 주소를 확인하는 번호 | 회원·목표 | `email_code` |
 | 학습 목표 | 목표 점수, 시험일, 직접 고른 하루 문제 수 | 회원·목표 | `learning_goal` |
-| 권한 기록 | 누구의 권한을 누가, 언제, 왜 바꿨는지. 3년 보관 (D-049) | 계정 운영 | `role_change_log` (제안) |
-| 조회 기록 | 운영 관리자가 어느 계정을 찾아봤는지. 1년 보관 (D-049) | 계정 운영 | `account_view_log` (제안) |
-| 탈퇴 처리 기록 | 탈퇴를 처리한 사람과 날짜만 남긴다. 누가 탈퇴했는지는 남기지 않는다 (제안) | 회원·목표 (이벤트스토밍 9·12장) | `withdrawal_log` (제안). 보관 기간 ❓ (기획안 11장) |
+| 권한 기록 | 누구의 권한을 누가, 언제, 왜 바꿨는지. 3년 보관 (D-049) | 계정 운영 | `role_change_log` |
+| 조회 기록 | 운영 관리자가 어느 계정을 찾아봤는지. 1년 보관 (D-049) | 계정 운영 | `account_view_log` |
+| 탈퇴 처리 기록 | 탈퇴를 처리한 사람과 날짜만 남긴다. 누가 탈퇴했는지는 남기지 않는다 (제안) | 회원·목표 (이벤트스토밍 9·12장) | `withdrawal_log`. 보관 기간 ❓ 최은정 (기획안 11장 개인정보 보관 기간) |
 | 유형 | 문제를 나누는 세부 유형. M1 Part 5의 유형은 묶음 하나에만 든다 (D-058) | 콘텐츠 | `question_type` |
 | 유형 묶음 | 세부 유형을 합친 네 개의 큰 분류. 임시 기준 (D-058) | 콘텐츠 | `type_group` |
 | 등록 파일 | 한 번에 올린 자료. **내용이 같은지 비교할 값과 처음 등록 결과**를 함께 기억해, 같은 파일을 다시 올리면 처음 결과를 준다 (D-052) | 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 등록 파일 → `import_file` |
 | 문제 | 문장, 보기, 정답, 해설. 지우지 않고 숨긴다 | 콘텐츠 | `question`, `question_choice` |
 | 이어진 문제 | 정답이 틀린 옛 문제와 고친 새 문제의 관계 (D-042) | 콘텐츠 | `question`의 이어진 새 문제 |
-| 지문 묶음 (M2) | 지문이나 음원 하나를 함께 쓰는 문제들 | 콘텐츠 | `question_group`, `passage`, `media` |
+| 지문 묶음 | 지문이나 음원 하나를 함께 쓰는 문제들. 묶음 표는 M1에 빈 표로 만든다 (D-074) | 콘텐츠 | `question_group` (M1 빈 표), `passage`·`media` (M2) |
 | 단어 · 개념 자료 | 외울 단어 · 유형을 설명하는 글. 단어 하나에 뜻과 예문이 여럿일 수 있다 (기획안 5-6) | 콘텐츠 | `word`, `word_meaning` · `lesson` |
 | 고친 이력 | 공개한 문제의 해설과 해석을 누가, 언제, 왜 고쳤는지 | 콘텐츠 | [D02](../02-planning/domains/D02_콘텐츠.md)의 고친 이력 → `question_edit_log` |
 | 콘텐츠 작업 기록 | 문제, 단어, 개념 자료를 누가, 언제, 왜 숨기거나 다시 공개했는지 | 콘텐츠 | [D02](../02-planning/domains/D02_콘텐츠.md)의 콘텐츠 작업 기록 → `content_status_log` |
@@ -178,7 +178,7 @@ erDiagram
 
 ## 2. 논리 ERD
 
-> 🟡 1장의 엔티티를 표로 옮겼다. 칸과 UNIQUE는 D01~D04의 「테이블」 표를 따르고, 거기 없는 표와 칸은 **(제안)**이다. 칸 이름은 `snake_case`이고(코드컨벤션_BE), 데이터 타입, 길이, 인덱스, `ON DELETE`는 첫 마이그레이션 때 정한다 (3장). **M2 표(`passage`, `media`, `official_score`)와, M1에 만들지 정하지 않은 `question_group`(❓ 기획안 11장)은 넣지 않았다.** `question`의 묶음 칸만 남긴다.
+> 🟡 1장의 엔티티를 표로 옮겼다. 칸과 UNIQUE는 D01~D04의 「테이블」 표를 따르고, 거기 없는 표와 칸은 **(제안)**이다. 칸 이름은 `snake_case`이고(코드컨벤션_BE), 데이터 타입, 길이, 인덱스, `ON DELETE`는 첫 마이그레이션 때 정한다 (3장). **M2 표(`passage`, `media`, `official_score`)는 넣지 않았다.** `question_group`은 M1에 빈 표로 만든다 (D-074).
 
 ### 2-1. 1-5에서 정한 것
 
@@ -192,7 +192,7 @@ erDiagram
 | 6 | 기록을 한곳에 둘지, 기록의 주인 | **나눈다**: 고친 이력, 콘텐츠 작업 기록, 권한 기록, 조회 기록, 탈퇴 처리 기록이 표 하나씩. 고친 이력과 작업 기록은 콘텐츠, 권한·조회 기록은 계정 운영, 탈퇴 처리 기록은 회원·목표가 쓴다. M1에는 개발팀이 권한과 탈퇴를 처리하므로(기획안 5-8) 처리한 계정(`*_by`)을 비우고 `processed_note`에 개발팀원의 GitHub 아이디를 남긴다. 조회 기록과, 허락 상태를 고친 콘텐츠 작업 기록도 같다. 이 칸들은 개발규칙 5장의 데이터 인벤토리에 적었다 (#140) | 보관 기간과 칸이 다르다 (D-049, D02). 탈퇴는 회원·목표가 묶는다 (이벤트스토밍 9·12장). 운영 관리자 계정은 M2부터 만든다 (D01) | 콘텐츠, 계정 운영, 회원·목표 |
 | 7 | 문제 오류 알리기의 주인 | **콘텐츠**. 학습은 콘텐츠의 공개 UseCase로 접수만 부탁한다 | 표와 처리 API가 D02에 있고, 의존은 학습 → 콘텐츠 한쪽뿐이다 (D-038) | 콘텐츠, 세트·풀이·복습 |
 | 8 | 탈퇴할 때 권한 기록을 지울지 | ❓ 기획안 11장의 개인정보 보관 기간과 함께 정한다 (최은정). 그래서 권한 기록과 조회 기록의 **대상 계정에 외래키를 걸지** 정하지 않았다. 지우지 않기로 하면 번호만 남긴다 | 기획안 8장(지운다)과 D-049(3년)가 부딪친다 | 회원·목표, 계정 운영 |
-| 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | **M1:** 파일럿 지표의 주 1회 합계는 M1에 저장한다. 표와 칸은 ❓ (집계·현황, #136에서 정한다). **M2:** 지문 묶음의 고르던 답은 ❓ M2 표와 함께 정한다 | 기획안 10장, PRD (M1에는 주 1회 합계 저장만), D-047 | 집계·현황 (류다연), 세트·풀이·복습 (양다연) |
+| 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | **M1:** 파일럿 지표의 주 1회 합계는 M1에 저장한다. 표와 칸은 ❓ 류다연 (#136). **M2:** 지문 묶음의 고르던 답은 ❓ 양다연 (M2를 시작할 때) | 기획안 10장, PRD (M1에는 주 1회 합계 저장만), D-047 | 집계·현황 (류다연), 세트·풀이·복습 (양다연) |
 
 ### 2-2. 관계 그림
 
@@ -201,8 +201,8 @@ erDiagram
 ```mermaid
 erDiagram
   account ||--o| learning_goal : account_id
-  account ||--o{ role_change_log : "target_account_id ❓"
-  account ||--o{ account_view_log : "target_account_id ❓"
+  account ||--o{ role_change_log : "target_account_id (FK ❓ 최은정)"
+  account ||--o{ account_view_log : "target_account_id (FK ❓ 최은정)"
   type_group |o--|{ question_type : type_group_id
   question_type ||--o{ question : type_id
   question_type ||--o{ lesson : type_id
@@ -210,6 +210,7 @@ erDiagram
   import_file |o--o{ question : import_file_id
   import_file |o--o{ word : import_file_id
   import_file |o--o{ lesson : import_file_id
+  question_group |o--o{ question : group_id
   question ||--|{ question_choice : question_id
   question |o--o| question : replaced_by_id
   question ||--o{ question_edit_log : question_id
@@ -267,9 +268,9 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `account` | id, email, password_hash, name, role, consented_at, consent_version, ai_consented_at | | (email) |
 | `email_code` | id, email, purpose, code_hash, expires_at, fail_count | | (email, purpose) |
 | `learning_goal` | id, account_id, target_score, exam_date, daily_count, updated_at | account_id → account | (account_id) |
-| `role_change_log` (제안) | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id ❓(2-1 #8), changed_by → account (M1은 비움) | |
-| `account_view_log` (제안) | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id ❓(2-1 #8), viewed_by → account (M1은 비움) | |
-| `withdrawal_log` (제안) | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움) | |
+| `role_change_log` | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id (FK ❓ 최은정, 2-1 #8), changed_by → account (M1은 비움) | |
+| `account_view_log` | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id (FK ❓ 최은정, 2-1 #8), viewed_by → account (M1은 비움) | |
+| `withdrawal_log` | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움) | |
 
 **D02 `content`**
 
@@ -278,7 +279,8 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `type_group` | id, code(`TG01`~), name, sort_order | | (code) |
 | `question_type` | id, part, name, type_group_id, sort_order | type_group_id → type_group (M1 Part 5만) | (part, name) |
 | `import_file` | id, kind, file_name, content_hash, row_count, uploaded_by, uploaded_at | uploaded_by → account | (kind, content_hash) |
-| `question` | id, question_no, part, group_id, group_order, type_id, body, answer, explanation, translation, difficulty, source, provider, permission_status, status, version, replaced_by_id, import_file_id, reviewed_by, reviewed_at | type_id → question_type, replaced_by_id → question, import_file_id → import_file, reviewed_by → account, group_id → question_group (`question_group`을 M1에 만들지는 ❓ 기획안 11장) | (question_no), (replaced_by_id) |
+| `question` | id, question_no, part, group_id, group_order, type_id, body, answer, explanation, translation, difficulty, source, provider, permission_status, status, version, replaced_by_id, import_file_id, reviewed_by, reviewed_at | type_id → question_type, replaced_by_id → question, import_file_id → import_file, reviewed_by → account, group_id → question_group | (question_no), (replaced_by_id) |
+| `question_group` | id, group_no, part, script, translation | | (group_no) |
 | `question_choice` | id, question_id, label, body, wrong_reason, choice_trap | question_id → question | (question_id, label) |
 | `word` | id, word, difficulty, provider, permission_status, status, import_file_id | import_file_id → import_file | (word) |
 | `word_meaning` | id, word_id, seq, meaning, example, example_meaning | word_id → word | (word_id, seq) |
@@ -298,14 +300,14 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `learner_level` | id, account_id, part, level, leveled_at | account_id → account | (account_id, part) |
 | `study_set` | id, account_id, study_date, seq, free_part, free_type_id, requested_count, picked_by, pick_reason | account_id → account, free_type_id → question_type | (account_id, study_date, seq) |
 | `study_item` | id, study_set_id, question_id, item_order | study_set_id → study_set, question_id → question | (study_set_id, question_id) |
-| `answer` | id, account_id, question_id, study_item_id, choice, is_correct, elapsed_ms, cause, level_at, answered_at | account_id → account, question_id → question, study_item_id → study_item | (account_id, question_id), (study_item_id) (제안) |
+| `answer` | id, account_id, question_id, study_item_id, choice, is_correct, elapsed_ms, cause, level_at, answered_at | account_id → account, question_id → question, study_item_id → study_item | (account_id, question_id), (study_item_id) |
 | `answer_cause` | answer_id, cause, picked_at | answer_id → answer (기본키) | |
 | `review` | id, account_id, question_id, stage, round, next_review_on | account_id → account, question_id → question | (account_id, question_id) |
 | `today_review` | id, account_id, study_date, review_id, question_id, pick_order | account_id → account, review_id → review, question_id → question | (account_id, study_date, review_id) |
 | `review_answer` | id, review_id, question_id, stage, round, choice, is_correct, elapsed_ms, answered_at | review_id → review, question_id → question | (review_id, round) |
 | `early_practice` | id, review_id, question_id, attempt_id, choice, is_correct, elapsed_ms, answered_at | review_id → review, question_id → question | (review_id, attempt_id) |
 | `word_set` | id, account_id, study_date | account_id → account | (account_id, study_date) |
-| `word_item` | id, word_set_id, word_id, choices, choice, is_correct (제안), elapsed_ms | word_set_id → word_set, word_id → word | (word_set_id, word_id) (제안) |
+| `word_item` | id, word_set_id, word_id, choices, choice, is_correct, elapsed_ms | word_set_id → word_set, word_id → word | (word_set_id, word_id) |
 | `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
 
 **D04 `ai`**
@@ -318,7 +320,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 도메인 | 테이블 |
 | --- | --- |
-| D01 `account` | `account`, `email_code`, `learning_goal`, `role_change_log`(제안), `account_view_log`(제안), `withdrawal_log`(제안) |
+| D01 `account` | `account`, `email_code`, `learning_goal`, `role_change_log`, `account_view_log`, `withdrawal_log` |
 | D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `word_meaning`, `lesson`, `type_group`, `question_type`, `import_file`, `question_edit_log`, `content_status_log`, `question_report` |
 | D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`, `review`, `today_review`, `review_answer`, `early_practice`, `word_set`, `word_item`, `word_review`, `official_score`(M2) |
 | D04 `ai` | `ai_report` |
@@ -339,6 +341,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-29 | `question_group`을 M1 빈 표로(D-074), 남은 ❓에 담당을 적음, 권한·조회·탈퇴 처리 기록과 D03의 칸을 도메인 문서에 넣고 (제안)을 지움 | #134 |
 | 2026-12-29 | 논리 ERD 3차 리뷰 반영: 복습 풀이·미리 풀기에 푼 때의 문제를 더함, 넘긴 복습과 (계정, 문제) UNIQUE의 ❓를 정함(D03), 콘텐츠 작업 기록에도 `processed_note` | #134 |
 | 2026-12-29 | 논리 ERD 2차 리뷰 반영: `today_review`에 고른 때의 문제를 더함, 넘어간 복습의 새 문제는 세트에 내지 않음(D03), 조회 기록에도 `processed_note`, `question_group`은 11장 ❓로, 복습 풀이·미리 풀기의 문제 칸은 ❓ | #134 |
 | 2026-12-29 | 논리 ERD 리뷰 반영: 유형·단어 뜻(`word_meaning`)·기록의 주인·문제 오류의 ❓를 정함, `today_review`를 (계정, 날짜, 복습)으로, 탈퇴 처리 기록은 회원·목표, M1의 처리한 사람은 `processed_note`, 파일럿 주 1회 합계를 M1로 나눔, 그림에 빠진 선을 더함 | #134 |
