@@ -46,3 +46,7 @@ out/
 
 # Claude 개인 지시 (팀 공통은 CLAUDE.md)
 CLAUDE.local.md
+
+# 공동 에이전트와 스킬은 각자 컴퓨터에 둔다 (D-069). 규칙(.claude/rules/)과 settings.json은 레포에 남긴다
+/.claude/agents/
+/.claude/skills/
