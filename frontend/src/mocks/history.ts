@@ -14,7 +14,6 @@ interface History {
   /** 이번 주에 오늘보다 앞선 날의 목표 인정량과 일별 목표 문제 수의 합 */
   counted: number
   target: number
-  focusTypes: string[]
   lastWeek: Plan['lastWeek']
 }
 
@@ -27,7 +26,6 @@ const L1: History = {
   studyDates: [],
   counted: 0,
   target: 0,
-  focusTypes: [],
   lastWeek: null,
 }
 
@@ -42,7 +40,6 @@ const L2: History = {
   studyDates: ['2027-01-07', '2027-01-08', '2027-01-11', '2027-01-12'],
   counted: 34,
   target: 40,
-  focusTypes: ['전치사'],
   lastWeek: { counted: 40, target: 80, achievementRate: 50 },
 }
 

@@ -1,4 +1,5 @@
 import { beforeEach, expect, test } from 'vitest'
+import { saveGoal } from '@/features/account/api'
 import { getPlan, getProgress, openTodayStudy, submitAnswer } from '@/features/learning/api'
 import { startScenario } from './scenarios'
 import { installMockServer } from './server'
@@ -77,4 +78,15 @@ test('푼 문제가 없으면 모두 0이고 정답률은 없다', async () => {
   expect(progress).toMatchObject({ solvedThisWeek: 0, studySecondsThisWeek: 0, studyDates: [], causes: [], initialDiagnosis: { solved: 0 } })
   expect(progress.types.every(({ solved, accuracy }) => solved === 0 && accuracy === null)).toBe(true)
   expect(await getPlan()).toMatchObject({ countedThisWeek: 0, achievementRate: 0 })
+})
+
+test('[기획안 5-7] 오늘 세트를 푼 뒤 하루 문제 수를 바꾸면 내일부터 센다', async () => {
+  startScenario('done')
+  await saveGoal({ dailyCount: 30 })
+  expect((await getPlan()).targetThisWeek).toBe(20 + 30 * 4)
+})
+
+test('[기획안 5-10] 약한 유형이 없으면 집중할 유형도 없다', async () => {
+  startScenario('noweak')
+  expect(await getPlan()).toMatchObject({ focusTypes: [], comment: { message: '이번 주는 여러 유형을 고르게 풀어요.' } })
 })
