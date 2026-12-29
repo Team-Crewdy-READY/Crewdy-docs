@@ -4,6 +4,7 @@ import { me } from './account'
 import { resetContent, stock, stopPermission } from './content'
 import { reviewResults } from './reviews'
 import { L1_QUESTION_IDS, results, solve, todaySet } from './study'
+import { wordResults } from './words'
 
 /** 가상데이터 4장의 L2가 오늘 세트를 열었을 때, 푸는 순서 */
 const L2_QUESTION_IDS = [21, 14, 18, 11, 4, 22, 15, 1, 19, 12, 23, 16, 2, 20, 13, 6, 24, 17, 10, 3]
@@ -52,6 +53,7 @@ const scenarios: Record<string, () => void> = {
 export function startScenario(name: string | null) {
   results.clear()
   reviewResults.clear()
+  wordResults.clear()
   resetContent()
   setL1(null)
   scenarios[name ?? '']?.()
