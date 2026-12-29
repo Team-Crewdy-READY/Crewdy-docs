@@ -34,7 +34,7 @@ export function GoalForm({ goal, today, dailyCountNote, pending, error, onSave }
   const serverFields = error instanceof ApiError ? error.fields : []
   const errorOf = (name: string) => invalid[name] ?? serverFields.find((field) => field.name === name)?.message
 
-  /** 칸을 떠날 때 이유를 보이고, 맞게 고치면 바로 지운다. 떠날 때 지우면 [저장하기]가 움직여 누른 것이 빗나간다. */
+  /** 칸을 떠날 때 이유를 보이고, 맞게 고치면 바로 지운다 */
   function checkScore(text: string, leaving: boolean) {
     const value = text.trim()
     const wrong = value !== '' && Number(value) !== goal?.targetScore && !isScore(Number(value))
@@ -78,6 +78,7 @@ export function GoalForm({ goal, today, dailyCountNote, pending, error, onSave }
         autoComplete="off"
         defaultValue={goal?.targetScore ?? ''}
         error={errorOf('targetScore')}
+        reserveError
         onBlur={(event) => checkScore(event.currentTarget.value, true)}
         onChange={(event) => checkScore(event.currentTarget.value, false)}
       />
