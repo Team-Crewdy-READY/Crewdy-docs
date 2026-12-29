@@ -8,8 +8,10 @@
 
 | 구분 | 대상 | 절차 |
 | --- | --- | --- |
-| **엄격** | 로그인·세션·권한, **정답 노출**(풀이 전 응답), DB 마이그레이션, 개인정보·관리자 열람, **앱이 AI에 보내는 값과 AI 판단의 검사**, `.github/`·`scripts/`·`.claude/`, **AI·승인 규칙**(`CLAUDE.md`·`CONTRIBUTING.md`·`.coderabbit.yaml`, 결정기록의 승인·AI 규칙) | 계획(파일, DB·API 영향, 테스트, 위험, 되돌리는 방법) → **사람 승인** → 구현 → 검증 → `ready-pr-reviewer` |
+| **엄격** | 로그인·세션·권한, **정답 노출**(풀이 전 응답), DB 마이그레이션, 개인정보·관리자 열람, **앱이 AI에 보내는 값과 AI 판단의 검사**, `.github/`·`scripts/`·`.claude/`, **AI·승인 규칙**(`CLAUDE.md`·`CONTRIBUTING.md`·`.coderabbit.yaml`, 결정기록의 승인·AI 규칙) | 계획(파일, DB·API 영향, 테스트, 위험, 되돌리는 방법) → **사람 승인** → 구현 → 검증 → `ready-pr-review` |
 | **일반** | 나머지 전부 | 무엇을 할지 2~3줄로 알리고 바로 구현 → 검증 |
+
+**엄격인지는 바뀐 파일과 내용으로 판정하고, 애매하면 엄격이다** (CONTRIBUTING 6-1). 위 표의 대상 가운데 지금(M0) 레포에 있는 것: `.claude/`, `.github/`, `scripts/`, `CLAUDE.md`, `CONTRIBUTING.md`, `.coderabbit.yaml`, 개발규칙 1·5장, 결정기록의 승인·AI 결정, 권한·정답 노출·개인정보·AI에 보내는 값·승인 규칙을 정하는 문서, `frontend/src/mocks/`·`features/*/types.ts`의 풀이 전 응답 모양.
 
 - 둘 다 이슈 범위만 고치고 테스트를 함께 쓴다. 문서에 없는 결정이 필요하면 멈추고 ❓로 묻는다.
 - 끝나면 바꾼 파일, 테스트 결과, 남은 위험, 못 고친 것을 짧게 보고한다. 못 한 검증은 "미검증"으로 적는다 ([verification](verification.md)).
@@ -31,8 +33,7 @@
 | 언제 | 무엇 |
 | --- | --- |
 | 이슈 구현·버그 수정 | `ready-issue-coder` 스킬 |
-| diff에 Controller·DTO·ErrorCode·`api.ts`·`types.ts`·`mocks/` | `ready-contract-checker` 에이전트 |
-| 엄격 대상의 PR 직전 | `ready-pr-reviewer` 에이전트 |
+| PR 리뷰, PR 올리기 전 (엄격 대상은 필수) | `ready-pr-review` 스킬. 부르는 에이전트와 조건은 [AI_에이전트](../../docs/05-convention/AI_에이전트.md) |
 | 기획안 → 이슈 초안 | `/ready-issue-splitter` (사람이 부를 때만) |
 | 시연·릴리스 전 | `ready-release-check` 스킬 (읽기만) |
 
@@ -47,7 +48,7 @@
 ## AI는 도구다
 
 - 커밋·PR에 AI 공동 작성자 표기를 넣지 않는다. `git config`의 이름·이메일을 바꾸지 않는다.
-- 작성자가 쓴 스킬·에이전트는 이슈와 PR 본문의 「AI 사용」에 적는다(PR 전에 돌린 `ready-pr-reviewer` 포함). 리뷰어가 리뷰에 쓴 것은 어디에도 적지 않는다.
+- 작성자가 쓴 스킬·에이전트는 이슈와 PR 본문의 「AI 사용」에 적는다(PR 전에 돌린 `ready-pr-review` 포함). 리뷰어가 리뷰에 쓴 것은 어디에도 적지 않는다.
 - 실제 결과 없이 "완료"·"통과"라고 쓰지 않는다. 리뷰·승인·머지의 책임은 사람이 진다.
 - 상태를 바꾸는 명령을 다른 도구로 감싸 `settings.json`의 ask·deny를 비켜 가지 않는다.
 
