@@ -55,8 +55,77 @@ export interface Progress {
   minSolved: number
 }
 
+/** GET /api/me/plan (API명세서 6장) */
+export interface Plan {
+  weekStart: string
+  dailyCount: number
+  chosenByLearner: boolean
+  decidedBy: 'RULE' | 'AI'
+  /** 약한 유형 최대 2개. 비어 있으면 "여러 유형 고르게" */
+  focusTypes: { part: number; type: string }[]
+  wordCount: number
+  /** 목표 인정량. 자유 학습과 짧은 진단은 넣지 않는다 */
+  countedThisWeek: number
+  targetThisWeek: number
+  /** 목표가 0이면 null (미산정) */
+  achievementRate: number | null
+  lastWeek: { counted: number; target: number; achievementRate: number | null } | null
+  comment: { status: string; message: string; tips: string[] }
+}
+
 export interface AnswerRequest {
   itemId: number
   choice: Choice
   elapsedMs: number | null
+}
+
+/** 정답, 해설, 해석, 유형, 전에 고른 답이 없다 (API명세서 4-1) */
+export interface ReviewItem {
+  reviewId: number
+  round: number
+  part: number
+  group: null
+  sentence: string
+  choices: Partial<Record<ChoiceKey, string>>
+  nextReviewDate: string
+}
+
+/** GET /api/reviews/today. items가 비고 restCount가 1 이상이면 오늘 복습을 마친 것이다 */
+export interface TodayReviews {
+  items: ReviewItem[]
+  restCount: number
+}
+
+export interface WordCard {
+  wordId: number
+  word: string
+  meaning: string
+  example: string | null
+  exampleMeaning: string | null
+}
+
+/** 답을 낸 뒤에만 온다 (API명세서 7-2) */
+export interface WordResult {
+  choice: ChoiceKey
+  correct: boolean
+  answer: ChoiceKey
+  wordId: number
+  meaning: string
+  example: string | null
+  exampleMeaning: string | null
+  nextReviewDate: string | null
+}
+
+/** result가 null이면 정답, 뜻, 예문이 어디에도 없다 */
+export interface WordItem {
+  itemId: number
+  word: string
+  choices: Record<ChoiceKey, string>
+  result: WordResult | null
+}
+
+/** POST /api/words/today */
+export interface WordTest {
+  date: string
+  items: WordItem[]
 }
