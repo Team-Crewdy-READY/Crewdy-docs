@@ -74,7 +74,7 @@ function getAnalysis(): Analysis {
         part: 5,
         ...text,
         lesson: lesson ? { lessonId: lesson.lessonId, title: lesson.title } : null,
-        wrongAnswerIds: answers.filter(({ type, correct }) => type === text.type && !correct).map(({ answerId }) => answerId),
+        wrongAnswerIds: answers.flatMap(({ type, correct, answerId }) => (type !== text.type || correct || answerId === null ? [] : [answerId])),
       }
     }),
   }

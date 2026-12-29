@@ -4,6 +4,7 @@ import { me } from './account'
 import { analysisMock, resetAnalysis, SAMPLE_LESSON } from './analysis'
 import { resetContent, stock, stopPermission } from './content'
 import { L1, L2, L2_NEXT_DAY, L2_NO_WEAK, L3, setHistory } from './history'
+import { reviewResults } from './reviews'
 import { L1_QUESTION_IDS, results, solve, todaySet } from './study'
 import { wordResults } from './words'
 
@@ -111,6 +112,7 @@ const scenarios: Record<string, () => void> = {
 /** 가짜 서버를 켤 때마다 처음부터 시작한다. 모르는 이름이면 목표를 정하기 전의 L1이다. */
 export function startScenario(name: string | null) {
   results.clear()
+  reviewResults.clear()
   wordResults.clear()
   resetContent()
   resetAnalysis()

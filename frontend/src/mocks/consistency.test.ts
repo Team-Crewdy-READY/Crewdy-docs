@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from 'vitest'
 import { getAnalysis } from '@/features/ai/api'
-import { getPlan, getProgress, getTodayReviews, openTodayStudy, openTodayWords, submitAnswer, submitWord } from '@/features/learning/api'
+import { getPlan, getProgress, getTodayReviews, openTodayStudy, openTodayWords, submitAnswer, submitReview, submitWord } from '@/features/learning/api'
 import type { StudySet } from '@/features/learning/types'
 import { me } from './account'
 import { questions } from './questions'
@@ -66,6 +66,29 @@ test('[검증시나리오 5장] L2가 오늘 세트를 모두 맞히면 문서�
     ['접속사', 12, 7, 58],
   ])
   expect(await getPlan()).toMatchObject({ countedThisWeek: 54, targetThisWeek: 140, achievementRate: 39 })
+})
+
+/** 오늘 복습을 모두 맞힌다 */
+async function solveReviews() {
+  const saved = []
+  for (const { reviewId, round, sentence } of (await getTodayReviews()).items) {
+    saved.push(await submitReview({ reviewId, round, choice: answerOf(sentence), elapsedMs: 15_000 }))
+  }
+  return saved.map(({ nextReviewDate }) => nextReviewDate)
+}
+
+test('[검증시나리오 5장] 복습은 복습 수와 학습 시간에만 들어가고 정답률과 푼 문제 수는 그대로다', async () => {
+  startScenario('l2')
+  const before = await getProgress()
+  expect(await solveReviews()).toEqual(['2027-01-16', '2027-01-16', '2027-01-16', '2027-01-16', '2027-01-20'])
+  expect(await getProgress()).toEqual({ ...before, reviewedThisWeek: 10, studySecondsToday: 75, studySecondsThisWeek: 1293, studyDates: [...before.studyDates, '2027-01-13'] })
+})
+
+test('L3와 01-14의 복습도 푼 날부터 다음 복습일을 센다', async () => {
+  startScenario('l3')
+  expect(await solveReviews()).toEqual(Array(5).fill('2027-01-16'))
+  startScenario('nextday')
+  expect(await solveReviews()).toEqual(['2027-01-17', '2027-01-17', '2027-01-17', '2027-01-17', '2027-01-21'])
 })
 
 test('[검증시나리오 2장] L1이 세트와 단어 열 개를 마치면 543초이고, 단어는 푼 문제 수에 들어가지 않는다', async () => {

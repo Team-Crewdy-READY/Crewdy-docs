@@ -3,6 +3,7 @@ import { me } from './account'
 import type { MockHandler } from './handler'
 import { getHistory } from './history'
 import { questions } from './questions'
+import { reviewResults } from './reviews'
 import { results, todaySet } from './study'
 import { wordResults } from './words'
 
@@ -67,7 +68,7 @@ function getProgress(): Progress {
   const { firstAnswers, level, causes, week, studyDates } = getHistory()
   const today = [...results.values()]
   const correctToday = today.filter(({ correct }) => correct).length
-  const secondsToday = Math.round(sum(today.map(({ elapsedMs }) => elapsedMs ?? 0)) / 1000) + wordResults.size * SECONDS_PER_WORD
+  const secondsToday = Math.round(sum([...today, ...reviewResults.values()].map(({ elapsedMs }) => elapsedMs ?? 0)) / 1000) + wordResults.size * SECONDS_PER_WORD
   const types = getTypes()
   return {
     types,
@@ -89,12 +90,11 @@ function getProgress(): Progress {
     correctThisWeek: week.correct + correctToday,
     wrongThisWeek: week.wrong + today.length - correctToday,
     excludedThisWeek: week.excluded,
-    // shortcut: 오늘 푼 복습은 더하지 않는다. 답을 내는 가짜 API가 생기면 잇는다 (#68)
-    reviewedThisWeek: week.reviewed,
+    reviewedThisWeek: week.reviewed + reviewResults.size,
     wordsThisWeek: week.words + wordResults.size,
     studySecondsToday: secondsToday,
     studySecondsThisWeek: week.seconds + secondsToday,
-    studyDates: today.length || wordResults.size ? [...studyDates, me.today] : studyDates,
+    studyDates: today.length || reviewResults.size || wordResults.size ? [...studyDates, me.today] : studyDates,
     estimatedScore: { status: 'NOT_READY', missing: ['LC', 'PART6', 'PART7'], lc: null, rc: null, total: null },
   }
 }
