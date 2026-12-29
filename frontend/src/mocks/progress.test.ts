@@ -1,6 +1,5 @@
 import { beforeEach, expect, test } from 'vitest'
-import { getPlan } from '@/features/ai/api'
-import { getProgress, openTodayStudy, submitAnswer } from '@/features/learning/api'
+import { getPlan, getProgress, openTodayStudy, submitAnswer } from '@/features/learning/api'
 import { startScenario } from './scenarios'
 import { installMockServer } from './server'
 

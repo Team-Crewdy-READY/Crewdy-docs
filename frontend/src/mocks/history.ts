@@ -1,5 +1,4 @@
-import type { Plan } from '@/features/ai/types'
-import type { Cause } from '@/features/learning/types'
+import type { Cause, Plan } from '@/features/learning/types'
 import { me } from './account'
 
 /** 오늘 전까지의 기록. 원본은 가상데이터 5·6장이고, 오늘 푼 답은 progress.ts와 plan.ts가 더한다. */
