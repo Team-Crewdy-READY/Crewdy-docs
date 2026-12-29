@@ -16,7 +16,7 @@
 ```
 com.ready.toeic
 ├─ global                보안, 오류 응답, Clock
-├─ account               계층마다 폴더. 공개: 목표와 AI 동의
+├─ account               계층마다 폴더. 공개: 목표, AI 동의, 계정 행 잠그기
 ├─ content               계층마다 폴더. 공개: 풀이용 값과 채점용 값을 따로
 ├─ learning              책임마다 폴더를 두고 그 안을 계층으로 나눈다 (D-037)
 │  ├─ shared/            정답률과 약한 유형 계산 (순수 함수, 한 곳) 🟡
