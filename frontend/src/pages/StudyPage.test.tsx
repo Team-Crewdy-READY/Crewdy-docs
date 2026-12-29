@@ -113,3 +113,24 @@ test('[화면설계 2-2] 나갔다 오면 이어서 풀고, 마지막 문제 다
   }
   expect(await screen.findByRole('heading', { name: '오늘 결과' })).toBeTruthy()
 })
+
+test('[D03] 화면을 벗어난 시간은 푼 시간에 넣지 않는다', async () => {
+  let now = 1000
+  vi.spyOn(performance, 'now').mockImplementation(() => now)
+  const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+  const passTime = (ms: number, hide: boolean) => {
+    now += ms
+    hidden.mockReturnValue(hide)
+    fireEvent(document, new Event('visibilitychange'))
+  }
+  open()
+  await pick('모르겠어요')
+  passTime(5_000, true)
+  passTime(60_000, false)
+  now += 3_000
+  const fetchSpy = vi.spyOn(globalThis, 'fetch')
+  press('정답 확인')
+  await screen.findByRole('heading', { name: '아쉬워요' })
+  const [, init] = fetchSpy.mock.calls.find(([input]) => String(input).endsWith('/answer'))!
+  expect(JSON.parse(String(init!.body)).elapsedMs).toBe(8_000)
+})

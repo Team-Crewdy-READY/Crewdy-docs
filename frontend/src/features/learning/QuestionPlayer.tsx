@@ -30,13 +30,27 @@ export function QuestionPlayer({ question, number, onSubmit, onNext }: QuestionP
   const [choice, setChoice] = useState<Choice | null>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'failed'>('idle')
   const [result, setResult] = useState<AnswerResult | null>(null)
-  const startedAt = useRef(0)
+  // 푼 시간. shownAt은 화면이 보이기 시작한 때이고, 숨은 동안에는 null이다
+  const watch = useRef<{ total: number; shownAt: number | null }>({ total: 0, shownAt: null })
   const sentenceRef = useRef<HTMLHeadingElement>(null)
   const resultRef = useRef<HTMLHeadingElement>(null)
 
+  // 화면을 벗어나면 시간을 멈춘다 (D03)
+  useEffect(() => {
+    const time = watch.current
+    function track() {
+      if (!document.hidden) time.shownAt ??= performance.now()
+      else if (time.shownAt !== null) {
+        time.total += performance.now() - time.shownAt
+        time.shownAt = null
+      }
+    }
+    track()
+    document.addEventListener('visibilitychange', track)
+    return () => document.removeEventListener('visibilitychange', track)
+  }, [])
   // 화면 읽기 프로그램이 바뀐 것을 알 수 있게 초점을 옮긴다 (화면설계 3-3)
   useEffect(() => {
-    startedAt.current = performance.now()
     sentenceRef.current?.focus()
   }, [])
   useEffect(() => {
@@ -46,8 +60,10 @@ export function QuestionPlayer({ question, number, onSubmit, onNext }: QuestionP
   async function submit() {
     if (!choice) return
     setStatus('sending')
+    const { total, shownAt } = watch.current
+    const elapsedMs = total + (shownAt === null ? 0 : performance.now() - shownAt)
     try {
-      setResult(await onSubmit(choice, Math.round(performance.now() - startedAt.current)))
+      setResult(await onSubmit(choice, Math.round(elapsedMs)))
     } catch {
       setStatus('failed')
     }
