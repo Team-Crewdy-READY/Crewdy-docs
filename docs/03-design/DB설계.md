@@ -145,12 +145,12 @@ erDiagram
 | 학습 세트 | 한 번에 내는 문제들. **오늘의 학습, 자유 학습, 짧은 진단**의 세 종류. 고른 이유도 함께 남긴다 | 세트·풀이·복습 | `study_set`. 짧은 진단은 고른 방법 `DIAGNOSIS`로 구분한다 |
 | 세트 문제 | 세트에 담긴 문제 하나 | 세트·풀이·복습 | `study_item` |
 | 첫 풀이 | 처음 낸 답과 결과, 푼 시간, 틀린 원인. 고치지 않는다 | 세트·풀이·복습 | `answer` |
-| 고른 원인 | 틀린 원인이 "알 수 없음"일 때 학습자가 고른 원인. 첫 풀이마다 하나까지다. 처음 붙은 원인은 그대로 두고, 원인별 수는 고른 것으로 센다. 건너뛰면 남기지 않는다 (D-047) | 세트·풀이·복습 | `answer_cause` (제안) |
+| 고른 원인 | 틀린 원인이 "알 수 없음"일 때 학습자가 고른 원인. 첫 풀이마다 하나까지다. 처음 붙은 원인은 그대로 두고, 원인별 수는 고른 것으로 센다. 건너뛰면 남기지 않는다 (D-047) | 세트·풀이·복습 | `answer_cause` |
 | 수준 | 파트마다 1~5 | 세트·풀이·복습 | `learner_level` |
 | 오답 복습 | 틀린 문제의 복습 단계와 다음 복습일 | 세트·풀이·복습 | `review` |
-| 오늘 복습 | 그날 내기로 고른 오답 복습. 복습 이행률의 "그날 낸 수"가 된다 (D-065) | 세트·풀이·복습 | `today_review` (제안) |
+| 오늘 복습 | 그날 내기로 고른 오답 복습. 복습 이행률의 "그날 낸 수"가 된다 (D-065) | 세트·풀이·복습 | `today_review` |
 | 복습 풀이 | 복습일이 되어 푼 답 | 세트·풀이·복습 | `review_answer` |
-| 미리 풀기 | 복습일 전에 푼 기록. 학습 시간에만 넣고 복습 단계를 바꾸지 않는다 (D-057). 두 번 온 요청은 **복습과 `attemptId`**로 가려내며, 이 둘이 같은 기록은 하나뿐이다 | 세트·풀이·복습 | `early_practice` (제안) |
+| 미리 풀기 | 복습일 전에 푼 기록. 학습 시간에만 넣고 복습 단계를 바꾸지 않는다 (D-057). 두 번 온 요청은 **복습과 `attemptId`**로 가려내며, 이 둘이 같은 기록은 하나뿐이다 | 세트·풀이·복습 | `early_practice` |
 | 어휘 테스트 · 문항 | 하루의 단어들과 단어마다 낸 답 | 세트·풀이·복습 | `word_set` · `word_item` |
 | 단어 복습 | 단어의 복습 단계와 다음 복습일 | 세트·풀이·복습 | `word_review` |
 | 공식 성적 (M2) | 동의한 학습자가 넣는 실제 점수 | 세트·풀이·복습 ❓ | `official_score` |
@@ -184,12 +184,12 @@ erDiagram
 
 | # | 질문 (1-5) | 이렇게 둔다 | 근거 | 확인할 사람 |
 | --- | --- | --- | --- | --- |
-| 1 | 미리 풀기, 고른 원인, 오늘 복습을 담을 곳 | **새 표 셋** `early_practice`, `answer_cause`, `today_review` (제안) | 첫 풀이는 고치지 않으므로 `answer`에 칸을 더해 나중에 채울 수 없다 (D-009). `review_answer`는 (복습, 회차) UNIQUE인데 미리 풀기는 회차를 바꾸지 않아 여러 번 담을 수 없다 (D-057). 오늘 복습은 하루에 여러 줄이다 (D-065) | 세트·풀이·복습 (양다연) |
+| 1 | 미리 풀기, 고른 원인, 오늘 복습을 담을 곳 | **새 표 셋** `early_practice`, `answer_cause`, `today_review`. 양다연 확인, D03에도 반영 | 첫 풀이는 고치지 않으므로 `answer`에 칸을 더해 나중에 채울 수 없다 (D-009). `review_answer`는 (복습, 회차) UNIQUE인데 미리 풀기는 회차를 바꾸지 않아 여러 번 담을 수 없다 (D-057). 오늘 복습은 하루에 여러 줄이다 (D-065) | 세트·풀이·복습 (양다연) |
 | 2 | AI의 구성과 견줄 규칙의 구성 | 새 표 없음. 규칙의 구성은 `study_set.pick_reason`(추천 이유), AI의 구성은 `ai_report.result_json` | D03 「오늘 세트의 문제 고르기」, D04 「규칙과 견주는 방법」에 이미 적혀 있다 | 추천·계획, AI 분석 |
 | 3 | 확정한 주간 실적의 주인과 저장 | 추천·계획이 `weekly_result`에 쓴다 | D03 「책임」 표, D-043 (지난주 달성률은 저장한다) | 추천·계획, 집계·현황 |
 | 4 | 유형과 유형 묶음을 표로 둘지 | **표로 둔다** `question_type`, `type_group`. 유형 목록의 순서는 `sort_order` | 순서를 칸(`sort_order`)으로 두고, 문제와 개념 자료가 외래키로 가리켜 없는 유형을 DB가 막는다. 묶음은 임시 기준이라(D-058) 바꾸기 쉬워야 한다 | 콘텐츠 |
 | 5 | 단어의 여러 뜻과 예문 | **`word_meaning`에 뜻마다 한 줄** (순번 1부터). M1의 파일과 화면은 순번 1 하나만 쓰고, 어휘 테스트도 순번 1의 뜻으로 낸다 | 기획안 5-6 ("여러 개 담을 수 있게 표를 준비하고, M1의 화면에는 하나만"). D02도 같이 고쳤다 | 콘텐츠 |
-| 6 | 기록을 한곳에 둘지, 기록의 주인 | **나눈다**: 고친 이력, 콘텐츠 작업 기록, 권한 기록, 조회 기록, 탈퇴 처리 기록이 표 하나씩. 고친 이력과 작업 기록은 콘텐츠, 권한·조회 기록은 계정 운영, 탈퇴 처리 기록은 회원·목표가 쓴다. M1에는 개발팀이 권한과 탈퇴를 처리하므로(기획안 5-8) 처리한 계정(`*_by`)을 비우고 `processed_note`에 개발팀원의 GitHub 아이디를 남긴다. 조회 기록도 같다. 이 칸들은 개발규칙 5장의 데이터 인벤토리에 #140에서 넣는다 | 보관 기간과 칸이 다르다 (D-049, D02). 탈퇴는 회원·목표가 묶는다 (이벤트스토밍 9·12장). 운영 관리자 계정은 M2부터 만든다 (D01) | 콘텐츠, 계정 운영, 회원·목표 |
+| 6 | 기록을 한곳에 둘지, 기록의 주인 | **나눈다**: 고친 이력, 콘텐츠 작업 기록, 권한 기록, 조회 기록, 탈퇴 처리 기록이 표 하나씩. 고친 이력과 작업 기록은 콘텐츠, 권한·조회 기록은 계정 운영, 탈퇴 처리 기록은 회원·목표가 쓴다. M1에는 개발팀이 권한과 탈퇴를 처리하므로(기획안 5-8) 처리한 계정(`*_by`)을 비우고 `processed_note`에 개발팀원의 GitHub 아이디를 남긴다. 조회 기록과, 허락 상태를 고친 콘텐츠 작업 기록도 같다. 이 칸들은 개발규칙 5장의 데이터 인벤토리에 #140에서 넣는다 | 보관 기간과 칸이 다르다 (D-049, D02). 탈퇴는 회원·목표가 묶는다 (이벤트스토밍 9·12장). 운영 관리자 계정은 M2부터 만든다 (D01) | 콘텐츠, 계정 운영, 회원·목표 |
 | 7 | 문제 오류 알리기의 주인 | **콘텐츠**. 학습은 콘텐츠의 공개 UseCase로 접수만 부탁한다 | 표와 처리 API가 D02에 있고, 의존은 학습 → 콘텐츠 한쪽뿐이다 (D-038) | 콘텐츠, 세트·풀이·복습 |
 | 8 | 탈퇴할 때 권한 기록을 지울지 | ❓ 기획안 11장의 개인정보 보관 기간과 함께 정한다 (최은정). 그래서 권한 기록과 조회 기록의 **대상 계정에 외래키를 걸지** 정하지 않았다. 지우지 않기로 하면 번호만 남긴다 | 기획안 8장(지운다)과 D-049(3년)가 부딪친다 | 회원·목표, 계정 운영 |
 | 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | **M1:** 파일럿 지표의 주 1회 합계는 M1에 저장한다. 표와 칸은 ❓ (집계·현황, #136에서 정한다). **M2:** 지문 묶음의 고르던 답은 ❓ M2 표와 함께 정한다 | 기획안 10장, PRD (M1에는 주 1회 합계 저장만), D-047 | 집계·현황 (류다연), 세트·풀이·복습 (양다연) |
@@ -237,7 +237,9 @@ erDiagram
   review ||--o{ today_review : review_id
   question ||--o{ today_review : question_id
   review ||--o{ review_answer : review_id
+  question ||--o{ review_answer : question_id
   review ||--o{ early_practice : review_id
+  question ||--o{ early_practice : question_id
   account ||--o{ word_set : account_id
   word_set ||--|{ word_item : word_set_id
   word ||--o{ word_item : word_id
@@ -248,8 +250,8 @@ erDiagram
   account ||--o{ ai_report : account_id
 ```
 
-- `answer`와 `review`는 외래키로 잇지 않고 (계정, 문제)로 만난다. 고친 문제로 넘어간 복습은 새 문제의 첫 풀이가 없어 만나지 않는다 (D-065, D-067). 복습이 있는 문제와, 남은 복습이 있는 옛 문제에 이어진 새 문제는 (아직 넘어가지 않았어도) 세트에 내지 않으므로 넘어간 뒤에도 만나지 않는다 ([D03](../02-planning/domains/D03_학습.md) 「안 푼 문제」). ❓ 오늘 세트에 새 문제가 **이미 담긴 뒤** 옛 문제와 이어지면 (계정, 문제) UNIQUE가 부딪칠 수 있다 (세트·풀이·복습, 양다연).
-- `review_answer`와 `early_practice`에는 푼 문제가 없어, 복습이 새 문제로 넘어간 뒤 같은 요청이 다시 오면 처음 결과에 새 문제의 정답과 해설이 붙을 수 있다 (API명세서 4-2, 4-3). 두 표에 `question_id`를 둘지는 ❓ (세트·풀이·복습, 양다연).
+- `answer`와 `review`는 외래키로 잇지 않고 (계정, 문제)로 만난다. 고친 문제로 넘어간 복습은 새 문제의 첫 풀이가 없어 만나지 않는다 (D-065, D-067). 복습이 있는 문제와, 남은 복습이 있는 옛 문제에 이어진 새 문제는 (아직 넘어가지 않았어도) 세트에 내지 않으므로 넘어간 뒤에도 만나지 않는다 ([D03](../02-planning/domains/D03_학습.md) 「안 푼 문제」). 오늘 세트에 새 문제가 이미 담긴 뒤 옛 문제와 이어져도, 복습은 다음 오늘 세트를 만들 때 문제를 고르기 전에만 넘긴다. 그때 새 문제를 이미 풀었으면 옛 복습을 끝내므로 (계정, 문제) UNIQUE가 부딪치지 않는다 (D03 「고친 문제로 바뀜」).
+- `review_answer`와 `early_practice`는 푼 때의 문제(`question_id`)를 남긴다. 복습이 새 문제로 넘어간 뒤 같은 요청이 다시 와도 이 문제로 처음 결과를 주므로, 풀지 않은 새 문제의 정답과 해설이 나가지 않는다 (API명세서 4-2, 4-3).
 - `ai_report.target_id`는 종류에 따라 `study_set`이나 `study_plan`을 가리켜 외래키를 걸지 않는다 (D04).
 - `today_review`는 API명세서 4-1대로 (계정, 날짜, 복습)으로 한 줄씩 저장한다. 이 UNIQUE가 "한 복습은 하루에 한 번"을 지킨다. 고른 때의 문제(`question_id`)도 남긴다. 복습이 새 문제로 넘어가 `review.question_id`가 바뀌어도, 그날 숨겨진 문제를 빼고 세는 복습 이행률을 다시 계산할 수 있어야 하기 때문이다 (D-065).
 - 학습자가 탈퇴하면 그 계정의 학습 표는 함께 지운다 (기획안 8장). `question_report.reporter_account_id`만 비운다 (D02).
@@ -282,10 +284,10 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `word_meaning` | id, word_id, seq, meaning, example, example_meaning | word_id → word | (word_id, seq) |
 | `lesson` | id, part, type_id, title, body, provider, permission_status, status, import_file_id | type_id → question_type, import_file_id → import_file | (part, type_id, title) |
 | `question_edit_log` | id, question_id, before_explanation, after_explanation, before_translation, after_translation, reason, edited_by, edited_at | question_id → question, edited_by → account | |
-| `content_status_log` | id, question_id, word_id, lesson_id, action, reason_kind, reason, before_value, after_value, acted_by, acted_at | question_id, word_id, lesson_id → 각 표 (**셋 중 하나만** 채운다, CHECK), acted_by → account | |
+| `content_status_log` | id, question_id, word_id, lesson_id, action, reason_kind, reason, before_value, after_value, acted_by, processed_note, acted_at | question_id, word_id, lesson_id → 각 표 (**셋 중 하나만** 채운다, CHECK), acted_by → account | |
 | `question_report` | id, question_id, reporter_account_id, reason, reported_at, result, closed_by, closed_at | question_id → question, reporter_account_id → account (탈퇴하면 비움), closed_by → account | (reporter_account_id, question_id) |
 
-- `content_status_log`의 before_value, after_value는 허락 상태를 고친 기록에만 쓴다 (D02).
+- `content_status_log`의 before_value, after_value는 허락 상태를 고친 기록에만 쓴다 (D02). M1에는 허락 상태를 개발팀이 고치므로(D02), 그 기록은 acted_by를 비우고 processed_note에 개발팀원의 GitHub 아이디를 남긴다.
 
 **D03 `learning`**
 
@@ -297,11 +299,11 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `study_set` | id, account_id, study_date, seq, free_part, free_type_id, requested_count, picked_by, pick_reason | account_id → account, free_type_id → question_type | (account_id, study_date, seq) |
 | `study_item` | id, study_set_id, question_id, item_order | study_set_id → study_set, question_id → question | (study_set_id, question_id) |
 | `answer` | id, account_id, question_id, study_item_id, choice, is_correct, elapsed_ms, cause, level_at, answered_at | account_id → account, question_id → question, study_item_id → study_item | (account_id, question_id), (study_item_id) (제안) |
-| `answer_cause` (제안) | answer_id, cause, picked_at | answer_id → answer (기본키) | |
+| `answer_cause` | answer_id, cause, picked_at | answer_id → answer (기본키) | |
 | `review` | id, account_id, question_id, stage, round, next_review_on | account_id → account, question_id → question | (account_id, question_id) |
-| `today_review` (제안) | id, account_id, study_date, review_id, question_id, pick_order | account_id → account, review_id → review, question_id → question | (account_id, study_date, review_id) |
-| `review_answer` | id, review_id, stage, round, choice, is_correct, elapsed_ms, answered_at | review_id → review | (review_id, round) |
-| `early_practice` (제안) | id, review_id, attempt_id, choice, is_correct, elapsed_ms, answered_at | review_id → review | (review_id, attempt_id) |
+| `today_review` | id, account_id, study_date, review_id, question_id, pick_order | account_id → account, review_id → review, question_id → question | (account_id, study_date, review_id) |
+| `review_answer` | id, review_id, question_id, stage, round, choice, is_correct, elapsed_ms, answered_at | review_id → review, question_id → question | (review_id, round) |
+| `early_practice` | id, review_id, question_id, attempt_id, choice, is_correct, elapsed_ms, answered_at | review_id → review, question_id → question | (review_id, attempt_id) |
 | `word_set` | id, account_id, study_date | account_id → account | (account_id, study_date) |
 | `word_item` | id, word_set_id, word_id, choices, choice, is_correct (제안), elapsed_ms | word_set_id → word_set, word_id → word | (word_set_id, word_id) (제안) |
 | `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
@@ -318,7 +320,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | --- | --- |
 | D01 `account` | `account`, `email_code`, `learning_goal`, `role_change_log`(제안), `account_view_log`(제안), `withdrawal_log`(제안) |
 | D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `word_meaning`, `lesson`, `type_group`, `question_type`, `import_file`, `question_edit_log`, `content_status_log`, `question_report` |
-| D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`(제안), `review`, `today_review`(제안), `review_answer`, `early_practice`(제안), `word_set`, `word_item`, `word_review`, `official_score`(M2) |
+| D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`, `review`, `today_review`, `review_answer`, `early_practice`, `word_set`, `word_item`, `word_review`, `official_score`(M2) |
 | D04 `ai` | `ai_report` |
 
 데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다 ❓. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장).
@@ -337,6 +339,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-29 | 논리 ERD 3차 리뷰 반영: 복습 풀이·미리 풀기에 푼 때의 문제를 더함, 넘긴 복습과 (계정, 문제) UNIQUE의 ❓를 정함(D03), 콘텐츠 작업 기록에도 `processed_note` | #134 |
 | 2026-12-29 | 논리 ERD 2차 리뷰 반영: `today_review`에 고른 때의 문제를 더함, 넘어간 복습의 새 문제는 세트에 내지 않음(D03), 조회 기록에도 `processed_note`, `question_group`은 11장 ❓로, 복습 풀이·미리 풀기의 문제 칸은 ❓ | #134 |
 | 2026-12-29 | 논리 ERD 리뷰 반영: 유형·단어 뜻(`word_meaning`)·기록의 주인·문제 오류의 ❓를 정함, `today_review`를 (계정, 날짜, 복습)으로, 탈퇴 처리 기록은 회원·목표, M1의 처리한 사람은 `processed_note`, 파일럿 주 1회 합계를 M1로 나눔, 그림에 빠진 선을 더함 | #134 |
 | 2026-12-29 | 2장 논리 ERD를 더함: 1-5의 답, 관계 그림, 표마다 칸과 키. ❓였던 표 이름을 정함 (제안). 2·3장을 3·4장으로 바꿈 | #134 |
