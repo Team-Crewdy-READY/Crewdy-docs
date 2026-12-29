@@ -83,11 +83,11 @@ export function ReviewsPage() {
     const home = <Button onClick={() => navigate('/')}>홈으로</Button>
     if (items.length > 0) {
       return (
-        <section aria-labelledby="review-today" className={`${card} flex flex-col gap-5 p-5`}>
+        <section aria-labelledby="review-today" className={`${card} flex flex-col gap-4 p-4`}>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
-              <h2 id="review-today" className="flex items-center gap-3 text-lg font-bold">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-selected text-primary">
+              <h2 id="review-today" className="flex items-center gap-3 font-bold">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-selected text-primary">
                   <Icon name="reset" />
                 </span>
                 오늘 복습
@@ -122,7 +122,7 @@ export function ReviewsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <h1 ref={titleRef} tabIndex={-1} className="text-title outline-none">
         오답 복습
       </h1>
