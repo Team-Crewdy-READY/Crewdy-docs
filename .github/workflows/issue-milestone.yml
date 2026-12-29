@@ -1,0 +1,33 @@
+# 마일스톤 없이 연 이슈에 지금 마일스톤을 단다 (CONTRIBUTING 1장, #132).
+# 지금 마일스톤: 열린 마일스톤 가운데 마감일이 오늘(KST) 이후로 가장 가까운 것. 없으면 달지 않는다.
+name: issue-milestone
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  issue-milestone:
+    name: issue-milestone
+    if: github.event.issue.milestone == null
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 지금 마일스톤 달기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          today=$(TZ=Asia/Seoul date +%F)
+          title=$(gh api "repos/$REPO/milestones?state=open&per_page=100" --jq "
+            [.[] | select(.due_on != null and (.due_on[0:10] >= \"$today\"))]
+            | sort_by(.due_on) | first | .title // empty")
+          if [ -z "$title" ]; then
+            echo "::notice::마감일이 $today 이후인 열린 마일스톤이 없어 달지 않습니다."; exit 0
+          fi
+          gh issue edit "$ISSUE" --repo "$REPO" --milestone "$title"
+          echo "#$ISSUE 에 '$title' 을 달았습니다."
