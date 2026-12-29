@@ -294,7 +294,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `learner_level` | id, account_id, part, level, leveled_at | account_id → account | (account_id, part) |
 | `study_set` | id, account_id, study_date, seq, free_part, free_type_id, requested_count, picked_by, pick_reason | account_id → account, free_type_id → question_type | (account_id, study_date, seq) |
 | `study_item` | id, study_set_id, question_id, item_order | study_set_id → study_set, question_id → question | (study_set_id, question_id) |
-| `answer` | id, account_id, question_id, study_item_id, choice, is_correct, elapsed_ms, cause, level_at, answered_at | account_id → account, question_id → question, study_item_id → study_item | (account_id, question_id), (study_item_id) |
+| `answer` | id, account_id, question_id, study_item_id, choice, is_correct, elapsed_ms, cause, level_at, answered_at | account_id → account, question_id → question, study_item_id → study_item | (account_id, question_id), (study_item_id) (제안) |
 | `answer_cause` (제안) | answer_id, cause, picked_at | answer_id → answer (기본키) | |
 | `review` | id, account_id, question_id, stage, round, next_review_on | account_id → account, question_id → question | (account_id, question_id) |
 | `today_review` (제안) | id, account_id, study_date, review_id, pick_order | account_id → account, review_id → review | (account_id, study_date, review_id) |
