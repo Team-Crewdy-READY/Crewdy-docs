@@ -1,6 +1,6 @@
 # TRACE — 요구사항 추적표
 
-> 🟡 초안. 요구(R) → 기능(FR) → 화면 → API → 테이블 → 인수 조건 → 테스트를 한 줄로 잇는다. 2026-12-29의 `develop`(0296a87)을 기준으로 했다.
+> 🟡 초안. 요구(R) → 기능(FR) → 화면 → API → 테이블 → 인수 조건 → 테스트를 한 줄로 잇는다. 2026-12-29의 `develop`(2da5bb4)을 기준으로 했다.
 > **여기에서 새로 정하는 것은 없다.** 원본은 [요구사항명세서](요구사항명세서.md), [화면설계](../03-design/화면설계.md), [API명세서](../03-design/API명세서.md), [도메인 문서](domains/README.md)이고, 다르면 원본이 맞다.
 
 ## 1. 읽는 법
@@ -16,8 +16,8 @@
 
 | 요구 | 기능 | M0에 보이는 것 |
 | --- | --- | --- |
-| R1 취약점 분석 | FR-LRN-003, FR-AI-001 | O |
-| R2 맞춤 추천 | FR-LRN-001, FR-LRN-004, FR-LRN-017, FR-AI-004, FR-AI-005 | FR-LRN-001만 |
+| R1 취약점 분석 | FR-LRN-003, FR-LRN-018, FR-AI-001 | FR-LRN-018 빼고 |
+| R2 맞춤 추천 | FR-LRN-001, FR-LRN-004, FR-LRN-017, FR-LRN-018, FR-AI-004, FR-AI-005 | FR-LRN-001만 |
 | R3 오답과 반복 | FR-LRN-005, FR-LRN-006, FR-LRN-015, FR-ETC-002, FR-AI-001 | FR-LRN-015 빼고 |
 | R4 예상 점수 | FR-LRN-012, FR-LRN-016 | FR-LRN-012의 안내만 |
 | R5 맞춤 어휘 | FR-LRN-007, FR-LRN-008 | O |
@@ -30,7 +30,7 @@
 | R12 관리자 페이지 | FR-CNT-001 ~ FR-CNT-009, FR-ACC-009 | FR-CNT-004, FR-CNT-009 |
 | R13 앱과 웹 | FR-APP-001 | 휴대폰 크기의 화면만 |
 | R14 자료 추가 | FR-CNT-001, FR-CNT-002, FR-CNT-006, FR-AI-003 | 문제 목록만 |
-| R15 일반 학습자 | FR-ACC-001, FR-ACC-002, FR-ACC-004, FR-ACC-006, FR-ACC-007, FR-ACC-008 | 없음 (M1) |
+| R15 일반 학습자 | FR-ACC-001, FR-ACC-002, FR-ACC-004, FR-ACC-006, FR-ACC-007, FR-ACC-008, FR-ACC-010 | 없음 (M1) |
 
 **R1~R15 모두 기능이 하나 이상 있다.** FR-ETC-003(문제 오류 알리기)은 요구에는 없지만 하기로 한 것이다 (기획안 4장).
 
@@ -48,6 +48,7 @@
 | FR-ACC-007 AI 분석 동의 | M1 | `/signup`, `/goal`, 내 정보 ❓ | `PUT /api/me/ai-consent` | `account` | 3-3 | - |
 | FR-ACC-008 탈퇴 | M1 | 내 정보 ❓ | ❓ | 계정의 모든 표, `withdrawal_log`† | 3-3 | - |
 | FR-ACC-009 계정 운영 | M2 | 서비스 운영 ❓ | ❓ | `role_change_log`†, `account_view_log`† | 3-3 | - |
+| FR-ACC-010 내 정보와 문의 | M1 | 내 정보 ❓, `/login` (문의할 곳) | `GET /api/me`. 나머지는 FR-ACC-003, FR-ACC-004, FR-ACC-007, FR-ACC-008의 API | `account`, `learning_goal` (읽기만) | 3-3 | - |
 
 ### 3-2. 콘텐츠 (D02)
 
@@ -70,7 +71,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | FR-LRN-001 오늘의 학습 | M0 M1 | `/`, `/study` | `POST /api/study/today` | `study_set`, `study_item` | 3-1 #10~17, 3-4 | `HomePage`, `homeState`, `ClosingNotice`, `scenarios` |
 | FR-LRN-002 풀이와 채점 | M0 M1 | `/study`, `/study/result` | `POST /api/study/items/{itemId}/answer` | `answer` | 3-1 #20, #25, 3-2 #1~10 | `StudyPage`, `StudyResultPage`, `study` |
-| FR-LRN-003 취약점 계산 | M0 M1 | `/study/result`, `/progress` | `GET /api/me/progress`, `POST /api/study/short-diagnosis` | `answer` (읽기만), `study_set` | 3-1 #21~23, 3-4 | `StudyResultPage`, `homeState`, `progress` |
+| FR-LRN-003 취약점 계산 | M0 M1 | `/study/result`, `/progress` | `GET /api/me/progress` | `answer` (읽기만) | 3-1 #21~23, 3-4 | `StudyResultPage`, `homeState`, `progress` |
 | FR-LRN-004 수준과 난이도 | M1 | `/progress` ❓ | `GET /api/me/progress` | `learner_level` | 3-2 #13~15 | - |
 | FR-LRN-005 틀린 원인 | M0 M1 | `/study`, `/study/result` | `POST /api/study/items/{itemId}/answer`, `PUT /api/answers/{answerId}/cause` (M1) | `answer`, `answer_cause`† | 3-1 #24, 3-2 #16~18 | `study`, `scenarios`, `StudyResultPage` |
 | FR-LRN-006 오답 복습 | M0 M1 | `/reviews` | `GET /api/reviews/today`, `POST /api/reviews/{reviewId}/answer`, `GET /api/reviews` (M1), `POST /api/reviews/{reviewId}/early-practice` (M1) | `review`, `review_answer`, `today_review`†, `early_practice`† | 3-2 #19~25 | `ReviewsPage`, `reviewWord` |
@@ -85,6 +86,7 @@
 | FR-LRN-015 푼 문제 다시 보기 | M1 | `/progress`에서 들어감. 경로 ❓ | `GET /api/answers`, `GET /api/answers/{answerId}` | `answer`, `question` (읽기만) | 3-2 #26 | - |
 | FR-LRN-016 실제 성적 입력 | M2 | ❓ | `PUT /api/me/official-scores/{examDate}` (값 ❓) | `official_score` | 없음 (M2) | - |
 | FR-LRN-017 자유 학습 | M1 | `/study/free` | `POST /api/study/free` | `study_set`, `study_item` | 3-4 | - |
+| FR-LRN-018 짧은 진단 | M1 | 홈에서 시작. 화면 ❓ | `POST /api/study/short-diagnosis` | `study_set`, `study_item` | 3-4 | - |
 | FR-ETC-002 "모르겠어요" | M0 화면만, M1 | `/study` | `POST /api/study/items/{itemId}/answer` | `answer`, `review` | 3-2 #11 | `StudyPage` |
 
 ### 3-4. AI 분석 (D04)과 공통
@@ -109,23 +111,23 @@
 | NFR-PRV-001 AI에 보내는 값 | M1 | FR-AI-001, FR-AI-004 | 3-4 | - |
 | NFR-PRV-002 관리자 열람 제한 | M1 | `/api/admin`의 모든 응답 | 3-3 | 5명 기준의 화면만: `QuestionListPage`, `content` |
 | NFR-REL-001 중복 요청 | M1 | 답 제출, 세트 열기, 파일 등록 | 3-3 | 가짜 응답만: `study`, `ReviewsPage`, `reviewWord` |
-| NFR-REL-002 AI·관측 장애 | M1 | FR-LRN-001, FR-AI-001 | **없음** ❓ | - |
+| NFR-REL-002 AI·관측 장애 | M1 | FR-LRN-001, FR-AI-001 | 3-4, 3-5 | - |
 | NFR-REL-003 AI 판단 검사 | M1 | FR-AI-001, FR-AI-004 | 3-4 | - |
 | NFR-PER-001 응답 시간 | M1 | 모든 API | 3-5 (목표값 ❓) | - |
 | NFR-PER-002 동시 사용자 | M1 | 모든 API | 3-5 (사용자 수 ❓) | - |
 | NFR-USE-001 휴대폰 먼저 | M0 | 모든 학습자 화면 | 3-5 | **아직 없음.** 사람이 눌러 보는 확인이다 (#72) |
 | NFR-OPS-001 추적 | M1 | 모든 API와 AI 분석 | 3-5 | - |
+| NFR-OPS-002 파일럿 지표 | M1 | 이용 기록의 주 1회 합계. 담을 표와 칸 ❓ (#136) | 3-5 | - |
 
 ## 5. 끊긴 곳
 
-TRACE를 이으며 찾은 것이다. 여기서 정하지 않고 담당에게 묻는다.
+TRACE를 이으며 찾은 것이다. 여기서 정하지 않고 담당에게 묻는다. 풀린 것은 지우고 번호는 다시 쓰지 않는다. 4번(NFR-REL-002의 인수 조건)은 #146에서 풀렸다.
 
 | # | 끊긴 곳 | 무엇이 막히나 | 언제까지 (제안) |
 | --- | --- | --- | --- |
-| 1 | **"내 정보 · 문의"에 요구사항 번호가 없다.** 기획안 4장은 M1에 하기로 했고 화면설계에도 있다. 경로도 ❓ | 인수 조건과 이슈를 만들 수 없다. FR-ACC-007, FR-ACC-008이 들어갈 화면이다 | M1 전 |
-| 2 | **짧은 진단에 번호, 인수 조건, 화면이 없다.** API명세서는 FR-LRN-003에 붙였다. 번호는 기획안 11장에 이미 미정으로 있다 | 자유 학습(FR-LRN-017)과 달리 M1에서 확인할 기준이 없다 | M1 전 |
-| 3 | **파일럿 지표(D-051)에 요구사항 번호가 없다.** 저장할 곳은 #136에서 정한다 | 주 1회 합계가 M1 할 일에서 빠질 수 있다 | M1 전 |
-| 4 | **NFR-REL-002에 인수 조건이 없다** | "AI가 멈춰도 학습은 된다"를 무엇으로 통과시킬지 모른다 | M1 전 |
+| 1 | **내 정보(FR-ACC-010)의 경로가 없다.** 문의를 받는 방법도 없다. 문의를 볼 사람은 기획안 11장에 미정으로 있다 | 내 정보와 로그인 화면의 이슈. FR-ACC-007, FR-ACC-008도 이 화면에 들어간다 | 해당 이슈 전 |
+| 2 | **짧은 진단(FR-LRN-018)의 화면이 없다.** 홈에서 시작한다는 것만 있고 화면설계의 목록과 D03의 「프론트엔드」 표에 없다 | 짧은 진단의 화면 이슈 | 해당 이슈 전 |
+| 3 | **파일럿 지표(NFR-OPS-002)를 담을 표와 칸, 계산 시점이 없다** (#136) | 주 1회 합계의 저장 | 첫 마이그레이션 전 |
 | 5 | **탈퇴 API가 없고 비밀번호 변경의 값이 없다.** API명세서 9장에 미정으로 있다 | FR-ACC-004, FR-ACC-008의 구현 | 해당 이슈 전 |
 | 6 | 어휘·개념 자료 목록, 푼 문제 다시 보기의 경로가 없다 | FR-CNT-002, FR-CNT-003, FR-LRN-015의 화면 | 해당 이슈 전 |
 | 7 | M1 화면의 와이어프레임이 없다. 화면설계 3장은 M0 화면만 있다 | 가입, 로그인, 파일 등록, 자유 학습, 개념 자료의 화면 이슈 | 해당 이슈 전 |
@@ -146,4 +148,5 @@ M2 기능(FR-CNT-005, FR-LRN-013, FR-LRN-014, FR-LRN-016, FR-AI-005)에 인수 �
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-29 | 새 번호(FR-ACC-010, FR-LRN-018, NFR-OPS-002)와 NFR-REL-002의 인수 조건을 잇고, 끊긴 곳에서 풀린 것을 지움 | #148 |
 | 2026-12-29 | 처음 작성. 기능과 비기능 요구를 화면, API, 테이블, 인수 조건, M0 테스트에 잇고 끊긴 곳을 모음 | #144 |
