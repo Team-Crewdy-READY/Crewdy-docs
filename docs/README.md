@@ -29,7 +29,7 @@
 | [AI_활용방안](02-planning/AI_활용방안.md) | 앱에서 AI를 쓰는 방법(분석, 추천 구성, 계획, 유사 문제)과 차별점, 품질 확인, 비용 |
 | [토익_학습앱_기획안](02-planning/토익_학습앱_기획안.md) | 범위, 규칙, 일정, 미정 사항 (**원본**) |
 | [PRD](02-planning/PRD.md) | 대상, 문제, 단계별 범위, 인수 조건, 지표를 한 문서로 (2026-12-28 결정 반영) |
-| [도메인 목록](02-planning/domains/README.md) | 개발을 나누는 단위. [D01 계정](02-planning/domains/D01_계정.md) · [D02 콘텐츠](02-planning/domains/D02_콘텐츠.md) · [D03 학습](02-planning/domains/D03_학습.md) · [D05 AI 분석](02-planning/domains/D05_AI분석.md) (API 목록·테이블·화면의 **원본**) |
+| [도메인 목록](02-planning/domains/README.md) | 개발을 나누는 단위. [D01 계정](02-planning/domains/D01_계정.md) · [D02 콘텐츠](02-planning/domains/D02_콘텐츠.md) · [D03 학습](02-planning/domains/D03_학습.md) · [D04 AI 분석](02-planning/domains/D04_AI분석.md) (API 목록·테이블·화면의 **원본**) |
 
 ## 03-design — 설계
 
@@ -73,6 +73,7 @@
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-28 | AI 분석의 도메인 번호를 D05에서 D04로 바꿈 (D-053) | #19 |
 | 2026-12-28 | 검증시나리오를 목차에 추가 | #36 |
 | 2026-12-28 | 가상데이터를 목차에 추가 | #36 |
 | 2026-12-28 | PRD 설명을 고침 | #14 |

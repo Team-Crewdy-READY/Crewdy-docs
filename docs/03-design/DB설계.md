@@ -1,6 +1,6 @@
 # DB 설계
 
-> 🟡 1장은 데이터의 뜻과 관계(개념 ERD)이고, 테이블 사이의 관계 그림은 논리 ERD에서 그린다. **칸과 제약의 원본은 도메인 문서의 「테이블」 표**([D01](../02-planning/domains/D01_계정.md) · [D02](../02-planning/domains/D02_콘텐츠.md) · [D03](../02-planning/domains/D03_학습.md) · [D05](../02-planning/domains/D05_AI분석.md))이고, 구현한 뒤에는 Flyway 파일이다.
+> 🟡 1장은 데이터의 뜻과 관계(개념 ERD)이고, 테이블 사이의 관계 그림은 논리 ERD에서 그린다. **칸과 제약의 원본은 도메인 문서의 「테이블」 표**([D01](../02-planning/domains/D01_계정.md) · [D02](../02-planning/domains/D02_콘텐츠.md) · [D03](../02-planning/domains/D03_학습.md) · [D04](../02-planning/domains/D04_AI분석.md))이고, 구현한 뒤에는 Flyway 파일이다.
 
 ## 1. 개념 ERD
 
@@ -183,7 +183,7 @@ erDiagram
 | D01 `account` | `account`, `email_code`, `learning_goal` |
 | D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `lesson` |
 | D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `review`, `review_answer`, `word_set`, `word_item`, `word_review`, `official_score`(M2) |
-| D05 `ai` | `ai_report` |
+| D04 `ai` | `ai_report` |
 
 데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다 ❓. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장).
 
@@ -201,6 +201,7 @@ erDiagram
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-28 | AI 분석의 도메인 번호를 D05에서 D04로 바꿈 (D-053) | #19 |
 | 2026-12-28 | 1-4에서 D02에 이미 있는 등록 파일, 이어진 문제, 고친 이력, 콘텐츠 작업 기록, 문제 오류의 저장할 곳을 적음 | #19 |
 | 2026-12-28 | 이미 정한 것(넘긴 복습, 허락 상태, 탈퇴한 뒤의 문제 오류, 짧은 진단의 구분)을 1장에 적고 정할 것에서 뺌. `weekly_result`(제안)를 표 목록에 더하고 "회차"를 "계획 번호"로 고침 | #57 |
 | 2026-12-28 | 1장을 개념 ERD로 바꿈: 엔티티의 뜻, 관계, 데이터 주인과 논리 ERD 전에 정할 것 | #31 |
