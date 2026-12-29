@@ -2,6 +2,7 @@ import type { Me } from '@/features/account/types'
 import type { Choice } from '@/features/learning/types'
 import { me } from './account'
 import { resetContent, stock, stopPermission } from './content'
+import { reviewResults } from './reviews'
 import { L1_QUESTION_IDS, results, solve, todaySet } from './study'
 
 /** 가상데이터 4장의 L2가 오늘 세트를 열었을 때, 푸는 순서 */
@@ -50,6 +51,7 @@ const scenarios: Record<string, () => void> = {
 /** 가짜 서버를 켤 때마다 처음부터 시작한다. 모르는 이름이면 목표를 정하기 전의 L1이다. */
 export function startScenario(name: string | null) {
   results.clear()
+  reviewResults.clear()
   resetContent()
   setL1(null)
   scenarios[name ?? '']?.()
