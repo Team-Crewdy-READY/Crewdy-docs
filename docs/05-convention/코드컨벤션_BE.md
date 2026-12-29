@@ -62,7 +62,7 @@ com.ready.toeic
 | 4. `application` | `infrastructure`를 씀 |
 | 5. 시각 | `Clock` 없이 `now()`나 `System.currentTimeMillis()`를 부름 |
 
-Controller가 Repository를 바로 쓰는지, `new Date()`나 `Instant::now`를 쓰는지는 리뷰로 본다. 영역을 새로 만들면 표와 테스트의 목록에 함께 더한다.
+Controller가 Repository를 바로 쓰는지, `new Date()`나 `Instant::now`를 쓰는지, 위의 표에 없는 Port를 쓰는지는 리뷰로 본다. 영역을 새로 만들면 표와 테스트의 목록에 함께 더한다.
 
 순환과 `domain`·`application` 규칙은 검사할 클래스가 하나도 없으면 실패한다. 그 계층의 첫 클래스와 함께 넣는다.
 
