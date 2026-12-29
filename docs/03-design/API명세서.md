@@ -260,7 +260,7 @@
 | `POST /api/study/items/{itemId}/answer` | 답 제출. 자유 학습과 짧은 진단도 같다 | M0 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` `QUESTION_HIDDEN` `SET_CLOSED` | FR-LRN-002, 005, FR-ETC-002 |
 | `PUT /api/answers/{answerId}/cause` | 알 수 없는 원인을 학습자가 고르기 | M1 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` | FR-LRN-005 |
 | `POST /api/study/free` | 자유 학습 열기 | M1 | 400 `INVALID_INPUT` | FR-LRN-017 |
-| `POST /api/study/short-diagnosis` | 짧은 진단 열기 | M1 | - | FR-LRN-003 |
+| `POST /api/study/short-diagnosis` | 짧은 진단 열기 | M1 | - | FR-LRN-018 |
 
 ### 3-1. 세트 열기
 
@@ -864,6 +864,7 @@
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
 | 2026-12-29 | 8-3의 복습을 넘기는 때를 D03에 맞추고, 8-2의 안 푼 문제가 D03의 뜻을 따른다고 적음 | #134, #141 |
+| 2026-12-29 | 짧은 진단의 요구사항 번호를 FR-LRN-018로 바꿈 | #146 |
 | 2026-12-29 | 8-1 문제 목록의 순서를 번호가 작은 것부터로 바꿈 | #56 |
 | 2026-12-29 | `studyDates`에 미리 풀기만 한 날을 넣지 않는 것을 확정해 (제안)을 뺌 | #97 |
 | 2026-12-28 | AI 분석의 도메인 번호를 D05에서 D04로 바꿈 (D-053) | #19 |
