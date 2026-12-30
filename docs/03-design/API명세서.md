@@ -104,6 +104,7 @@
 | 405 · 415 | `UNSUPPORTED_REQUEST` | 주소는 맞지만 메서드나 본문의 형식이 틀림 | 화면의 버그다. 500처럼 다룬다 |
 | 429 | `TOO_MANY_ATTEMPTS` | 너무 많이 실패했거나 번호를 너무 자주 청함 | `Retry-After` 헤더의 초만큼 버튼을 막고 남은 시간을 보인다 |
 | 429 | `MAIL_LIMIT_REACHED` | 서비스가 하루에 받을 메일 요청의 한도에 닿음 (D-087, D01) | 오늘은 메일을 더 보낼 수 없으니 내일 다시 시도하라고 알린다 |
+| 429 | `FREE_STUDY_LIMIT_REACHED` | 오늘 새로 연 자유 학습이 10회임 (D-090) | 오늘은 더 열 수 없으니 내일 다시 열라고 알린다 |
 | 500 | `INTERNAL_ERROR` | 서버의 오류 | 고른 답과 입력한 값을 남기고 [다시 시도]를 보인다 |
 | 응답 없음 | - | 연결이 끊김, 시간 초과 | 500과 같다. 답 제출이면 [다시 보내기]를 보인다 |
 
@@ -265,7 +266,7 @@
 | `POST /api/study/today` | 오늘의 학습 열기 | M0 | - | FR-LRN-001 |
 | `POST /api/study/items/{itemId}/answer` | 답 제출. 자유 학습과 짧은 진단도 같다 | M0 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` `QUESTION_HIDDEN` `SET_CLOSED` | FR-LRN-002, 005, FR-ETC-002 |
 | `PUT /api/answers/{answerId}/cause` | 알 수 없는 원인을 학습자가 고르기 | M1 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` | FR-LRN-005 |
-| `POST /api/study/free` | 자유 학습 열기 | M1 | 400 `INVALID_INPUT`, 429 `FREE_STUDY_LIMIT_REACHED`(검토안 🟡, #163) | FR-LRN-017 |
+| `POST /api/study/free` | 자유 학습 열기 | M1 | 400 `INVALID_INPUT`, 429 `FREE_STUDY_LIMIT_REACHED` | FR-LRN-017 |
 | `POST /api/study/short-diagnosis` | 짧은 진단 열기 | M1 | - | FR-LRN-018 |
 
 ### 3-1. 세트 열기
@@ -306,7 +307,7 @@
 - `choices`는 Part 2에서 3개다. `group`은 Part 5를 뺀 모든 파트에 있다(M2). 모양은 그때 정하고, Part 5에서는 항상 `null`이다.
 - 남은 문제가 모자라면 `items`가 `requestedCount`보다 적다. 하나도 없으면 빈 배열이고 화면은 복습으로 안내한다.
 
-`POST /api/study/free` → 200. 응답은 위와 같고 `requestedCount`는 10, `typeReasons`는 빈 배열이다. 오늘 세트가 없으면 서버가 먼저 만든다. 같은 파트와 유형의 다 풀지 않은 오늘 세트가 있으면 그것을 주고, 다르면 새로 만든다. 새로 만드는 것은 하루 10회까지다 (D-090). 한도에 닿았을 때의 응답은 **검토안**이다: 429 `FREE_STUDY_LIMIT_REACHED` 🟡. 문제가 모자란 것과 구분하고, 내부 규격을 확인할 때(#163) 정한다. 이어 풀 세트가 있으면 한도와 상관없이 그것을 준다.
+`POST /api/study/free` → 200. 응답은 위와 같고 `requestedCount`는 10, `typeReasons`는 빈 배열이다. 오늘 세트가 없으면 서버가 먼저 만든다. 같은 파트와 유형의 다 풀지 않은 오늘 세트가 있으면 그것을 주고, 다르면 새로 만든다. 새로 만드는 것은 하루 10회까지다 (D-090). 한도에 닿으면 429 `FREE_STUDY_LIMIT_REACHED`다. 문제가 모자란 것(빈 배열)과 구분한다. 이어 풀 세트가 있으면 한도와 상관없이 그것을 준다.
 
 ```json
 { "part": 5, "type": "전치사" }
@@ -869,6 +870,7 @@
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | 자유 학습의 한도에 닿았을 때의 응답(429 `FREE_STUDY_LIMIT_REACHED`)을 정함 | #163 |
 | 2026-12-30 | 자유 학습의 오류 칸에 하루 한도의 429(검토안)를 더함 | #161 |
 | 2026-12-30 | 자유 학습의 하루 횟수를 적고, 한도에 닿았을 때의 응답을 검토안으로 적음 (D-090) | #179 |
 | 2026-12-30 | 비밀번호 변경과 탈퇴의 값을 더하고, 지난주 실적을 보이는 것(D-085)과 메일 한도를 넘을 때, 막힌 동안 비밀번호를 맞춰 보기 전에 429를 주는 것을 적음 (D-087) | #156 |
