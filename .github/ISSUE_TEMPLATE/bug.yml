@@ -6,7 +6,7 @@ body:
     id: steps
     attributes:
       label: 재현 절차
-      placeholder: "1. 수강생 계정으로 로그인\n2. ..."
+      placeholder: "1. 학습자 계정으로 로그인\n2. ..."
     validations:
       required: true
   - type: textarea
@@ -25,3 +25,11 @@ body:
     attributes:
       label: 환경
       placeholder: "브라우저/기기, 커밋 SHA, 로컬/배포"
+  - type: input
+    id: ai
+    attributes:
+      label: AI 사용
+      description: 이 이슈를 쓰는 데 쓴 AI 도구·스킬·에이전트 이름. 안 썼으면 「없음」
+      placeholder: "ready-issue-splitter"
+    validations:
+      required: true

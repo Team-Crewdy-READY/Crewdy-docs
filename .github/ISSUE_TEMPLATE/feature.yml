@@ -21,19 +21,27 @@ body:
     id: done
     attributes:
       label: 완료 조건
-      description: 성공 경로와 실패 경로를 체크리스트로. 권한·다른 수강생·동시 요청·시간 경계 중 해당하는 것을 넣는다.
+      description: 성공 경로와 실패 경로를 체크리스트로. 권한·다른 학습자·동시 요청·시간 경계 중 해당하는 것을 넣는다.
       value: |
         - [ ] 
         - [ ] 권한: 
-        - [ ] 다른 수강생의 id → 404
+        - [ ] 다른 학습자의 id → 404
     validations:
       required: true
   - type: dropdown
     id: grade
     attributes:
-      label: 작업 등급 (예상)
-      options: ["L1", "L2", "L3"]
+      label: 작업 구분 (ai-rules)
+      options: ["일반", "엄격"]
   - type: textarea
     id: out
     attributes:
       label: 이번에 하지 않는 것
+  - type: input
+    id: ai
+    attributes:
+      label: AI 사용
+      description: 이 이슈를 쓰는 데 쓴 AI 도구·스킬·에이전트 이름. 안 썼으면 「없음」
+      placeholder: "ready-issue-splitter"
+    validations:
+      required: true

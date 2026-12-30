@@ -1,4 +1,4 @@
-# CodeRabbit 설정. AI 리뷰는 참고용이고 승인은 사람이 한다 (CONTRIBUTING 3장).
+# CodeRabbit 설정. CodeRabbit 리뷰는 참고용이고 승인으로 세지 않는다 (CONTRIBUTING 3장).
 language: "ko-KR"
 tone_instructions: "짧은 한국어 평서문. 근거 파일:줄과 기획안 장 번호·결정 번호(D-xxx)를 함께 적는다."
 early_access: false
@@ -18,15 +18,15 @@ reviews:
   path_instructions:
     - path: "**/*"
       instructions: |
-        규칙 원본은 docs/04-development/개발규칙.md 1장이다.
-        - 기획안 4장 Must 밖 기능, 11장 미정 사항을 임의로 정한 코드.
+        규칙 원본은 docs/05-convention/개발규칙.md 1장이다.
+        - 기획안 4장의 지금 마일스톤(M0) 밖 기능, 11장 미정 사항을 임의로 정한 코드.
         - 비밀값, .env, 실제 개인정보, 협력 학원의 실제 문제·해설로 보이는 내용.
     - path: "backend/**"
       instructions: |
         - 답을 내기 전 응답에 정답·해설이 있는 곳.
         - 로그인한 계정의 소유를 확인하지 않고 id로 조회하는 곳. 남의 자원에 403을 주는 곳(404여야 함).
         - 관리자 API에 역할 검사가 없는 곳, 관리자 응답에 개인별 풀이가 있는 곳.
-        - 다른 도메인의 Entity·Repository·Service 직접 import (api 패키지만 허용).
+        - 다른 도메인의 Entity·Repository 직접 사용 (공개 UseCase와 이벤트만 허용).
         - 첫 풀이를 덮어쓰는 UPDATE, LocalDateTime.now()·Instant.now() 직접 호출.
         - 로그에 세션·비밀번호·이름·이메일·문제 본문.
     - path: "backend/src/main/resources/db/migration/**"
