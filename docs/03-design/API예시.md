@@ -18,7 +18,7 @@
 | `result`가 `null`인 문제, 복습할 문제 | `answer` `type` `explanation` `translation` `choiceReasons` `cause` `correct` `choice` |
 | `result`가 `null`인 단어 | `answer` `meaning` `example` `exampleMeaning` `correct` `choice` |
 
-세트의 `typeReasons`에 있는 `type`은 추천 이유라 괜찮다 (API명세서 3-1).
+세트의 `typeReasons`에 있는 `type`과 `correct`(맞힌 수)는 추천 이유라 괜찮다 (API명세서 3-1).
 
 | 사례 | 무엇 | [검증시나리오](검증시나리오.md)의 단계 |
 | --- | --- | --- |
