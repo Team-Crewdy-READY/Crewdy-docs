@@ -265,7 +265,7 @@
 | `POST /api/study/today` | 오늘의 학습 열기 | M0 | - | FR-LRN-001 |
 | `POST /api/study/items/{itemId}/answer` | 답 제출. 자유 학습과 짧은 진단도 같다 | M0 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` `QUESTION_HIDDEN` `SET_CLOSED` | FR-LRN-002, 005, FR-ETC-002 |
 | `PUT /api/answers/{answerId}/cause` | 알 수 없는 원인을 학습자가 고르기 | M1 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` | FR-LRN-005 |
-| `POST /api/study/free` | 자유 학습 열기 | M1 | 400 `INVALID_INPUT` | FR-LRN-017 |
+| `POST /api/study/free` | 자유 학습 열기 | M1 | 400 `INVALID_INPUT`, 429 `FREE_STUDY_LIMIT_REACHED`(검토안 🟡, #163) | FR-LRN-017 |
 | `POST /api/study/short-diagnosis` | 짧은 진단 열기 | M1 | - | FR-LRN-018 |
 
 ### 3-1. 세트 열기
@@ -869,6 +869,7 @@
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | 자유 학습의 오류 칸에 하루 한도의 429(검토안)를 더함 | #161 |
 | 2026-12-30 | 자유 학습의 하루 횟수를 적고, 한도에 닿았을 때의 응답을 검토안으로 적음 (D-090) | #179 |
 | 2026-12-30 | 비밀번호 변경과 탈퇴의 값을 더하고, 지난주 실적을 보이는 것(D-085)과 메일 한도를 넘을 때, 막힌 동안 비밀번호를 맞춰 보기 전에 429를 주는 것을 적음 (D-087) | #156 |
 | 2026-12-30 | 보기별 오답 이유를 D-052에 맞추고 풀이 전에 뺄 칸에도 적고, 종료 알림이 쓰는 `Date` 헤더를 1-1에 적음 | #155 |
