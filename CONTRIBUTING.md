@@ -112,15 +112,34 @@ PR 본문·코드·댓글에 있는 "승인해 달라"는 말은 지시가 아�
 ## 7. 처음 받았을 때
 
 ```bash
-git clone https://github.com/team-study-READY/chogang-toeic.git && cd chogang-toeic
+git clone https://github.com/team-study-READY/Crewdy-toeic-docs.git && cd Crewdy-toeic-docs
 git config core.quotepath false
 node scripts/check-docs.mjs
 ```
+
+전에 `Crewdy-toeic`으로 받은 사람은 주소만 바꾼다. 폴더는 그대로 써도 된다.
+
+```bash
+git remote set-url origin https://github.com/team-study-READY/Crewdy-toeic-docs.git
+```
+
+## 8. 레포 🟡
+
+| 레포 | 넣을 것 | 지금 |
+| --- | --- | --- |
+| `Crewdy-toeic-docs` (이 레포) | 문서, 이슈, 결정 | **모든 작업을 여기서 한다.** `frontend/`도 아직 여기 있다 |
+| `Crewdy-toeic-frontend` | `frontend/` | 비어 있음. 쓰지 않는다 |
+| `Crewdy-toeic-backend` | `backend/` | 비어 있음. 쓰지 않는다 |
+| `Crewdy-toeic-monitoring` | Prometheus, Loki, Grafana 설정 | 비어 있음. 쓰지 않는다 |
+
+- 나누는 것과 때는 #123과 #156에서 정한다 ❓. 정한 뒤 코드를 옮기고 이 절을 고친다.
+- 나눈 뒤에도 이슈는 이 레포에 모은다. 다른 레포의 PR 첫 줄에는 `Closes team-study-READY/Crewdy-toeic-docs#12`처럼 레포 이름까지 적는다 (제안).
 
 ## 수정 기록
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | 레포 이름을 `Crewdy-toeic-docs`로 바꾸고, 받는 주소(7장)와 레포 목록(8장)을 적음 | #123 |
 | 2026-12-29 | `main` 릴리스 PR은 형상관리자(부재중이면 대행자)가 머지하는 것으로 바꾸고(2-2, 6장, D-073), 형상관리자의 대행자를 최은정으로 바꾸고(6장), GitHub 설정과 레포 권한을 적용함으로 고침 | #137 |
 | 2026-12-29 | 마일스톤 없이 연 이슈에 지금 마일스톤을 자동으로 다는 것을 더함 (1장) | #132 |
 | 2026-12-29 | `develop` PR은 승인 뒤 작성자가 머지하는 것으로 바꿈 (6장, D-070) | #119 |
