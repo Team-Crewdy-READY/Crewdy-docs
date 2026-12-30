@@ -271,7 +271,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `learning_goal` | id, account_id, target_score, exam_date, daily_count, updated_at | account_id → account | (account_id) |
 | `role_change_log` | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), changed_by → account (M1은 비움) | |
 | `account_view_log` | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), viewed_by → account (M1은 비움) | |
-| `withdrawal_log` | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움) | |
+| `withdrawal_log` | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움. 본인 탈퇴와 자동 삭제는 M2에도 비움) | |
 
 **D02 `content`**
 
@@ -312,7 +312,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
 | `pilot_weekly_metric` | id, week_start, metric, numerator, denominator, person_count, calculated_at | | (week_start, metric) |
 
-- `pilot_weekly_metric`에는 계정을 가리키는 칸이 없다. person_count는 5명 미만인지 볼 때 쓴다 (D-051). 계산하는 때는 D03에 있다.
+- `pilot_weekly_metric`에는 계정을 가리키는 칸이 없다. person_count는 5명 미만인지 볼 때 쓴다 (D-051). 계산하는 때는 D03에 있다. ❓ `metric`에 넣을 값 네 개와, 분모가 0인 주에도 줄을 남길지는 첫 마이그레이션 전에 정한다 (집계·현황).
 
 **D04 `ai`**
 
@@ -348,7 +348,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
-| 2026-12-30 | `pilot_weekly_metric`(D-081)과 자동 삭제에 쓸 칸(D-086)을 더하고, 탈퇴한 계정의 기록(D-082)을 확정함. 관리자였던 계정의 탈퇴를 ❓로 적음 | #156 |
+| 2026-12-30 | `pilot_weekly_metric`(D-081)과 자동 삭제에 쓸 칸(D-086)을 더하고, 탈퇴한 계정의 기록(D-082)을 확정함. 관리자였던 계정의 탈퇴와 `metric`의 값을 ❓로 적음 | #156 |
 | 2026-12-29 | 담당들의 답 반영: 탈퇴 처리 기록 확정(신아림), 권한·조회 기록은 탈퇴해도 남기고 대상 계정에 외래키 없음(#143, 제안), `word_item` UNIQUE 확정(양다연), 개발팀이 어휘·개념 자료를 고친 기록 | #134 |
 | 2026-12-29 | `question_group`을 M1 빈 표로(D-074), 남은 ❓에 담당을 적음, 권한·조회·탈퇴 처리 기록과 D03의 칸을 도메인 문서에 넣고 담당이 확인한 것만 (제안)을 지움, 권한·조회 기록을 누가 보는지는 D-075 | #134 |
 | 2026-12-29 | 논리 ERD 3차 리뷰 반영: 복습 풀이·미리 풀기에 푼 때의 문제를 더함, 넘긴 복습과 (계정, 문제) UNIQUE의 ❓를 정함(D03), 콘텐츠 작업 기록에도 `processed_note` | #134 |
