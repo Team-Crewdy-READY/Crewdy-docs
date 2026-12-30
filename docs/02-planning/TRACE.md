@@ -44,18 +44,18 @@
 | FR-ACC-003 목표 설정 | M0 M1 | `/goal` | `PUT /api/me/goal`, `GET /api/me` | `learning_goal` | 3-1 #1~9 | `GoalPage`, `goal` |
 | FR-ACC-004 비밀번호 변경·재설정 | M1 | `/password`, `/password/reset` | `PUT /api/me/password` (값 ❓), `POST /api/auth/password-resets`, `PUT /api/auth/password-resets` | `account`, `email_code` | 3-3 | - |
 | FR-ACC-006 이메일 확인 | M1 | `/signup` | `POST /api/auth/email-codes` | `email_code` | 3-3 | - |
-| FR-ACC-007 AI 분석 동의 | M1 | `/signup`, `/goal`, 내 정보 ❓ | `PUT /api/me/ai-consent` | `account` | 3-3 | - |
-| FR-ACC-008 탈퇴 | M1 | 내 정보 ❓ | ❓ | 계정의 모든 표, `withdrawal_log` | 3-3 | - |
+| FR-ACC-007 AI 분석 동의 | M1 | `/signup`, `/goal`, `/me` | `PUT /api/me/ai-consent` | `account` | 3-3 | - |
+| FR-ACC-008 탈퇴 | M1 | `/me` | ❓ | 계정의 모든 표, `withdrawal_log` | 3-3 | - |
 | FR-ACC-009 계정 운영 | M2 | 서비스 운영 ❓ | ❓ | `role_change_log`, `account_view_log` | 3-3 | - |
-| FR-ACC-010 내 정보와 문의 | M1 | 내 정보 ❓, `/login` (문의할 곳) | `GET /api/me`. 나머지는 FR-ACC-003, FR-ACC-004, FR-ACC-007, FR-ACC-008의 API | `account`, `learning_goal` (읽기만) | 3-3 | - |
+| FR-ACC-010 내 정보와 문의 | M1 | `/me`, `/login` (문의할 곳) | `GET /api/me`. 나머지는 FR-ACC-003, FR-ACC-004, FR-ACC-007, FR-ACC-008의 API | `account`, `learning_goal` (읽기만) | 3-3 | - |
 
 ### 3-2. 콘텐츠 (D02)
 
 | 기능 | 단계 | 화면 | API | 테이블 | 인수 조건 | M0 테스트 |
 | --- | --- | --- | --- | --- | --- | --- |
 | FR-CNT-001 문제 등록 | M1 | `/admin/import` | `POST /api/admin/questions/import` | `question`, `question_choice`, `import_file`, `question_type` (읽기만) | 3-3 | - |
-| FR-CNT-002 어휘 등록과 숨기기 | M1 | `/admin/import`, 어휘 목록 ❓ | `POST /api/admin/words/import`, `GET /api/admin/words`, `PATCH /api/admin/words/{wordId}` | `word`, `word_meaning`, `import_file`, `content_status_log` | 3-3 | - |
-| FR-CNT-003 개념 자료 등록과 숨기기 | M1 | `/admin/import`, 개념 자료 목록 ❓ | `POST /api/admin/lessons/import`, `GET /api/admin/lessons`, `PATCH /api/admin/lessons/{lessonId}` | `lesson`, `import_file`, `content_status_log`, `question_type` (읽기만) | 3-3 | - |
+| FR-CNT-002 어휘 등록과 숨기기 | M1 | `/admin/import`, `/admin/words` | `POST /api/admin/words/import`, `GET /api/admin/words`, `PATCH /api/admin/words/{wordId}` | `word`, `word_meaning`, `import_file`, `content_status_log` | 3-3 | - |
+| FR-CNT-003 개념 자료 등록과 숨기기 | M1 | `/admin/import`, `/admin/lessons` | `POST /api/admin/lessons/import`, `GET /api/admin/lessons`, `PATCH /api/admin/lessons/{lessonId}` | `lesson`, `import_file`, `content_status_log`, `question_type` (읽기만) | 3-3 | - |
 | FR-CNT-004 숨기기, 다시 공개 | M0 M1 | `/admin/questions` | `GET /api/admin/questions`, `GET /api/admin/questions/{questionId}`, `PATCH /api/admin/questions/{questionId}` | `question`, `content_status_log` | 3-3 | `QuestionListPage`, `content` |
 | FR-CNT-005 음원·그림·지문 등록 | M2 | ❓ | `POST /api/admin/groups` | `question_group` (M1에 빈 표, D-074 🟡), `passage`, `media` | 없음 (M2) | - |
 | FR-CNT-006 AI 유사 문제 검수 | M2 | `/admin/questions/{questionId}/review` | `PUT /api/admin/question-drafts/{questionId}`, `POST /api/admin/question-drafts/{questionId}/approve` · `reject` | `question` | 3-3 | - |
@@ -82,10 +82,10 @@
 | FR-LRN-012 예상 점수 | M0 M1 안내, M2 | `/progress` | `GET /api/me/progress` | 없음 (M2 ❓) | 3-1 #37 | `ProgressPage`, `progress` |
 | FR-LRN-013 LC 풀이 | M2 | ❓ | `GET /api/media/{mediaId}`, 나머지 ❓ | `question_group`, `media` | 없음 (M2) | - |
 | FR-LRN-014 Part 6·7 풀이 | M2 | ❓ | ❓ | `question_group`, `passage` | 없음 (M2) | - |
-| FR-LRN-015 푼 문제 다시 보기 | M1 | `/progress`에서 들어감. 경로 ❓ | `GET /api/answers`, `GET /api/answers/{answerId}` | `answer`, `question` (읽기만) | 3-2 #26 | - |
+| FR-LRN-015 푼 문제 다시 보기 | M1 | `/progress`에서 `/answers`로 | `GET /api/answers`, `GET /api/answers/{answerId}` | `answer`, `question` (읽기만) | 3-2 #26 | - |
 | FR-LRN-016 실제 성적 입력 | M2 | ❓ | `PUT /api/me/official-scores/{examDate}` (값 ❓) | `official_score` | 없음 (M2) | - |
 | FR-LRN-017 자유 학습 | M1 | `/study/free` | `POST /api/study/free` | `study_set`, `study_item` | 3-4 | - |
-| FR-LRN-018 짧은 진단 | M1 | 홈에서 시작. 화면 ❓ | `POST /api/study/short-diagnosis` | `study_set`, `study_item` | 3-4 | - |
+| FR-LRN-018 짧은 진단 | M1 | 홈에서 시작. `/study/diagnosis` | `POST /api/study/short-diagnosis` | `study_set`, `study_item` | 3-4 | - |
 | FR-ETC-002 "모르겠어요" | M0 화면만, M1 | `/study` | `POST /api/study/items/{itemId}/answer` | `answer`, `review` | 3-2 #11 | `StudyPage` |
 
 ### 3-4. AI 분석 (D04)과 공통
@@ -112,7 +112,7 @@
 | NFR-REL-001 중복 요청 | M1 | 답 제출, 세트 열기, 파일 등록 | 3-3 | 가짜 응답만: `study`, `ReviewsPage`, `reviewWord` |
 | NFR-REL-002 AI·관측 장애 | M1 | FR-LRN-001, FR-AI-001 | 3-4, 3-5 | - |
 | NFR-REL-003 AI 판단 검사 | M1 | FR-AI-001, FR-AI-004 | 3-4 | - |
-| NFR-PER-001 응답 시간 | M1 | 모든 API | 3-5 (목표값 ❓) | - |
+| NFR-PER-001 응답 시간 | M1 | 파일 등록을 뺀 모든 API | 3-5 (p95 0.5초 🟡) | - |
 | NFR-PER-002 동시 사용자 | M1 | 모든 API | 3-5 (200명 🟡) | - |
 | NFR-USE-001 휴대폰 먼저 | M0 | 모든 학습자 화면 | 3-5 | **아직 없음.** 사람이 눌러 보는 확인이다 (#72) |
 | NFR-OPS-001 추적 | M1 | 모든 API와 AI 분석 | 3-5 | - |
@@ -120,19 +120,16 @@
 
 ## 5. 끊긴 곳
 
-TRACE를 이으며 찾은 것이다. 여기서 정하지 않고 담당에게 묻는다. 풀린 것은 지우고 번호는 다시 쓰지 않는다. 4번(NFR-REL-002의 인수 조건)은 #146에서, 10번(논리 ERD의 새 테이블)은 #134에서 풀렸다.
+TRACE를 이으며 찾은 것이다. 여기서 정하지 않고 담당에게 묻는다. 풀린 것은 지우고 번호는 다시 쓰지 않는다. 2, 6, 11번(짧은 진단의 화면, 비어 있던 경로, 맡는 도메인)은 #155에서, 4번(NFR-REL-002의 인수 조건)은 #146에서, 10번(논리 ERD의 새 테이블)은 #134에서 풀렸다.
 
 | # | 끊긴 곳 | 무엇이 막히나 | 언제까지 (제안) |
 | --- | --- | --- | --- |
-| 1 | **내 정보(FR-ACC-010)의 경로가 없다.** 문의를 받는 방법도 없다. 문의를 볼 사람은 기획안 11장에 미정으로 있다 | 내 정보와 로그인 화면의 이슈. FR-ACC-007, FR-ACC-008도 이 화면에 들어간다 | 해당 이슈 전 |
-| 2 | **짧은 진단(FR-LRN-018)의 화면이 없다.** 홈에서 시작한다는 것만 있고 화면설계의 목록과 D03의 「프론트엔드」 표에 없다 | 짧은 진단의 화면 이슈 | 해당 이슈 전 |
+| 1 | **문의를 받는 방법이 없다.** 문의를 볼 사람은 #156에서 정한다 | 내 정보와 로그인 화면의 이슈 | 해당 이슈 전 |
 | 3 | **파일럿 지표(NFR-OPS-002)를 담을 표와 칸, 계산 시점이 없다** (#136) | 주 1회 합계의 저장 | 첫 마이그레이션 전 |
 | 5 | **탈퇴 API가 없고 비밀번호 변경의 값이 없다.** API명세서 9장에 미정으로 있다 | FR-ACC-004, FR-ACC-008의 구현 | 해당 이슈 전 |
-| 6 | 어휘·개념 자료 목록, 푼 문제 다시 보기의 경로가 없다 | FR-CNT-002, FR-CNT-003, FR-LRN-015의 화면 | 해당 이슈 전 |
 | 7 | M1 화면의 와이어프레임이 없다. 화면설계 3장은 M0 화면만 있다 | 가입, 로그인, 파일 등록, 자유 학습, 개념 자료의 화면 이슈 | 해당 이슈 전 |
 | 8 | **인수 조건의 번호가 겹친다.** 3-1과 3-2가 모두 1번부터이고 3-3부터는 번호가 없다. 테스트의 `[인수 조건 16]`은 3-1의 16번을 뜻한다 | 3-2의 테스트를 더하면 어느 조건인지 가릴 수 없다 | M1 테스트를 쓰기 전 |
 | 9 | 3-1의 M0 조건 23개 가운데 **#22만 테스트 이름에 번호가 없다** (묶음에서 4문제 / 5문제) | 자동으로 확인했는지 알 수 없다. #72에서 눈으로 볼 수 있다 | M0 확인 때 |
-| 11 | R7, R8, R14를 맡는 도메인이 문서마다 다르다. 기획안 11장에 이미 있다 | M1의 분담 | M1 전 |
 
 M2 기능(FR-CNT-005, FR-LRN-013, FR-LRN-014, FR-LRN-016, FR-AI-005)에 인수 조건이 없는 것은 요구사항명세서에 뒤로 미룬다고 적혀 있어 끊긴 곳으로 세지 않았다.
 
@@ -146,6 +143,7 @@ M2 기능(FR-CNT-005, FR-LRN-013, FR-LRN-014, FR-LRN-016, FR-AI-005)에 인수 �
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | 정한 경로와 목표값을 잇고, 풀린 끊긴 곳(2, 6, 11번)을 지움 | #155 |
 | 2026-12-30 | NFR-PER-002의 사용자 수(200명)를 적음 | #115 |
 | 2026-12-29 | 논리 ERD(#134)가 들어와 "아직 없는 테이블" 표시와 끊긴 곳 10번을 지우고, `word_meaning`, `question_type`, `type_group`과 `question_group`의 빈 표(D-074)를 이음 | #144 |
 | 2026-12-29 | 새 번호(FR-ACC-010, FR-LRN-018, NFR-OPS-002)와 NFR-REL-002의 인수 조건을 잇고, 끊긴 곳에서 풀린 것을 지움 | #148 |
