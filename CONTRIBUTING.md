@@ -91,7 +91,7 @@
 - PM 최은정이 없으면 류다연이 대행한다 (D-035). 돌아올 수 있으면 기다리고, 시연·제출이나 전체가 막히고 돌아갈 길이 없을 때만 필요한 만큼 대행한다.
 - 시연 뒤에 승인 규칙을 다시 정한다. 정할 때까지는 이 규칙을 쓴다.
 
-**GitHub 설정 (형상관리자, 2026-12-29 적용):** `develop`·`main` 모두 PR 필수, 승인 1명, 필수 검사 `docs`·`backend`·`pr-check`(`frontend`는 2026-12-30에 뺌, #123), 새 커밋이 오면 승인 무효, 대화 해결 필수, 관리자에게도 적용, force push·삭제 금지. `develop`은 Squash만, `main`은 Merge commit만. `main`은 형상관리자와 대행자만 머지할 수 있다 (D-073). 규칙은 Settings → Rules의 룰셋 「develop 보호」「main 보호」에, 머지 제한은 Settings → Branches의 `main` 보호에 있다. 레포 권한은 형상관리자와 대행자가 admin, 나머지 팀원이 maintain이다(보호 규칙을 끄지 못한다).
+**GitHub 설정 (docs 레포, 형상관리자, 2026-12-29 적용):** `develop`·`main` 모두 PR 필수, 승인 1명, 필수 검사 `docs`·`backend`·`pr-check`(`frontend`는 2026-12-30에 뺌, #123), 새 커밋이 오면 승인 무효, 대화 해결 필수, 관리자에게도 적용, force push·삭제 금지. `develop`은 Squash만, `main`은 Merge commit만. `main`은 형상관리자와 대행자만 머지할 수 있다 (D-073). 규칙은 Settings → Rules의 룰셋 「develop 보호」「main 보호」에, 머지 제한은 Settings → Branches의 `main` 보호에 있다. 레포 권한은 형상관리자와 대행자가 admin, 나머지 팀원이 maintain이다(보호 규칙을 끄지 못한다).
 
 ### 6-1. AI가 승인하는 조건 (D-068)
 
@@ -104,7 +104,7 @@
 - **풀리지 않은 변경 요청과 답하지 않은 팀원 댓글이 없다.** 리뷰, PR 댓글, 코드 줄 댓글을 모두 본다.
   - 변경 요청은 그 팀원이 나중에 승인했거나 요청이 취소(`DISMISSED`)돼야 풀린 것이다. 작성자의 답이나 새 커밋만으로는 풀리지 않는다.
   - 고쳐 달라는 댓글은 최신 커밋에 반영됐거나, 반영하지 않는 까닭에 그 팀원이 동의해야 한다. 질문은 답이 있어야 한다. 애매하면 답하지 않은 것으로 본다.
-- 필수 검사 `docs`·`backend`·`pr-check` 세 개가 **모두 있고 모두 통과**했다. 도는 중이거나 건너뛴 것은 통과가 아니다. 다른 검사에 ❌가 있어도 아니다.
+- 그 레포의 필수 검사(8장 표)가 **모두 있고 모두 통과**했다. 도는 중이거나 건너뛴 것은 통과가 아니다. 다른 검사에 ❌가 있어도 아니다.
 - **엄격 대상이 아니다.** 본문의 「작업 구분」이 아니라 바뀐 파일과 내용으로 판단한다 ([ai-rules](.claude/rules/ai-rules.md)). 권한·정답 노출·개인정보·AI에 보내는 값·승인 규칙을 **정하는 문서**를 고친 것도 엄격이다. 애매하면 엄격이다.
 - 올리기 직전의 최신 커밋이 점검한 커밋과 같다. 다르거나 점검한 커밋을 모르면 올리지 않고 새 커밋을 다시 점검한다. 리뷰와 댓글도 이때 다시 읽어 그사이 새로 달린 것이 있는지 본다.
 
@@ -126,12 +126,12 @@ git remote set-url origin https://github.com/team-study-READY/Crewdy-toeic-docs.
 
 ## 8. 레포 (D-077)
 
-| 레포 | 넣을 것 | 지금 |
-| --- | --- | --- |
-| `Crewdy-toeic-docs` (이 레포) | 문서, 이슈, 결정 | 쓰는 중. 코드는 넣지 않는다 |
-| `Crewdy-toeic-frontend` | 화면 코드 | 쓰는 중. M0 화면을 이력과 함께 옮겼다 |
-| `Crewdy-toeic-backend` | 서버 코드, 마이그레이션, 개발용 MySQL | 쓰는 중. 서버 뼈대만 있다 |
-| `Crewdy-toeic-monitoring` | Prometheus, Loki, Grafana 설정 | 쓰는 중. 처음 설정만 있다 |
+| 레포 | 넣을 것 | 필수 검사 | 지금 |
+| --- | --- | --- | --- |
+| `Crewdy-toeic-docs` (이 레포) | 문서, 이슈, 결정 | `docs`·`backend`·`pr-check` | 쓰는 중. 코드는 넣지 않는다 |
+| `Crewdy-toeic-frontend` | 화면 코드 | `frontend`·`pr-check` | 쓰는 중. M0 화면을 이력과 함께 옮겼다 |
+| `Crewdy-toeic-backend` | 서버 코드, 마이그레이션, 개발용 MySQL | `backend`·`pr-check` | 쓰는 중. 서버 뼈대만 있다 |
+| `Crewdy-toeic-monitoring` | Prometheus, Loki, Grafana 설정 | `monitoring`·`pr-check` | 쓰는 중. 처음 설정만 있다 |
 
 - 레포별 폴더는 [기술스택](docs/01-overview/기술스택.md) 2장에 있다.
 - 이슈는 이 레포에 모은다. 다른 레포의 PR 첫 줄에는 `Closes team-study-READY/Crewdy-toeic-docs#12`처럼 레포 이름까지 적는다. 일부만 했으면 `Refs`를 쓴다. 새 레포의 `pr-check`가 이 형식을 본다.
@@ -141,7 +141,7 @@ git remote set-url origin https://github.com/team-study-READY/Crewdy-toeic-docs.
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
-| 2026-12-30 | `frontend/`를 프론트엔드 레포로 옮겨 6장과 6-1의 필수 검사에서 `frontend`를 빼고 8장의 표를 고침 (D-077) | #123 |
+| 2026-12-30 | `frontend/`를 프론트엔드 레포로 옮겨 6장의 필수 검사에서 `frontend`를 뺌. 레포마다 다른 필수 검사를 8장 표에 적고 6-1이 그 표를 가리키게 함 (D-077, D-078) | #123 |
 | 2026-12-30 | 브랜치·승인 규칙(D-011, D-012)을 합의로 바꾸고, 다른 레포의 PR에 적을 것을 🟡로 적음 (D-078, D-083) | #156 |
 | 2026-12-30 | 레포를 넷으로 나누는 결정(D-077)에 맞춰 8장을 고치고, 다른 레포의 PR에 적을 것을 더함 (3장) | #123 |
 | 2026-12-30 | 레포 이름을 `Crewdy-toeic-docs`로 바꾸고, 받는 주소(7장)와 레포 목록(8장)을 적음 | #123 |
