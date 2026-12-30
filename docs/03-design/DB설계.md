@@ -13,6 +13,7 @@
 ```mermaid
 erDiagram
   account["계정"]
+  social["연결된 회사 계정"]
   email_code["인증번호"]
   goal["학습 목표"]
   role_log["권한 기록"]
@@ -29,6 +30,7 @@ erDiagram
   report["문제 오류 알리기"]
   leave_log["탈퇴 처리 기록"]
 
+  account ||--o{ social : "회사마다 하나까지 연결한다"
   account ||--o| goal : "정한다"
   account ||--o{ role_log : "권한이 바뀐 계정"
   account ||--o{ view_log : "관리자가 찾은 계정"
@@ -127,6 +129,7 @@ erDiagram
 | 엔티티 | 뜻 | 주인 | 지금 표 |
 | --- | --- | --- | --- |
 | 계정 | 로그인하는 사람 하나. 역할 하나와 동의 상태를 가진다 | 회원·목표 | `account` |
+| 연결된 회사 계정 | 간편 로그인에 쓰는 구글, 카카오, 네이버 계정. 한 사람이 회사마다 하나씩 연결할 수 있다 (D-093) | 회원·목표 | `social_account` |
 | 인증번호 | 메일 주소를 확인하는 번호 | 회원·목표 | `email_code` |
 | 학습 목표 | 목표 점수, 시험일, 직접 고른 하루 문제 수 | 회원·목표 | `learning_goal` |
 | 권한 기록 | 누구의 권한을 누가, 언제, 왜 바꿨는지. 3년 보관 (D-049) | 계정 운영 | `role_change_log` |
@@ -200,6 +203,7 @@ erDiagram
 
 ```mermaid
 erDiagram
+  account ||--o{ social_account : account_id
   account ||--o| learning_goal : account_id
   account |o..o{ role_change_log : "target_account_id (FK 없음, D-082)"
   account |o..o{ account_view_log : "target_account_id (FK 없음, D-082)"
@@ -266,12 +270,17 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 표 | 칸 | FK | UK |
 | --- | --- | --- | --- |
-| `account` | id, email, password_hash, name, role, consented_at, consent_version, ai_consented_at, last_active_on, deletion_notified_at (뒤의 둘은 D-086, D-087) | | (email) |
+| `account` | id, email, password_hash, name, role, consented_at, consent_version, ai_consented_at, last_active_on, deletion_notified_at (뒤의 둘은 D-086, D-087). password_hash는 비울 수 있다 (D-093) | | (email) |
+| `social_account` | id, account_id, provider, provider_user_id, linked_at (모두 비울 수 없음, D-093) | account_id → account | (provider, provider_user_id), (account_id, provider) |
 | `email_code` | id, email, purpose, code_hash, expires_at, fail_count | | (email, purpose) |
 | `learning_goal` | id, account_id, target_score, exam_date, daily_count, updated_at | account_id → account | (account_id) |
 | `role_change_log` | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), changed_by → account (M1은 비움) | |
 | `account_view_log` | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), viewed_by → account (M1은 비움) | |
 | `withdrawal_log` | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움. 본인 탈퇴와 자동 삭제는 M2에도 비움) | |
+
+- `social_account`의 provider는 `GOOGLE`, `KAKAO`, `NAVER`다. 회사가 늘면 값만 더하고 칸은 더하지 않는다.
+- provider_user_id는 `VARCHAR(255)`이고 이 칸만 `ascii_bin`으로 둔다. 구글의 `sub`가 대소문자를 구분하는 ASCII 최대 255자인데([OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)), MySQL의 기본 설정은 대소문자를 같게 봐서 다른 사람을 같은 사람으로 볼 수 있다. 카카오의 번호도 문자로 담는다. ❓ 네이버 번호의 형식과 최대 길이는 첫 마이그레이션 전에 최은정이 확인한다.
+- 회사가 준 이메일과 토큰을 담는 칸은 두지 않는다. 토큰을 저장할지는 #194의 G6에서 정하고, 저장하기로 하면 그때 더한다.
 
 **D02 `content`**
 
@@ -324,7 +333,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 도메인 | 테이블 |
 | --- | --- |
-| D01 `account` | `account`, `email_code`, `learning_goal`, `role_change_log`, `account_view_log`, `withdrawal_log` |
+| D01 `account` | `account`, `social_account`, `email_code`, `learning_goal`, `role_change_log`, `account_view_log`, `withdrawal_log` |
 | D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `word_meaning`, `lesson`, `type_group`, `question_type`, `import_file`, `question_edit_log`, `content_status_log`, `question_report` |
 | D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`, `review`, `today_review`, `review_answer`, `early_practice`, `word_set`, `word_item`, `word_review`, `pilot_weekly_metric`, `official_score`(M2) |
 | D04 `ai` | `ai_report` |
@@ -348,6 +357,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | 연결된 회사 계정 표 `social_account`를 더하고 `password_hash`를 비울 수 있게 함 (D-093) | #194 |
 | 2026-12-30 | `pilot_weekly_metric`의 `metric` 값과 분모가 0인 주의 줄을 정함 (D-092) | #136 |
 | 2026-12-30 | 파일럿 지표 합계를 확인할 사람을 D-088에 맞춤 | #161 |
 | 2026-12-30 | `pilot_weekly_metric`(D-081)과 자동 삭제에 쓸 칸(D-086)을 더하고, 탈퇴한 계정의 기록(D-082)을 확정함. 관리자였던 계정의 탈퇴와 `metric`의 값을 ❓로 적음 | #156 |

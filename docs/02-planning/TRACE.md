@@ -39,8 +39,8 @@
 
 | 기능 | 단계 | 화면 | API | 테이블 | 인수 조건 | M0 테스트 |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-ACC-001 가입 | M1 | `/signup` | `POST /api/auth/signup` | `account` | 3-3 | - |
-| FR-ACC-002 로그인·로그아웃 | M1 | `/login` | `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me` | `account` | 3-3 | - |
+| FR-ACC-001 가입 | M1 | `/signup` | `POST /api/auth/signup` | `account`, `social_account` (D-093) | 3-3 | - |
+| FR-ACC-002 로그인·로그아웃 | M1 | `/login` | `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me` | `account`, `social_account` (D-093) | 3-3 | - |
 | FR-ACC-003 목표 설정 | M0 M1 | `/goal` | `PUT /api/me/goal`, `GET /api/me` | `learning_goal` | 3-1 #1~9 | `GoalPage`, `goal` |
 | FR-ACC-004 비밀번호 변경·재설정 | M1 | `/password`, `/password/reset` | `PUT /api/me/password` (D-087), `POST /api/auth/password-resets`, `PUT /api/auth/password-resets` | `account`, `email_code` | 3-3 | - |
 | FR-ACC-006 이메일 확인 | M1 | `/signup` | `POST /api/auth/email-codes` | `email_code` | 3-3 | - |
@@ -140,6 +140,7 @@ M2 기능(FR-CNT-005, FR-LRN-013, FR-LRN-014, FR-LRN-016, FR-AI-005)에 인수 �
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | 가입과 로그인의 테이블에 `social_account`를 더함 (D-093) | #194 |
 | 2026-12-30 | M0 테스트의 위치를 프론트엔드 레포로 고침 | #123 |
 | 2026-12-30 | 파일럿 지표의 표, 비밀번호 변경과 탈퇴 API, 문의를 볼 사람을 잇고 5장에서 풀린 줄을 지움 | #156 |
 | 2026-12-30 | 정한 경로와 목표값을 잇고, 풀린 끊긴 곳(2, 6, 11번)을 지움 | #155 |
