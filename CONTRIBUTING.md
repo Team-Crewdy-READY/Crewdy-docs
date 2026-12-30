@@ -117,7 +117,7 @@ git config core.quotepath false
 node scripts/check-docs.mjs
 ```
 
-전에 `Crewdy-toeic`으로 받은 사람은 주소만 바꾼다. 폴더는 그대로 써도 된다.
+전에 `chogang-toeic`이나 `Crewdy-toeic`으로 받은 사람은 주소만 바꾼다. 폴더는 그대로 써도 된다.
 
 ```bash
 git remote set-url origin https://github.com/team-study-READY/Crewdy-toeic-docs.git
@@ -132,8 +132,8 @@ git remote set-url origin https://github.com/team-study-READY/Crewdy-toeic-docs.
 | `Crewdy-toeic-backend` | `backend/` | 비어 있음. 쓰지 않는다 |
 | `Crewdy-toeic-monitoring` | Prometheus, Loki, Grafana 설정 | 비어 있음. 쓰지 않는다 |
 
-- 나누는 것과 때는 #123과 #156에서 정한다 ❓. 정한 뒤 코드를 옮기고 이 절을 고친다.
-- 나눈 뒤에도 이슈는 이 레포에 모은다. 다른 레포의 PR 첫 줄에는 `Closes team-study-READY/Crewdy-toeic-docs#12`처럼 레포 이름까지 적는다 (제안).
+- 나눌지와 그 때는 #123과 #156에서 정한다 ❓. 나누기로 하면 코드를 옮기고 이 절을 고친다.
+- 나누더라도 이슈는 이 레포에 모은다. 다른 레포의 PR 첫 줄에는 `Closes team-study-READY/Crewdy-toeic-docs#12`처럼 레포 이름까지 적는다 (제안).
 
 ## 수정 기록
 
