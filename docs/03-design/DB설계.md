@@ -312,7 +312,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
 | `pilot_weekly_metric` | id, week_start, metric, numerator, denominator, person_count, calculated_at | | (week_start, metric) |
 
-- `pilot_weekly_metric`에는 계정을 가리키는 칸이 없다. person_count는 5명 미만인지 볼 때 쓴다 (D-051). 계산하는 때는 D03에 있다. ❓ `metric`에 넣을 값 네 개와, 분모가 0인 주에도 줄을 남길지는 첫 마이그레이션 전에 정한다 (집계·현황).
+- `pilot_weekly_metric`에는 계정을 가리키는 칸이 없다. person_count는 5명 미만인지 볼 때 쓴다 (D-051). 계산하는 때는 D03에 있다. `metric`에는 `WEEK3_LEARNING`(3주차 학습 비율), `INITIAL_DIAGNOSIS_COMPLETION`(첫 진단 완료율), `NEXT_DAY_RETURN`(다음 날 재방문율), `REVIEW_ADHERENCE`(복습 이행률)를 넣는다. 분모가 0인 주에도 numerator, denominator, person_count를 0으로 적어 네 줄을 남긴다 (D-092).
 
 **D04 `ai`**
 
@@ -348,6 +348,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | `pilot_weekly_metric`의 `metric` 값과 분모가 0인 주의 줄을 정함 (D-092) | #136 |
 | 2026-12-30 | 파일럿 지표 합계를 확인할 사람을 D-088에 맞춤 | #161 |
 | 2026-12-30 | `pilot_weekly_metric`(D-081)과 자동 삭제에 쓸 칸(D-086)을 더하고, 탈퇴한 계정의 기록(D-082)을 확정함. 관리자였던 계정의 탈퇴와 `metric`의 값을 ❓로 적음 | #156 |
 | 2026-12-29 | 담당들의 답 반영: 탈퇴 처리 기록 확정(신아림), 권한·조회 기록은 탈퇴해도 남기고 대상 계정에 외래키 없음(#143, 제안), `word_item` UNIQUE 확정(양다연), 개발팀이 어휘·개념 자료를 고친 기록 | #134 |
