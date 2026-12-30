@@ -122,7 +122,7 @@ erDiagram
 
 ### 1-4. 엔티티의 뜻과 주인
 
-**주인**은 그 데이터를 쓰는 하나뿐인 책임이다. 다른 책임은 주인이 공개한 값만 읽는다 (D-037). "지금 표"는 3장에 이미 있는 이름이고, ❓였던 곳의 표 이름은 [2장](#2-논리-erd)에서 정했다 (제안).
+**주인**은 그 데이터를 쓰는 하나뿐인 책임이다. 다른 책임은 주인이 공개한 값만 읽는다 (D-037). "지금 표"는 3장에 이미 있는 이름이고, 나머지 표 이름은 [2장](#2-논리-erd)에서 정했다 (제안).
 
 | 엔티티 | 뜻 | 주인 | 지금 표 |
 | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ erDiagram
 | 학습 목표 | 목표 점수, 시험일, 직접 고른 하루 문제 수 | 회원·목표 | `learning_goal` |
 | 권한 기록 | 누구의 권한을 누가, 언제, 왜 바꿨는지. 3년 보관 (D-049) | 계정 운영 | `role_change_log` |
 | 조회 기록 | 운영 관리자가 어느 계정을 찾아봤는지. 1년 보관 (D-049) | 계정 운영 | `account_view_log` |
-| 탈퇴 처리 기록 | 탈퇴를 처리한 사람과 날짜만 남긴다. 누가 탈퇴했는지는 남기지 않는다 | 회원·목표 (이벤트스토밍 9·12장) | `withdrawal_log`. 3년 보관 (제안, #143) |
+| 탈퇴 처리 기록 | 탈퇴를 처리한 사람과 날짜만 남긴다. 누가 탈퇴했는지는 남기지 않는다 | 회원·목표 (이벤트스토밍 9·12장) | `withdrawal_log`. 3년 보관 (D-082) |
 | 유형 | 문제를 나누는 세부 유형. M1 Part 5의 유형은 묶음 하나에만 든다 (D-058) | 콘텐츠 | `question_type` |
 | 유형 묶음 | 세부 유형을 합친 네 개의 큰 분류. 임시 기준 (D-058) | 콘텐츠 | `type_group` |
 | 등록 파일 | 한 번에 올린 자료. **내용이 같은지 비교할 값과 처음 등록 결과**를 함께 기억해, 같은 파일을 다시 올리면 처음 결과를 준다 (D-052) | 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 등록 파일 → `import_file` |
@@ -153,18 +153,18 @@ erDiagram
 | 미리 풀기 | 복습일 전에 푼 기록. 학습 시간에만 넣고 복습 단계를 바꾸지 않는다 (D-057). 두 번 온 요청은 **복습과 `attemptId`**로 가려내며, 이 둘이 같은 기록은 하나뿐이다 | 세트·풀이·복습 | `early_practice` |
 | 어휘 테스트 · 문항 | 하루의 단어들과 단어마다 낸 답 | 세트·풀이·복습 | `word_set` · `word_item` |
 | 단어 복습 | 단어의 복습 단계와 다음 복습일 | 세트·풀이·복습 | `word_review` |
-| 공식 성적 (M2) | 동의한 학습자가 넣는 실제 점수 | 세트·풀이·복습 ❓ | `official_score` |
+| 공식 성적 (M2) | 동의한 학습자가 넣는 실제 점수 | 세트·풀이·복습 (D-087) | `official_score` |
 | 이번 주 계획 | 이번 주의 하루 문제 수와 집중할 유형. 규칙으로 계산한 값만 담는다 | 추천·계획 | `study_plan` |
 | 확정한 주간 실적 | 월요일 00:00에 확정한 지난주의 목표 인정량과 이번 주 목표 (D-043, D-054) | 추천·계획 (D03 책임 표) | `weekly_result` (제안) |
 | AI 결과 | 분석 글과 구성안, 쓰지 못한 이유 | AI 분석 | `ai_report` |
 
-**저장하지 않고 계산하는 것:** 정답률, 약한 유형, 푼 문제 수, 목표 인정량, 이번 주 달성률, 학습 시간, 복습 이행률. 첫 풀이, 고른 원인, 오늘 복습, 복습 풀이, 미리 풀기, 어휘 테스트, 세트, 계획이 있으면 다시 계산할 수 있다. 지금 남길 곳이 없는 값은 1-5에 적었다. 그래서 집계·현황은 주인인 데이터가 없다.
+**저장하지 않고 계산하는 것:** 정답률, 약한 유형, 푼 문제 수, 목표 인정량, 이번 주 달성률, 학습 시간, 복습 이행률. 첫 풀이, 고른 원인, 오늘 복습, 복습 풀이, 미리 풀기, 어휘 테스트, 세트, 계획이 있으면 다시 계산할 수 있다. 지금 남길 곳이 없는 값은 1-5에 적었다. 그래서 집계·현황이 저장하는 것은 파일럿 지표의 주 1회 합계(`pilot_weekly_metric`)뿐이다.
 
 ### 1-5. 논리 ERD 전에 정할 것
 
 > 무엇으로 정했는지는 [2-1](#2-1-1-5에서-정한-것)에 있다.
 
-| ❓ | 정하지 않으면 | 누구와 |
+| 정할 것 | 정하지 않으면 | 누구와 |
 | --- | --- | --- |
 | 미리 풀기, 고른 원인, 오늘 복습을 담을 곳. 새 표로 둘지 있는 표에 칸을 더할지 | 논리 ERD에 표를 그릴 수 없다 | 세트·풀이·복습 |
 | AI의 구성과 견줄 규칙의 구성을 남길 곳 (D-039) | 어느 쪽이 나은지 견줄 수 없다 | 세트·풀이·복습, AI 분석 |
@@ -191,8 +191,8 @@ erDiagram
 | 5 | 단어의 여러 뜻과 예문 | **`word_meaning`에 뜻마다 한 줄** (순번 1부터). M1의 파일과 화면은 순번 1 하나만 쓰고, 어휘 테스트도 순번 1의 뜻으로 낸다 | 기획안 5-6 ("여러 개 담을 수 있게 표를 준비하고, M1의 화면에는 하나만"). D02도 같이 고쳤다 | 콘텐츠 |
 | 6 | 기록을 한곳에 둘지, 기록의 주인 | **나눈다**: 고친 이력, 콘텐츠 작업 기록, 권한 기록, 조회 기록, 탈퇴 처리 기록이 표 하나씩. 고친 이력과 작업 기록은 콘텐츠, 권한·조회 기록은 계정 운영, 탈퇴 처리 기록은 회원·목표가 쓴다. M1에는 개발팀이 권한과 탈퇴를 처리하므로(기획안 5-8) 처리한 계정(`*_by`)을 비우고 `processed_note`에 개발팀원의 GitHub 아이디를 남긴다. 조회 기록과, 허락 상태를 고친 콘텐츠 작업 기록도 같다. 이 칸들은 개발규칙 5장의 데이터 인벤토리에 적었다 (#140). 권한·조회 기록을 누가 보는지는 D-075 | 보관 기간과 칸이 다르다 (D-049, D02). 탈퇴는 회원·목표가 묶는다 (이벤트스토밍 9·12장). 운영 관리자 계정은 M2부터 만든다 (D01) | 콘텐츠, 계정 운영, 회원·목표 |
 | 7 | 문제 오류 알리기의 주인 | **콘텐츠**. 학습은 콘텐츠의 공개 UseCase로 접수만 부탁한다 | 표와 처리 API가 D02에 있고, 의존은 학습 → 콘텐츠 한쪽뿐이다 (D-038) | 콘텐츠, 세트·풀이·복습 |
-| 8 | 탈퇴할 때 권한 기록을 지울지 | **지우지 않는다** (제안, #143). 계정이 지워지면 대상 계정의 번호만 남기고 권한 3년, 조회 1년이 지나면 지운다. 그래서 권한 기록과 조회 기록의 대상 계정에는 **외래키를 걸지 않는다**. 기획안 8장(탈퇴하면 한 번에 지운다)의 예외라 #143에서 팀 동의를 받는다 (최은정) | 기획안 8장(지운다)과 D-049(3년)가 부딪친다 | 회원·목표, 계정 운영 |
-| 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | **M1:** 파일럿 지표의 주 1회 합계는 M1에 저장한다. 표와 칸은 ❓ 류다연 (#136). **M2:** 지문 묶음의 고르던 답은 ❓ 양다연 (M2를 시작할 때) | 기획안 10장, PRD (M1에는 주 1회 합계 저장만), D-047 | 집계·현황 (류다연), 세트·풀이·복습 (양다연) |
+| 8 | 탈퇴할 때 권한 기록을 지울지 | **지우지 않는다** (D-082). 계정이 지워지면 대상 계정의 번호만 남기고 권한 3년, 조회 1년이 지나면 지운다. 그래서 권한 기록과 조회 기록의 대상 계정에는 **외래키를 걸지 않는다**. 기획안 8장(탈퇴하면 한 번에 지운다)의 예외로 팀이 합의했다 | 기획안 8장(지운다)과 D-049(3년)가 부딪친다 | 회원·목표, 계정 운영 |
+| 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | **M1:** 파일럿 지표의 주 1회 합계는 M1에 저장한다. 표는 `pilot_weekly_metric`, (주, 지표)마다 한 줄이다 (D-081). 쓰는 책임은 집계·현황이다 (D-087). **M2:** 지문 묶음의 고르던 답은 양다연이 M2를 시작할 때 표를 정한다 | 기획안 10장, PRD (M1에는 주 1회 합계 저장만), D-047 | 집계·현황 (류다연), 세트·풀이·복습 (양다연) |
 
 ### 2-2. 관계 그림
 
@@ -201,8 +201,8 @@ erDiagram
 ```mermaid
 erDiagram
   account ||--o| learning_goal : account_id
-  account |o..o{ role_change_log : "target_account_id (FK 없음, #143)"
-  account |o..o{ account_view_log : "target_account_id (FK 없음, #143)"
+  account |o..o{ role_change_log : "target_account_id (FK 없음, D-082)"
+  account |o..o{ account_view_log : "target_account_id (FK 없음, D-082)"
   type_group |o--|{ question_type : type_group_id
   question_type ||--o{ question : type_id
   question_type ||--o{ lesson : type_id
@@ -266,12 +266,12 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 표 | 칸 | FK | UK |
 | --- | --- | --- | --- |
-| `account` | id, email, password_hash, name, role, consented_at, consent_version, ai_consented_at | | (email) |
+| `account` | id, email, password_hash, name, role, consented_at, consent_version, ai_consented_at, last_active_on, deletion_notified_at (뒤의 둘은 D-086, D-087) | | (email) |
 | `email_code` | id, email, purpose, code_hash, expires_at, fail_count | | (email, purpose) |
 | `learning_goal` | id, account_id, target_score, exam_date, daily_count, updated_at | account_id → account | (account_id) |
-| `role_change_log` | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id는 외래키 없음 (2-1 #8, #143), changed_by → account (M1은 비움) | |
-| `account_view_log` | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id는 외래키 없음 (2-1 #8, #143), viewed_by → account (M1은 비움) | |
-| `withdrawal_log` | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움) | |
+| `role_change_log` | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), changed_by → account (M1은 비움) | |
+| `account_view_log` | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), viewed_by → account (M1은 비움) | |
+| `withdrawal_log` | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움. 본인 탈퇴와 자동 삭제는 M2에도 비움) | |
 
 **D02 `content`**
 
@@ -310,6 +310,9 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `word_set` | id, account_id, study_date | account_id → account | (account_id, study_date) |
 | `word_item` | id, word_set_id, word_id, choices, choice, is_correct, elapsed_ms | word_set_id → word_set, word_id → word | (word_set_id, word_id) |
 | `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
+| `pilot_weekly_metric` | id, week_start, metric, numerator, denominator, person_count, calculated_at | | (week_start, metric) |
+
+- `pilot_weekly_metric`에는 계정을 가리키는 칸이 없다. person_count는 5명 미만인지 볼 때 쓴다 (D-051). 계산하는 때는 D03에 있다. ❓ `metric`에 넣을 값 네 개와, 분모가 0인 주에도 줄을 남길지는 첫 마이그레이션 전에 정한다 (집계·현황).
 
 **D04 `ai`**
 
@@ -323,10 +326,12 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | --- | --- |
 | D01 `account` | `account`, `email_code`, `learning_goal`, `role_change_log`, `account_view_log`, `withdrawal_log` |
 | D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `word_meaning`, `lesson`, `type_group`, `question_type`, `import_file`, `question_edit_log`, `content_status_log`, `question_report` |
-| D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`, `review`, `today_review`, `review_answer`, `early_practice`, `word_set`, `word_item`, `word_review`, `official_score`(M2) |
+| D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`, `review`, `today_review`, `review_answer`, `early_practice`, `word_set`, `word_item`, `word_review`, `pilot_weekly_metric`, `official_score`(M2) |
 | D04 `ai` | `ai_report` |
 
-데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다 ❓. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장).
+데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장).
+
+- ❓ **관리자였던 계정의 탈퇴:** `uploaded_by`, `edited_by`처럼 관리자가 한 일을 남기는 칸은 `account`에 외래키가 걸려 있고, 콘텐츠 기록은 자료가 있는 동안 남는다(D-082). 그래서 관리자였던 계정은 지울 수 없다. 외래키를 빼고 번호만 남길지, 칸을 비울지 첫 마이그레이션 전에 정한다. 콘텐츠 담당과 회원·목표 담당이 함께 정한다.
 
 ## 4. 이력과 삭제
 
@@ -335,13 +340,15 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | 첫 풀이, 복습 풀이 | 고치지 않고 새 줄로 남긴다 | D-009 |
 | 학습 계획 | 바꾸면 새 줄 (계획 번호) | D03 |
 | 문제 | 지우지 않고 상태를 바꾼다 (숨김, 버림) | 기획안 5-8, 5-14 |
-| 탈퇴한 계정과 기록 | **실제로 지운다** | 기획안 8장 |
+| 탈퇴한 계정과 기록 | **실제로 지운다.** 권한·조회 기록에는 계정 번호만 남는다 (D-082) | 기획안 8장 |
+| 1년 쓰지 않은 계정 | 30일 전에 알리고 탈퇴와 같이 지운다 | D-086 |
 | 로그 | 14일 뒤 삭제 🟡 | 아키텍처 5장 |
 
 ## 수정 기록
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-30 | `pilot_weekly_metric`(D-081)과 자동 삭제에 쓸 칸(D-086)을 더하고, 탈퇴한 계정의 기록(D-082)을 확정함. 관리자였던 계정의 탈퇴와 `metric`의 값을 ❓로 적음 | #156 |
 | 2026-12-29 | 담당들의 답 반영: 탈퇴 처리 기록 확정(신아림), 권한·조회 기록은 탈퇴해도 남기고 대상 계정에 외래키 없음(#143, 제안), `word_item` UNIQUE 확정(양다연), 개발팀이 어휘·개념 자료를 고친 기록 | #134 |
 | 2026-12-29 | `question_group`을 M1 빈 표로(D-074), 남은 ❓에 담당을 적음, 권한·조회·탈퇴 처리 기록과 D03의 칸을 도메인 문서에 넣고 담당이 확인한 것만 (제안)을 지움, 권한·조회 기록을 누가 보는지는 D-075 | #134 |
 | 2026-12-29 | 논리 ERD 3차 리뷰 반영: 복습 풀이·미리 풀기에 푼 때의 문제를 더함, 넘긴 복습과 (계정, 문제) UNIQUE의 ❓를 정함(D03), 콘텐츠 작업 기록에도 `processed_note` | #134 |
