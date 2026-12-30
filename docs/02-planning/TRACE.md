@@ -85,7 +85,7 @@
 | FR-LRN-015 푼 문제 다시 보기 | M1 | `/progress`에서 `/answers`로 | `GET /api/answers`, `GET /api/answers/{answerId}` | `answer`, `question` (읽기만) | 3-2 #26 | - |
 | FR-LRN-016 실제 성적 입력 | M2 | ❓ | `PUT /api/me/official-scores/{examDate}` (값 ❓) | `official_score` | 없음 (M2) | - |
 | FR-LRN-017 자유 학습 | M1 | `/study/free` | `POST /api/study/free` | `study_set`, `study_item` | 3-4 | - |
-| FR-LRN-018 짧은 진단 | M1 | 홈에서 시작. `/study` | `POST /api/study/short-diagnosis` | `study_set`, `study_item` | 3-4 | - |
+| FR-LRN-018 짧은 진단 | M1 | 홈에서 시작. `/study/diagnosis` | `POST /api/study/short-diagnosis` | `study_set`, `study_item` | 3-4 | - |
 | FR-ETC-002 "모르겠어요" | M0 화면만, M1 | `/study` | `POST /api/study/items/{itemId}/answer` | `answer`, `review` | 3-2 #11 | `StudyPage` |
 
 ### 3-4. AI 분석 (D04)과 공통
@@ -112,7 +112,7 @@
 | NFR-REL-001 중복 요청 | M1 | 답 제출, 세트 열기, 파일 등록 | 3-3 | 가짜 응답만: `study`, `ReviewsPage`, `reviewWord` |
 | NFR-REL-002 AI·관측 장애 | M1 | FR-LRN-001, FR-AI-001 | 3-4, 3-5 | - |
 | NFR-REL-003 AI 판단 검사 | M1 | FR-AI-001, FR-AI-004 | 3-4 | - |
-| NFR-PER-001 응답 시간 | M1 | 모든 API | 3-5 (p95 0.5초 🟡) | - |
+| NFR-PER-001 응답 시간 | M1 | 파일 등록을 뺀 모든 API | 3-5 (p95 0.5초 🟡) | - |
 | NFR-PER-002 동시 사용자 | M1 | 모든 API | 3-5 (200명 🟡) | - |
 | NFR-USE-001 휴대폰 먼저 | M0 | 모든 학습자 화면 | 3-5 | **아직 없음.** 사람이 눌러 보는 확인이다 (#72) |
 | NFR-OPS-001 추적 | M1 | 모든 API와 AI 분석 | 3-5 | - |
