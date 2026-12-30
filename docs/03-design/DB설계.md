@@ -338,7 +338,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`, `review`, `today_review`, `review_answer`, `early_practice`, `word_set`, `word_item`, `word_review`, `pilot_weekly_metric`, `official_score`(M2) |
 | D04 `ai` | `ai_report` |
 
-데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장).
+데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장). `social_account.provider_user_id`만 예외다 (2-3).
 
 - ❓ **관리자였던 계정의 탈퇴:** `uploaded_by`, `edited_by`처럼 관리자가 한 일을 남기는 칸은 `account`에 외래키가 걸려 있고, 콘텐츠 기록은 자료가 있는 동안 남는다(D-082). 그래서 관리자였던 계정은 지울 수 없다. 외래키를 빼고 번호만 남길지, 칸을 비울지 첫 마이그레이션 전에 정한다. 콘텐츠 담당과 회원·목표 담당이 함께 정한다.
 
