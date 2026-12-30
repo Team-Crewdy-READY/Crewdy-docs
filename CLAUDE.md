@@ -1,7 +1,7 @@
 # CLAUDE.md — 토익 학습 앱에서 AI로 작업할 때
 
 누구나 쓰는 개인 맞춤 토익 학습 앱(B2C). 학습자가 약한 곳을 확인하고 매일 무엇을 풀지 앱이 골라 준다. **학원·반 관리 기능은 없다** (D-023, D-025). 요구 기능은 기획안 3장 R1~R15 전부다. **지금은 2026-12-31까지 조사와 기획을 마치고 가짜 데이터로 움직이는 프론트엔드 프로토타입까지만 만든다** (D-024, D-032).
-레포는 넷으로 나눈다 (D-077): `Crewdy-toeic-docs`(이 레포. 문서·이슈·결정), `-backend`(Java 21 · Spring Boot 4 · MySQL), `-frontend`(Vite + React), `-monitoring`(Prometheus · Loki · Grafana). **코드를 옮기기 전까지는 이 레포의 `frontend/`와 `backend/`에서 작업한다.** 결정의 상태(✅ 합의, 🟡 제안)는 결정기록에서 본다.
+레포는 넷으로 나눈다 (D-077): `Crewdy-toeic-docs`(이 레포. 문서·이슈·결정), `-backend`(Java 21 · Spring Boot 4 · MySQL), `-frontend`(Vite + React), `-monitoring`(Prometheus · Loki · Grafana). **코드는 각 레포에서 작업한다.** 결정의 상태(✅ 합의, 🟡 제안)는 결정기록에서 본다.
 
 ## 먼저 읽을 곳
 
@@ -38,8 +38,8 @@
 | 어디서 | 명령 | 뜻 |
 | --- | --- | --- |
 | 루트 | `node scripts/check-docs.mjs` | 문서 링크·결정 번호·수정 기록 검사 |
-| `backend/` | `./gradlew build` | 컴파일 + 테스트 (Docker 필요) |
-| `frontend/` | `pnpm lint && pnpm typecheck && pnpm test && pnpm build` | CI와 같은 순서 |
+| 백엔드 레포 | `./gradlew build` | 컴파일 + 테스트 (Docker 필요) |
+| 프론트엔드 레포 | `pnpm lint && pnpm typecheck && pnpm test && pnpm build` | CI와 같은 순서 |
 
 ## 깃
 

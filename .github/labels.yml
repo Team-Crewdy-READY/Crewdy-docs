@@ -3,7 +3,7 @@
 - { name: bug, color: "d73a4a", description: "버그 (fix)" }
 - { name: decision, color: "fbca04", description: "결정 필요 → 결정기록 D-번호" }
 - { name: chore, color: "cfd3d7", description: "docs · chore · refactor · test" }
-- { name: "side:fe", color: "bfdadc", description: "frontend/" }
+- { name: "side:fe", color: "bfdadc", description: "프론트엔드 레포" }
 - { name: "side:be", color: "bfdadc", description: "backend/" }
 - { name: "side:infra", color: "bfdadc", description: "모니터링 레포 · 배포" }
 - { name: "side:docs", color: "bfdadc", description: "docs/" }
