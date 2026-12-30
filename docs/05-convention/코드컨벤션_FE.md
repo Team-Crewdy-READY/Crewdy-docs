@@ -60,7 +60,7 @@ M0 프로토타입의 가짜 데이터와 정답은 `mocks/`에만 둔다 (개�
 ## 3. 컴포넌트 작성 🟡
 
 - 함수 컴포넌트만 쓴다. 파일 하나에 내보내는 컴포넌트는 하나.
-- 백엔드 API가 나온 뒤에는 서버의 타입을 `openapi-typescript`로 만든다. `api.ts`와 `queries.ts`는 지금처럼 손으로 쓴다 (D-083).
+- 백엔드 API가 나온 뒤에는 서버의 타입을 `openapi-typescript`로 만든다. `api.ts`와 `queries.ts`는 지금처럼 손으로 쓴다 (D-083 🟡).
 - API는 `features/<도메인>/api.ts`에서만 부르고, 컴포넌트는 `queries.ts`의 훅을 쓴다.
 - 스타일은 Tailwind 클래스로 쓴다. 색과 여백은 정해 둔 값만 쓴다 ([화면설계](../03-design/화면설계.md) 5장).
 

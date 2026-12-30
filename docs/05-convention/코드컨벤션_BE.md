@@ -186,7 +186,7 @@ class ArchitectureTest {
 - DTO는 `record`로 만들고 `presentation/dto/`에 둔다. Entity를 응답으로 내보내지 않는다.
 - **풀이 전과 채점 뒤의 응답 DTO를 따로 만든다** (개발규칙 1-1).
 - 입력값은 요청 DTO에서 Bean Validation으로 검사한다.
-- DTO에 springdoc의 설명과 예시를 붙이고 오류 응답도 적는다. 예시는 직접 만든 가짜 값만 쓴다. 풀이 전 응답의 명세에 정답과 해설 칸이 보이면 안 된다 (D-083).
+- DTO에 springdoc의 설명과 예시를 붙이고 오류 응답도 적는다. 예시는 직접 만든 가짜 값만 쓴다. 풀이 전 응답의 명세에 정답과 해설 칸이 보이면 안 된다 (D-083 🟡).
 - 도메인 모델과 JPA Entity는 `review`, `word_review`, `learner_level`만 나눈다. 나머지는 Entity 하나로 쓴다 (D-038). 두는 폴더는 1장에 있다.
 - Entity에 공개 setter를 두지 않고 뜻이 있는 메서드로 바꾼다 🟡.
 
