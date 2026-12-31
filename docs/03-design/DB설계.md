@@ -461,7 +461,8 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 1. `answer_cause` → `answer`, `group_draft`, `today_review`, `review_answer`, `early_practice` → `review`, `study_item` → `study_set`, `learner_level`
 2. `word_item` → `word_set`, `word_review`
 3. `study_plan`, `weekly_result`, `ai_report`. `question_report`는 알린 계정만 비운다
-4. `ai_consent_log`, `social_account`, `learning_goal`, 그 이메일의 `email_code`, 그 계정 번호의 모든 `SPRING_SESSION`(딸린 값은 `CASCADE`로 함께 지워진다) → `account`. 이메일을 알아야 `email_code`를 찾으므로 `account`를 마지막에 지운다
+4. `ai_consent_log`, `social_account`, `learning_goal`, 그 이메일의 `email_code` → `account`. 이메일을 알아야 `email_code`를 찾으므로 `account`를 마지막에 지운다
+5. 위의 것을 **커밋한 직후** 그 계정 번호의 모든 `SPRING_SESSION`을 지운다 (PM, 2026-12-31, D-118). Spring Session은 따로 저장해 한 트랜잭션에 넣기 어렵다. 딸린 값은 `CASCADE`로 함께 지워진다. 지우지 못해도 탈퇴는 성공이고, 계정이 없어 그 세션의 요청은 401이다. 남은 줄은 늦어도 14일 안에 청소된다
 
 **잠그는 순서.** 계정 → 세트 → 수준이다. 답 제출은 세트부터 잠근다 (D-038, 이벤트스토밍 12장). 탈퇴는 계정부터 잠근다 (제안). 답 제출이 계정을 직접 잠그지 않아도, 풀이를 넣을 때 외래키 때문에 계정 행에 공유 잠금이 걸린다. 그래서 탈퇴와 겹치면 한쪽이 실패할 수 있고, 실패한 쪽은 모두 되돌린다 (제안). 표를 쓰는 책임은 이벤트스토밍 9장에 있다.
 
@@ -483,6 +484,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-31 | 탈퇴할 때 세션은 계정을 지운 것을 커밋한 직후에 지우는 것으로 고침 (D-118) | #167 |
 | 2026-12-31 | AI 분석 동의를 켤 때 문구 버전을 받는 방법을 API명세서로 연결함 | #171 |
 | 2026-12-31 | 대소문자만 다른 단어를 다른 단어로 두는 것이 확정됨 (김예린). 역할을 바꾼 기록의 앞뒤 역할은 비울 수 없다고 적음 | #163 |
 | 2026-12-31 | 탈퇴할 때 외래키가 없는 세션과 인증번호도 코드로 지운다고 적음. 밀리초를 `BIGINT`로 바꾸고, 개념 번호의 타입과 분류 버전의 뜻을 적고, 토큰 수를 넣은 것과 나온 것으로 나눔. 보기의 글은 비울 수 없게, 묶음의 걸린 시간은 비울 수 있게 바꾸고, 길이를 넘은 값을 막는 것을 적음. 화면을 본 시간을 빼는 것이 확정됨 (PM) | #166 |
