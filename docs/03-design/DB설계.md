@@ -199,7 +199,7 @@ erDiagram
 
 ### 2-2. 관계 그림
 
-모든 표는 `id`가 기본키다. `answer_cause`만 `answer_id`가 기본키다. 선 이름은 외래키 칸이다. 한 사람(`*_by`) 칸은 관리자 계정을 가리키고, 그림이 복잡해지지 않게 선을 그리지 않았다. 그림에 없는 외래키는 2-3에 모두 있다.
+모든 표는 `id`가 기본키다. `answer_cause`만 `answer_id`가 기본키다. 선 이름은 외래키 칸이다. 한 사람(`*_by`) 칸은 관리자 계정의 번호만 담고 외래키가 아니라서 선이 없다 (D-109). 그림에 없는 외래키는 2-3에 모두 있다.
 
 ```mermaid
 erDiagram
@@ -274,9 +274,9 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `social_account` | id, account_id, provider, provider_user_id, linked_at (모두 비울 수 없음, D-093) | account_id → account | (provider, provider_user_id), (account_id, provider) |
 | `email_code` | id, email, purpose, code_hash, expires_at, fail_count | | (email, purpose) |
 | `learning_goal` | id, account_id, target_score, exam_date, daily_count, updated_at | account_id → account | (account_id) |
-| `role_change_log` | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), changed_by → account (M1은 비움) | |
-| `account_view_log` | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id는 외래키 없음 (2-1 #8, D-082), viewed_by → account (M1은 비움) | |
-| `withdrawal_log` | id, processed_by, processed_note, processed_on | processed_by → account (M1은 비움. 본인 탈퇴와 자동 삭제는 M2에도 비움) | |
+| `role_change_log` | id, target_account_id, before_role, after_role, reason, changed_by, processed_note, changed_at | target_account_id는 외래키 없음 (2-1 #8, D-082). changed_by는 번호만 (D-109, M1은 비움) | |
+| `account_view_log` | id, target_account_id, viewed_by, processed_note, viewed_at | target_account_id는 외래키 없음 (2-1 #8, D-082). viewed_by는 번호만 (D-109, M1은 비움) | |
+| `withdrawal_log` | id, processed_by, processed_note, processed_on | 없음. processed_by는 번호만 (D-109, M1은 비움. 본인 탈퇴와 자동 삭제는 M2에도 비움) | |
 
 - `social_account`의 provider는 `GOOGLE`, `KAKAO`, `NAVER`다. 회사가 늘면 값만 더하고 칸은 더하지 않는다.
 - provider_user_id는 `VARCHAR(255)`이고 이 칸만 `ascii_bin`으로 둔다. 구글의 `sub`가 대소문자를 구분하는 ASCII 최대 255자인데([OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)), MySQL의 기본 설정은 대소문자를 같게 봐서 다른 사람을 같은 사람으로 볼 수 있다. 카카오의 번호도 문자로 담는다. ❓ 네이버 번호의 형식과 최대 길이는 첫 마이그레이션 전에 최은정이 확인한다.
@@ -288,16 +288,16 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | --- | --- | --- | --- |
 | `type_group` | id, code(`TG01`~), name, sort_order | | (code) |
 | `question_type` | id, part, name, type_group_id, sort_order | type_group_id → type_group (M1 Part 5만) | (part, name) |
-| `import_file` | id, kind, file_name, content_hash, row_count, uploaded_by, uploaded_at | uploaded_by → account | (kind, content_hash) |
-| `question` | id, question_no, part, group_id, group_order, type_id, body, answer, explanation, translation, difficulty, source, provider, permission_status, status, version, replaced_by_id, import_file_id, reviewed_by, reviewed_at | type_id → question_type, replaced_by_id → question, import_file_id → import_file, reviewed_by → account, group_id → question_group | (question_no), (replaced_by_id) |
+| `import_file` | id, kind, file_name, content_hash, row_count, uploaded_by, uploaded_at | 없음. uploaded_by는 번호만 (D-109) | (kind, content_hash) |
+| `question` | id, question_no, part, group_id, group_order, type_id, body, answer, explanation, translation, difficulty, source, provider, permission_status, status, version, replaced_by_id, import_file_id, reviewed_by, reviewed_at | type_id → question_type, replaced_by_id → question, import_file_id → import_file, group_id → question_group. reviewed_by는 번호만 (D-109) | (question_no), (replaced_by_id) |
 | `question_group` | id, group_no, part, script, translation | | (group_no) |
 | `question_choice` | id, question_id, label, body, wrong_reason, choice_trap (목록의 값, 없으면 `UNKNOWN`. D-106) | question_id → question | (question_id, label) |
 | `word` | id, word, difficulty, provider, permission_status, status, import_file_id | import_file_id → import_file | (word) |
 | `word_meaning` | id, word_id, seq, meaning, example, example_meaning | word_id → word | (word_id, seq) |
 | `lesson` | id, part, type_id, title, body, provider, permission_status, status, import_file_id | type_id → question_type, import_file_id → import_file | (part, type_id, title) |
-| `question_edit_log` | id, question_id, before_explanation, after_explanation, before_translation, after_translation, reason, edited_by, edited_at | question_id → question, edited_by → account | |
-| `content_status_log` | id, question_id, word_id, lesson_id, action, reason_kind, reason, before_value, after_value, acted_by, processed_note, acted_at | question_id, word_id, lesson_id → 각 표 (**셋 중 하나만** 채운다, CHECK), acted_by → account | |
-| `question_report` | id, question_id, reporter_account_id, reason, reported_at, result, closed_by, closed_at | question_id → question, reporter_account_id → account (탈퇴하면 비움), closed_by → account | (reporter_account_id, question_id) |
+| `question_edit_log` | id, question_id, before_explanation, after_explanation, before_translation, after_translation, reason, edited_by, edited_at | question_id → question. edited_by는 번호만 (D-109) | |
+| `content_status_log` | id, question_id, word_id, lesson_id, action, reason_kind, reason, before_value, after_value, acted_by, processed_note, acted_at | question_id, word_id, lesson_id → 각 표 (**셋 중 하나만** 채운다, CHECK). acted_by는 번호만 (D-109) | |
+| `question_report` | id, question_id, reporter_account_id, reason, reported_at, result, closed_by, closed_at | question_id → question, reporter_account_id → account (탈퇴하면 비움). closed_by는 번호만 (D-109) | (reporter_account_id, question_id) |
 
 - `content_status_log`의 before_value, after_value는 허락 상태를 고친 기록과 M1에 개발팀이 어휘·개념 자료를 고친 기록에만 쓴다 (D02). M1에는 허락 상태와 어휘·개념 자료를 개발팀이 고치므로(D02, 업무분석_백오피스), 그 기록은 acted_by를 비우고 processed_note에 개발팀원의 GitHub 아이디를 남긴다. 어휘·개념 자료를 고친 기록은 before_value, after_value에 바꾼 칸을 남긴다.
 
@@ -340,7 +340,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 데이터 타입, 길이, 인덱스는 첫 마이그레이션(`V1__…sql`)을 쓸 때 정한다. 시각은 `DATETIME(6)` UTC, 문자는 `utf8mb4`로 정해져 있다 (개발규칙 4장). `social_account.provider_user_id`만 예외다 (2-3).
 
-- **관리자였던 계정의 탈퇴 (D-109):** 관리자가 한 일을 남기는 칸(`uploaded_by`, `reviewed_by`, `edited_by`, `acted_by`, `closed_by`, `changed_by`, `viewed_by`, `processed_by`)은 `account`에 외래키를 걸지 않고 번호만 둔다. 2-3 표에 이 칸들의 외래키가 적혀 있어도 이 줄을 따른다. 탈퇴해도 콘텐츠 기록은 자료가 있는 동안 남는다(D-082). 외래키가 없으므로 코드에서 아래를 지킨다.
+- **관리자였던 계정의 탈퇴 (D-109):** 관리자가 한 일을 남기는 칸(`uploaded_by`, `reviewed_by`, `edited_by`, `acted_by`, `closed_by`, `changed_by`, `viewed_by`, `processed_by`)은 `account`에 외래키를 걸지 않고 번호만 둔다. 탈퇴해도 콘텐츠 기록은 자료가 있는 동안 남는다(D-082). 외래키가 없으므로 코드에서 아래를 지킨다.
   1. 번호는 서버가 로그인 세션에서 얻어 넣는다. 요청에 있는 번호를 쓰지 않는다. M1에 개발팀이 처리한 것은 지금처럼 비우고 `processed_note`에 남긴다.
   2. 지운 계정의 번호를 다시 쓰지 않는다. 백업을 되살린 뒤에도 새 계정의 번호가 지운 번호보다 큰지 확인한다.
   3. 번호에 맞는 계정이 없으면 "탈퇴한 관리자"로 보인다. 기록이 목록에서 빠지거나 오류가 나지 않아야 한다.
