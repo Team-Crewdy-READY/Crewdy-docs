@@ -432,7 +432,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | --- | --- |
 | `account` | password_hash, consented_at, consent_version, ai_consented_at, last_active_on, deletion_notified_at. 동의의 두 칸은 개발팀이 만드는 관리자 계정 때문이다 |
 | `ai_consent_log` · `learning_goal` | consent_version · target_score, exam_date, daily_count |
-| `role_change_log`, `account_view_log`, `withdrawal_log`, `import_file`, `question_edit_log`, `content_status_log` | `*_by`, processed_note, reason_kind, `content_status_log`의 reason(고친 문제로 바꿀 때는 받지 않는다, API명세서 8장), 바꾸기 전과 뒤의 값, `content_status_log`의 question_id·word_id·lesson_id |
+| `role_change_log`, `account_view_log`, `withdrawal_log`, `import_file`, `question_edit_log`, `content_status_log` | `*_by`, processed_note, reason_kind, `content_status_log`의 reason(고친 문제로 바꿀 때는 받지 않는다, API명세서 8장), `question_edit_log`와 `content_status_log`의 바꾸기 전과 뒤의 값(`role_change_log`의 역할은 늘 채운다), `content_status_log`의 question_id·word_id·lesson_id |
 | `question_type` · `question_group` | type_group_id · script, translation |
 | `question` | group_id, group_order, concept_id, body, translation, replaced_by_id, import_file_id, reviewed_by, reviewed_at. body는 Part 1·2에 화면의 문장이 없어서다 |
 | `question_choice` | wrong_reason. body는 Part 1·2에도 채운다. 푼 뒤에 보여 주기 때문이다 (기획안 5-13, 6장). Part 2는 보기가 세 줄이다 |
@@ -483,7 +483,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
-| 2026-12-31 | 대소문자만 다른 단어를 다른 단어로 두는 것이 확정됨 (김예린) | #163 |
+| 2026-12-31 | 대소문자만 다른 단어를 다른 단어로 두는 것이 확정됨 (김예린). 역할을 바꾼 기록의 앞뒤 역할은 비울 수 없다고 적음 | #163 |
 | 2026-12-31 | 탈퇴할 때 외래키가 없는 세션과 인증번호도 코드로 지운다고 적음. 밀리초를 `BIGINT`로 바꾸고, 개념 번호의 타입과 분류 버전의 뜻을 적고, 토큰 수를 넣은 것과 나온 것으로 나눔. 보기의 글은 비울 수 없게, 묶음의 걸린 시간은 비울 수 있게 바꾸고, 길이를 넘은 값을 막는 것을 적음. 화면을 본 시간을 빼는 것이 확정됨 (PM) | #166 |
 | 2026-12-31 | 물리 ERD(타입, 길이, 비울 수 있는 칸, 글자 비교, 인덱스, 지우는 방법)를 3-1에 적음. 채점할 때의 개념과 오개념 코드, 단어 문제의 정답 기호, 가입한 때를 더하고, 화면을 본 시간을 빼고, 리뷰에서 나온 규칙을 적고, 동의를 끌 때 문구 버전을 비움 | #166 |
 | 2026-12-31 | 첫 마이그레이션에 넣을 표와 칸을 더함: `group_draft`, `ai_consent_log`, `email_send_count`, 세션 표, `passage`와 `media`의 칸, 답을 고르는 과정, 낼 당시의 유형과 난이도, 규칙 버전, 단어 문제의 종류와 답을 낸 시각, 개념 번호. `ai_report`에는 목표 점수 대신 목표를 바꾼 시각만 둠 | #166 |
