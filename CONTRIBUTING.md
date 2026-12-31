@@ -134,7 +134,7 @@ git remote set-url origin https://github.com/Team-Crewdy-READY/Crewdy-docs.git
 | `Crewdy-monitoring` | Prometheus, Loki, Grafana 설정 | `monitoring`·`pr-check` | 쓰는 중. 처음 설정만 있다 |
 
 - 레포별 폴더는 [기술스택](docs/01-overview/기술스택.md) 2장에 있다.
-- 이슈는 이 레포에 모은다. 다른 레포의 PR 첫 줄에는 `Closes Team-Crewdy-READY/Crewdy-docs#12`처럼 레포 이름까지 적는다. 일부만 했으면 `Refs`를 쓴다. 새 레포의 `pr-check`가 이 형식을 본다.
+- 이슈는 이 레포에 모은다. 다른 레포의 PR 첫 줄에는 `Closes Team-Crewdy-READY/Crewdy-docs#12`처럼 레포 이름까지 적는다. 일부만 했으면 `Refs`를 쓴다. 제목 끝은 `(docs#12)`로 적는다. 새 레포의 `pr-check`가 이 형식을 본다.
 - 공통 규칙의 원본은 이 레포다. 다른 레포에는 이곳을 가리키는 짧은 `CLAUDE.md`와 자기 CI만 둔다 (D-078).
 
 ## 수정 기록
