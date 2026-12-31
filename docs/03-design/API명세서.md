@@ -104,6 +104,7 @@
 | 405 · 415 | `UNSUPPORTED_REQUEST` | 주소는 맞지만 메서드나 본문의 형식이 틀림 | 화면의 버그다. 500처럼 다룬다 |
 | 429 | `TOO_MANY_ATTEMPTS` | 너무 많이 실패했거나 번호를 너무 자주 청함 | `Retry-After` 헤더의 초만큼 버튼을 막고 남은 시간을 보인다 |
 | 429 | `MAIL_LIMIT_REACHED` | 메일 요청의 하루 한도에 닿음. 가입, 재설정(탈퇴용 번호 포함, D-105), IP마다 따로 센다 (D-094, D01) | 오늘은 메일을 더 보낼 수 없으니 내일 다시 시도하라고 알린다 |
+| 429 | `FREE_STUDY_LIMIT_REACHED` | 오늘 새로 연 자유 학습이 10회임 (D-090) | 오늘은 더 열 수 없으니 내일 다시 열라고 알린다 |
 | 500 | `INTERNAL_ERROR` | 서버의 오류 | 고른 답과 입력한 값을 남기고 [다시 시도]를 보인다 |
 | 응답 없음 | - | 연결이 끊김, 시간 초과 | 500과 같다. 10초를 기다린다. 답 제출이면 [다시 보내기]를 보인다. 가입과 비밀번호 재설정은 다시 보내지 않고 로그인해 보게 한다 (D-097). 파일 등록은 60초를 기다린다 (김예린, 2026-12-31, #172). CloudFront와 ALB의 응답 대기 시간도 60초 이상인지 배포할 때 확인한다 (#115). AI는 따로 정한다 |
 
@@ -299,7 +300,7 @@
 | `POST /api/study/today` | 오늘의 학습 열기 | M0 | - | FR-LRN-001 |
 | `POST /api/study/items/{itemId}/answer` | 답 제출. 자유 학습과 짧은 진단도 같다 | M0 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` `QUESTION_HIDDEN` `SET_CLOSED` | FR-LRN-002, 005, FR-ETC-002 |
 | `PUT /api/answers/{answerId}/cause` | 알 수 없는 원인을 학습자가 고르기 | M1 | 400 `INVALID_INPUT`, 404, 409 `ALREADY_ANSWERED` | FR-LRN-005 |
-| `POST /api/study/free` | 자유 학습 열기 | M1 | 400 `INVALID_INPUT`, 429 `FREE_STUDY_LIMIT_REACHED`(검토안 🟡, #163) | FR-LRN-017 |
+| `POST /api/study/free` | 자유 학습 열기 | M1 | 400 `INVALID_INPUT`, 429 `FREE_STUDY_LIMIT_REACHED` | FR-LRN-017 |
 | `POST /api/study/short-diagnosis` | 짧은 진단 열기 | M1 | - | FR-LRN-018 |
 
 ### 3-1. 세트 열기
@@ -340,7 +341,7 @@
 - `choices`는 Part 2에서 3개다. `group`은 Part 5를 뺀 모든 파트에 있다(M1, D-102). 모양은 #174에서 정하고, Part 5에서는 항상 `null`이다.
 - 남은 문제가 모자라면 `items`가 `requestedCount`보다 적다. 하나도 없으면 빈 배열이고 화면은 복습으로 안내한다.
 
-`POST /api/study/free` → 200. 응답은 위와 같고 `requestedCount`는 10, `typeReasons`는 빈 배열이다. Part 6·7은 10문제 이상이 될 때까지 묶음을 통째로 더하므로 `items`가 14개까지 될 수 있다 (D-103). 오늘 세트가 없으면 서버가 먼저 만든다. 같은 파트와 유형의 다 풀지 않은 오늘 세트가 있으면 그것을 주고, 다르면 새로 만든다. 새로 만드는 것은 하루 10회까지다 (D-090). 한도에 닿았을 때의 응답은 **검토안**이다: 429 `FREE_STUDY_LIMIT_REACHED` 🟡. 문제가 모자란 것과 구분하고, 내부 규격을 확인할 때(#163) 정한다. 이어 풀 세트가 있으면 한도와 상관없이 그것을 준다.
+`POST /api/study/free` → 200. 응답은 위와 같고 `requestedCount`는 10, `typeReasons`는 빈 배열이다. Part 6·7은 10문제 이상이 될 때까지 묶음을 통째로 더하므로 `items`가 14개까지 될 수 있다 (D-103). 오늘 세트가 없으면 서버가 먼저 만든다. 같은 파트와 유형의 다 풀지 않은 오늘 세트가 있으면 그것을 주고, 다르면 새로 만든다. 새로 만드는 것은 하루 10회까지다 (D-090). 한도에 닿으면 429 `FREE_STUDY_LIMIT_REACHED`다. 문제가 모자란 것(빈 배열)과 구분한다. 이어 풀 세트가 있으면 한도와 상관없이 그것을 준다.
 
 ```json
 { "part": 5, "type": "전치사" }
@@ -907,6 +908,7 @@
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
 | 2026-12-31 | 파일 등록을 기다리는 시간을 60초로 정하고, 묶음을 한 번에 숨기는 API를 정할 것에 더함 (김예린) | #172 |
+| 2026-12-31 | 자유 학습의 한도에 닿았을 때의 응답(429 `FREE_STUDY_LIMIT_REACHED`)을 정함 | #163 |
 | 2026-12-31 | 동의의 글과 버전을 주는 `GET /api/auth/consent`를 더하고, 가입할 인증번호를 청할 때 `consentVersion`을 받음 | #171 |
 | 2026-12-31 | 채점할 때 붙이지 않는 원인을 적음 (D-108) | #195 |
 | 2026-12-31 | 첫 진단을 Part 5로 고치고 M1에 더 적을 값을 적음 (D-102, D-103) | #191 |
