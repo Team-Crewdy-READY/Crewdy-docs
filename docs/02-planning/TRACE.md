@@ -23,7 +23,7 @@
 | R6 시간과 통계 | FR-LRN-009 | O |
 | R7 학습 계획 | FR-ACC-003, FR-LRN-010, FR-AI-002 | FR-AI-002 빼고 |
 | R8 매일 자동 제공 | FR-LRN-001, FR-LRN-011, FR-CNT-003 | FR-CNT-003 빼고. FR-LRN-011은 칸만 |
-| R9 LC | FR-LRN-013, FR-CNT-005 | 없음 (M2) |
+| R9 LC | FR-LRN-013, FR-CNT-005 | 없음 (M1에 가짜 자료로 준비) |
 | R10 RC | FR-CNT-001, FR-CNT-005, FR-LRN-002, FR-LRN-014 | FR-LRN-002만 (Part 5) |
 | R11 VOCA | FR-CNT-002, FR-LRN-007, FR-LRN-008 | FR-CNT-002 빼고 |
 | R12 관리자 페이지 | FR-CNT-001 ~ FR-CNT-009, FR-ACC-009 | FR-CNT-004, FR-CNT-009 |
@@ -57,7 +57,7 @@
 | FR-CNT-002 어휘 등록과 숨기기 | M1 | `/admin/import`, `/admin/words` | `POST /api/admin/words/import`, `GET /api/admin/words`, `PATCH /api/admin/words/{wordId}` | `word`, `word_meaning`, `import_file`, `content_status_log` | 3-3 | - |
 | FR-CNT-003 개념 자료 등록과 숨기기 | M1 | `/admin/import`, `/admin/lessons` | `POST /api/admin/lessons/import`, `GET /api/admin/lessons`, `PATCH /api/admin/lessons/{lessonId}` | `lesson`, `import_file`, `content_status_log`, `question_type` (읽기만) | 3-3 | - |
 | FR-CNT-004 숨기기, 다시 공개 | M0 M1 | `/admin/questions` | `GET /api/admin/questions`, `GET /api/admin/questions/{questionId}`, `PATCH /api/admin/questions/{questionId}` | `question`, `content_status_log` | 3-3 | `QuestionListPage`, `content` |
-| FR-CNT-005 음원·그림·지문 등록 | M2 | M2에 정함 | `POST /api/admin/groups` | `question_group` (M1에 빈 표, D-074), `passage`, `media` | 없음 (M2) | - |
+| FR-CNT-005 음원·그림·지문 등록 | M1 (D-102) | `/admin/import` | `POST /api/admin/groups` | `question_group`, `passage`, `media` | 3-3 | - |
 | FR-CNT-006 AI 유사 문제 검수 | M2 | `/admin/questions/{questionId}/review` | `PUT /api/admin/question-drafts/{questionId}`, `POST /api/admin/question-drafts/{questionId}/approve` · `reject` | `question` | 3-3 | - |
 | FR-CNT-007 해설 고치기 | M1 | `/admin/questions` | `PUT /api/admin/questions/{questionId}/explanation` | `question`, `question_edit_log` | 3-3 | - |
 | FR-CNT-008 고친 문제로 바꾸기 | M1 | `/admin/questions` | `PUT /api/admin/questions/{questionId}/replacement` | `question`, `review` | 3-3 | - |
@@ -80,8 +80,8 @@
 | FR-LRN-010 주간 학습 계획 | M0 M1 | `/`, `/goal` | `GET /api/me/plan` | `study_plan`, `weekly_result` | 3-4 | `GoalPage`, `HomePage`, `plan`, `progress` |
 | FR-LRN-011 개념 자료 보기 | M0 칸만, M1 | `/`, `/lessons` (M1) | `GET /api/lessons/today`, `GET /api/lessons/{lessonId}` (M1) | `lesson` (읽기만) | 3-1 #18~19 | `HomePage`, `analysis` |
 | FR-LRN-012 예상 점수 | M0 M1 안내, M2 | `/progress` | `GET /api/me/progress` | 없음 (M2에 정함) | 3-1 #37 | `ProgressPage`, `progress` |
-| FR-LRN-013 LC 풀이 | M2 | M2에 정함 | `GET /api/media/{mediaId}`, 나머지는 M2에 정함 | `question_group`, `media` | 없음 (M2) | - |
-| FR-LRN-014 Part 6·7 풀이 | M2 | M2에 정함 | M2에 정함 | `question_group`, `passage` | 없음 (M2) | - |
+| FR-LRN-013 LC 풀이 | M1 준비 (D-102), M2 | `/study/free` | `GET /api/media/{mediaId}`, 나머지는 #174에서 정함 | `question_group`, `media` | 3-3 | - |
+| FR-LRN-014 Part 6·7 풀이 | M1 (D-102) | `/study/free` | #174에서 정함 | `question_group`, `passage` | 3-3 | - |
 | FR-LRN-015 푼 문제 다시 보기 | M1 | `/progress`에서 `/answers`로 | `GET /api/answers`, `GET /api/answers/{answerId}` | `answer`, `question` (읽기만) | 3-2 #26 | - |
 | FR-LRN-016 실제 성적 입력 | M2 | `/me` (D-087) | `PUT /api/me/official-scores/{examDate}` (값은 M2에 정함) | `official_score` | 없음 (M2) | - |
 | FR-LRN-017 자유 학습 | M1 | `/study/free` | `POST /api/study/free` | `study_set`, `study_item` | 3-4 | - |
@@ -128,7 +128,7 @@ TRACE를 이으며 찾은 것이다. 여기서 정하지 않고 담당에게 묻
 | 8 | **인수 조건의 번호가 겹친다.** 3-1과 3-2가 모두 1번부터이고 3-3부터는 번호가 없다. 테스트의 `[인수 조건 16]`은 3-1의 16번을 뜻한다 | 3-2의 테스트를 더하면 어느 조건인지 가릴 수 없다 | M1 테스트를 쓰기 전 |
 | 9 | 3-1의 M0 조건 23개 가운데 **#22만 테스트 이름에 번호가 없다** (묶음에서 4문제 / 5문제) | 자동으로 확인했는지 알 수 없다. #72에서 눈으로 볼 수 있다 | M0 확인 때 |
 
-M2 기능(FR-CNT-005, FR-LRN-013, FR-LRN-014, FR-LRN-016, FR-AI-005)에 인수 조건이 없는 것은 요구사항명세서에 뒤로 미룬다고 적혀 있어 끊긴 곳으로 세지 않았다.
+M2 기능(FR-LRN-016, FR-AI-005)에 인수 조건이 없는 것은 요구사항명세서에 뒤로 미룬다고 적혀 있어 끊긴 곳으로 세지 않았다.
 
 ## 6. 고치는 때
 
@@ -140,6 +140,7 @@ M2 기능(FR-CNT-005, FR-LRN-013, FR-LRN-014, FR-LRN-016, FR-AI-005)에 인수 �
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-31 | Part 6·7과 LC 준비를 M1로 옮김 (D-102) | #191 |
 | 2026-12-30 | 가입과 로그인의 테이블에 `social_account`를 더함 (D-093) | #194 |
 | 2026-12-30 | M0 테스트의 위치를 프론트엔드 레포로 고침 | #123 |
 | 2026-12-30 | 파일럿 지표의 표, 비밀번호 변경과 탈퇴 API, 문의를 볼 사람을 잇고 5장에서 풀린 줄을 지움 | #156 |
