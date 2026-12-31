@@ -298,7 +298,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 - `social_account`의 provider는 `GOOGLE`, `KAKAO`, `NAVER`다. 회사가 늘면 값만 더하고 칸은 더하지 않는다.
 - provider_user_id는 `VARCHAR(255)`이고 이 칸만 `ascii_bin`으로 둔다. 구글의 `sub`가 대소문자를 구분하는 ASCII 최대 255자인데([OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)), MySQL의 기본 설정은 대소문자를 같게 봐서 다른 사람을 같은 사람으로 볼 수 있다. 카카오의 번호도 문자로 담는다. ❓ 네이버 번호의 형식과 최대 길이는 최은정이 확인하고, 그동안 255자로 둔다.
-- `ai_consent_log`에는 켤 때와 끌 때마다 한 줄을 더하고 고치지 않는다. 가입할 때 켰으면 그것도 한 줄이다. 지금 켜져 있는지는 `account.ai_consented_at`으로 본다. 둘은 같은 트랜잭션에서, 값이 바뀔 때만 바꾼다. 끌 때는 문구 버전을 받지 않아 consent_version을 비운다. 켤 때 버전을 받는 방법은 #178에서 API명세서에 적는다.
+- `ai_consent_log`에는 켤 때와 끌 때마다 한 줄을 더하고 고치지 않는다. 가입할 때 켰으면 그것도 한 줄이다. 지금 켜져 있는지는 `account.ai_consented_at`으로 본다. 둘은 같은 트랜잭션에서, 값이 바뀔 때만 바꾼다. 끌 때는 문구 버전을 받지 않아 consent_version을 비운다. 켤 때 버전을 받는 방법은 #171에서 API명세서에 적는다.
 - `email_send_count`의 kind는 `SIGNUP`(가입), `RESET`(재설정과 탈퇴, D-105), `IP`다. ip는 `IP`일 때만 채우고 나머지는 빈 글자로 둔다. `NULL`은 UNIQUE가 막지 못하기 때문이다. 다음 날 안에 지운다 (개발규칙 5장). 메일을 보내기 전에 종류의 줄과 IP의 줄을 한 트랜잭션에서, 한도보다 작을 때만 1씩 올린다. 하나라도 한도에 닿았으면 둘 다 올리지 않는다.
 - `learning_goal.updated_at`은 값이 실제로 바뀔 때만 고친다. 같은 목표를 다시 저장해 시각만 바뀌면 기다리던 AI 분석이 버려진다.
 - `account.created_at`(제안)은 가입한 때다. 다시 동의를 받으면 consented_at이 바뀌므로 따로 둔다. "가입하기 전날은 세지 않음"(D03)과 가입일 보기(업무분석_백오피스)에 쓴다.
@@ -349,8 +349,8 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
 | `pilot_weekly_metric` | id, week_start, metric, numerator, denominator, person_count, calculated_at | | (week_start, metric) |
 
-- `answer`의 first_choice(처음 고른 보기), change_count(바꾼 횟수), first_choice_ms(처음 고를 때까지의 시간)는 #195의 B1이다. **모르면 비우고 0으로 적지 않는다.** change_count의 0은 한 번도 바꾸지 않았다는 뜻이다. 이어 푼 지문 묶음과 다시 로그인해 되살린 문제는 앞의 과정을 모르므로 세 칸을 모두 비운다. 한 번에 푼 지문 묶음도 어느 문제를 읽기 시작한 때를 알 수 없어 first_choice_ms는 비운다 (제안). M1의 추천과 채점에는 쓰지 않는다. 답을 낼 때 같은 요청에 함께 보내고, 모양은 #174에서 API명세서에 적는다 (제안). "화면을 본 시간"은 따로 두지 않는다. elapsed_ms가 이미 화면을 벗어난 동안 멈춰 거의 같은 값이다 (제안. #195의 B1에서 바뀐 것이라 최은정이 확인 ❓).
-- `study_item`의 type_id_at, difficulty_at, concept_id_at은 **낼 당시의** 유형, 난이도, 개념이다. 나중에 문제를 고쳐도 바꾸지 않는다. `answer`의 choice_trap_at은 채점할 때 고른 보기의 오개념 코드이고, taxonomy_version은 그때 쓴 개념·오개념 분류의 버전이다. 분류가 없으면 비운다. 이 칸들과 pick_reason은 힌트가 되므로 답을 내기 전 응답에 넣지 않는다 (개발규칙 1-1). pick_reason은 그 문제를 고른 이유, `study_set.rule_version`은 문제를 고른 규칙의 버전이다. 이 규칙을 바꾸면 버전도 바꾼다.
+- `answer`의 first_choice(처음 고른 보기), change_count(바꾼 횟수), first_choice_ms(처음 고를 때까지의 시간)는 #195의 B1이다. **모르면 비우고 0으로 적지 않는다.** change_count의 0은 한 번도 바꾸지 않았다는 뜻이다. 이어 푼 지문 묶음과 다시 로그인해 되살린 문제는 앞의 과정을 모르므로 세 칸을 모두 비운다. 한 번에 푼 지문 묶음도 어느 문제를 읽기 시작한 때를 알 수 없어 first_choice_ms는 비운다 (제안). M1의 추천과 채점에는 쓰지 않는다. 답을 낼 때 같은 요청에 함께 보내고, 모양은 #174에서 API명세서에 적는다 (제안). "화면을 본 시간"은 따로 두지 않는다. elapsed_ms가 이미 화면을 벗어난 동안 멈춰 거의 같은 값이다 (PM, 2026-12-31, [PR #216의 댓글](https://github.com/Team-Crewdy-READY/Crewdy-docs/pull/216#issuecomment-8247907113). #195의 B1에서 바뀜).
+- `study_item`의 type_id_at, difficulty_at, concept_id_at은 **낼 당시의** 유형, 난이도, 개념이다. 나중에 문제를 고쳐도 바꾸지 않는다. `answer`의 choice_trap_at은 채점할 때 고른 보기의 오개념 코드이고, taxonomy_version은 **choice_trap_at에 쓴** 오개념 분류의 버전이다. concept_id_at은 세트를 만들 때 남겨 때가 다르므로 이 버전으로 읽지 않는다. 분류가 없으면 비운다. 이 칸들과 pick_reason은 힌트가 되므로 답을 내기 전 응답에 넣지 않는다 (개발규칙 1-1). pick_reason은 그 문제를 고른 이유, `study_set.rule_version`은 문제를 고른 규칙의 버전이다. 이 규칙을 바꾸면 버전도 바꾼다.
 - `group_draft`는 지문 묶음의 답을 채점하기 전에 잠시 두는 표다. choices_json에는 세트 문제마다 고른 답을, elapsed_ms에는 지금까지 걸린 시간을 둔다. 두 기기에서 열어도 시간이 두 번 더해지지 않게, 서버가 더하지 않고 화면이 보낸 합계로 덮어쓴다. 첫 풀이를 저장하는 트랜잭션에서 함께 지운다. 저장할 때는 세트 행을 잠그고, 이미 채점했거나 날짜가 지난 세트면 저장하지 않는다. 그러지 않으면 늦게 온 요청이 지운 줄을 다시 만든다 (제안). 날짜가 지난 세트의 것은 모두 다음 날 안에 지운다 (제안). ❓ 저장하고 불러오는 API(돌려줄 때 채점한 답의 `choice`와 이름이 겹치지 않게)와 오늘 안에만 이어 풀 수 있다는 안내는 #174에서 정한다.
 - `word_item`의 question_kind는 `MEANING`(뜻 고르기), `BLANK`(예문 빈칸), `LISTENING`(듣고 고르기)이다. 소리가 안 나와 뜻 고르기로 바꾸면 question_kind를 `MEANING`으로 고치고 switched_to_meaning을 참으로 적은 뒤 채점한다 (D-104, D03). ❓ 화면이 바꾼 것을 알리는 방법은 #177에서 정한다. next_review_on(제안)은 답을 낸 뒤 정해진 다음 복습일이고, 같은 요청이 다시 오면 처음 결과를 주는 데 쓴다. choice가 있는데 비어 있으면 복습이 끝난 것이다.
 - `word_item.answer`는 문제를 만들 때 정한 정답 기호다. 예문 빈칸의 정답은 단어의 원래 모양과 다를 수 있고, 나중에 뜻을 고쳐도 그때의 정답으로 채점해야 한다. 답을 내기 전 응답에 넣지 않는다.
@@ -365,9 +365,10 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 표 | 칸 | FK | UK |
 | --- | --- | --- | --- |
-| `ai_report` | id, account_id, kind, target_id, report_date, status, fixed_text_json, result_json, fail_reason, goal_changed_at_snapshot, consented_at_snapshot, model, token_count, latency_ms, created_at | account_id → account. target_id는 걸지 않음 | (kind, target_id) |
+| `ai_report` | id, account_id, kind, target_id, report_date, status, fixed_text_json, result_json, fail_reason, goal_changed_at_snapshot, consented_at_snapshot, model, input_token_count, output_token_count, latency_ms, created_at | account_id → account. target_id는 걸지 않음 | (kind, target_id) |
 
 - goal_changed_at_snapshot(제안)은 부탁할 때의 `learning_goal.updated_at`이다. 목표 점수와 시험일은 저장하지 않는다. 결과를 저장하기 전에 목표나 동의가 바뀌었는지 볼 때만 쓴다.
+- input_token_count는 AI에 넣은 토큰, output_token_count는 AI가 낸 토큰의 수다. 둘의 값이 달라 한 칸에 더하면 한 사람당 비용(D04)을 계산할 수 없다 (제안).
 
 ## 3. 테이블 정의
 
@@ -396,10 +397,11 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 값 | 타입 | 까닭 |
 | --- | --- | --- |
-| id, 다른 표를 가리키는 번호, `*_by` | `BIGINT`. id는 `AUTO_INCREMENT` | 지운 번호를 다시 쓰지 않는다 (D-109) |
+| id, 다른 표를 가리키는 번호, `*_by`, concept_id, concept_id_at | `BIGINT`. id는 `AUTO_INCREMENT` | 지운 번호를 다시 쓰지 않는다 (D-109). 개념 목록의 표는 아직 없지만 다른 번호와 같은 타입으로 둔다. `study_set.picked_by`는 `RULE` 같은 정해진 값이라 번호가 아니다 |
 | 시각 | `DATETIME(6)` UTC | 개발규칙 4장 |
 | 날짜 | `DATE`. 한국 날짜 | D-009 |
-| 수, 순번, 밀리초, 단계, 수준, 난이도, 파트 | `INT` | 작은 타입과 섞으면 Entity와 어긋나기 쉽다 |
+| 수, 순번, 단계, 수준, 난이도, 파트 | `INT` | 작은 타입과 섞으면 Entity와 어긋나기 쉽다 |
+| 밀리초(`*_ms`) | `BIGINT` | 내부 인터페이스의 `elapsedMs`가 `Long`이다 |
 | 참/거짓 | `BOOLEAN` | |
 | 정해진 값(상태, 종류, 원인, 고른 답, `study_item.pick_reason`) | `VARCHAR(30)` | DB의 `ENUM`은 값을 더할 때마다 표를 고쳐야 한다. 값은 서버가 검사한다 |
 | `study_set.pick_reason`, `focus_types`, `choices`, `*_json` | `JSON` | |
@@ -422,24 +424,27 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | content_hash · attempt_id | `CHAR(64)` · `CHAR(36)` |
 | 문장, 해설, 해석, 지문, 대본, 예문, 개념 자료의 본문, 왜 답이 아닌지, 바꾸기 전과 뒤 | `TEXT` |
 
+길이를 넘은 값은 저장하기 전에 서버가 400 `INVALID_INPUT`으로 막는다 (제안). 막지 않으면 DB 오류가 500으로 나간다.
+
 **비울 수 있는 칸.** 여기 없는 칸은 비울 수 없다.
 
 | 표 | 칸 |
 | --- | --- |
 | `account` | password_hash, consented_at, consent_version, ai_consented_at, last_active_on, deletion_notified_at. 동의의 두 칸은 개발팀이 만드는 관리자 계정 때문이다 |
 | `ai_consent_log` · `learning_goal` | consent_version · target_score, exam_date, daily_count |
-| 기록 표 | `*_by`, processed_note, reason_kind, `content_status_log`의 reason(고친 문제로 바꿀 때는 받지 않는다, API명세서 8장), 바꾸기 전과 뒤의 값, `content_status_log`의 question_id·word_id·lesson_id |
+| `role_change_log`, `account_view_log`, `withdrawal_log`, `import_file`, `question_edit_log`, `content_status_log` | `*_by`, processed_note, reason_kind, `content_status_log`의 reason(고친 문제로 바꿀 때는 받지 않는다, API명세서 8장), 바꾸기 전과 뒤의 값, `content_status_log`의 question_id·word_id·lesson_id |
 | `question_type` · `question_group` | type_group_id · script, translation |
 | `question` | group_id, group_order, concept_id, body, translation, replaced_by_id, import_file_id, reviewed_by, reviewed_at. body는 Part 1·2에 화면의 문장이 없어서다 |
-| `question_choice` | body(Part 1·2의 보기는 소리로만 나온다), wrong_reason |
+| `question_choice` | wrong_reason. body는 Part 1·2에도 채운다. 푼 뒤에 보여 주기 때문이다 (기획안 5-13, 6장). Part 2는 보기가 세 줄이다 |
 | `word`, `lesson` · `word_meaning` | import_file_id, `word`의 difficulty(없으면 등록한 순서로 낸다, 기획안 5-6) · example, example_meaning |
 | `question_report` | reporter_account_id, result, closed_by, closed_at |
 | `study_set` · `study_item` | free_part, free_type_id, pick_reason, rule_version · pick_reason, concept_id_at |
+| `group_draft` | elapsed_ms. 모르면 비운다 (D03) |
 | `answer` | elapsed_ms, cause, first_choice, change_count, first_choice_ms, choice_trap_at, taxonomy_version |
 | `review`, `word_review` | next_review_on |
 | `review_answer`, `early_practice` | elapsed_ms |
 | `word_item` | choice, is_correct, elapsed_ms, answered_at, next_review_on |
-| `ai_report` | result_json, fail_reason, goal_changed_at_snapshot, consented_at_snapshot, model, token_count, latency_ms |
+| `ai_report` | result_json, fail_reason, goal_changed_at_snapshot, consented_at_snapshot, model, input_token_count, output_token_count, latency_ms |
 
 **글자를 비교하는 방식**
 
@@ -451,12 +456,12 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 **인덱스.** UNIQUE와 외래키의 인덱스에 넷을 더한다: `answer`(account_id, answered_at), `review`(account_id, next_review_on), `word_review`(account_id, next_review_on), `ai_report`(account_id, kind, report_date).
 
-**지우는 방법.** 외래키에 `ON DELETE`를 걸지 않는다. 탈퇴는 영역마다 자기 표를 지우고(이벤트스토밍 13장), 빠뜨린 표가 있으면 DB가 막아 바로 드러난다. 세션 표만 Spring Session의 원본대로 `CASCADE`다. 한 영역 안에서는 가리키는 쪽을 먼저 지운다.
+**지우는 방법.** 외래키에 `ON DELETE`를 걸지 않는다. 탈퇴는 영역마다 자기 표를 지운다(이벤트스토밍 13장). `account`에 외래키가 있는 표를 빠뜨리면 DB가 막아 바로 드러난다. **`SPRING_SESSION`과 `email_code`는 외래키가 없어 빠뜨려도 오류가 나지 않는다.** 그래서 코드로 지우고 테스트로 확인한다. 세션 표만 Spring Session의 원본대로 `CASCADE`다. 한 영역 안에서는 가리키는 쪽을 먼저 지운다.
 
 1. `answer_cause` → `answer`, `group_draft`, `today_review`, `review_answer`, `early_practice` → `review`, `study_item` → `study_set`, `learner_level`
 2. `word_item` → `word_set`, `word_review`
 3. `study_plan`, `weekly_result`, `ai_report`. `question_report`는 알린 계정만 비운다
-4. `ai_consent_log`, `social_account`, `learning_goal` → `account`
+4. `ai_consent_log`, `social_account`, `learning_goal`, 그 이메일의 `email_code`, 그 계정 번호의 모든 `SPRING_SESSION`(딸린 값은 `CASCADE`로 함께 지워진다) → `account`. 이메일을 알아야 `email_code`를 찾으므로 `account`를 마지막에 지운다
 
 **잠그는 순서.** 계정 → 세트 → 수준이다. 답 제출은 세트부터 잠근다 (D-038, 이벤트스토밍 12장). 탈퇴는 계정부터 잠근다 (제안). 답 제출이 계정을 직접 잠그지 않아도, 풀이를 넣을 때 외래키 때문에 계정 행에 공유 잠금이 걸린다. 그래서 탈퇴와 겹치면 한쪽이 실패할 수 있고, 실패한 쪽은 모두 되돌린다 (제안). 표를 쓰는 책임은 이벤트스토밍 9장에 있다.
 
@@ -478,6 +483,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-31 | 탈퇴할 때 외래키가 없는 세션과 인증번호도 코드로 지운다고 적음. 밀리초를 `BIGINT`로 바꾸고, 개념 번호의 타입과 분류 버전의 뜻을 적고, 토큰 수를 넣은 것과 나온 것으로 나눔. 보기의 글은 비울 수 없게, 묶음의 걸린 시간은 비울 수 있게 바꾸고, 길이를 넘은 값을 막는 것을 적음. 화면을 본 시간을 빼는 것이 확정됨 (PM) | #166 |
 | 2026-12-31 | 물리 ERD(타입, 길이, 비울 수 있는 칸, 글자 비교, 인덱스, 지우는 방법)를 3-1에 적음. 채점할 때의 개념과 오개념 코드, 단어 문제의 정답 기호, 가입한 때를 더하고, 화면을 본 시간을 빼고, 리뷰에서 나온 규칙을 적고, 동의를 끌 때 문구 버전을 비움 | #166 |
 | 2026-12-31 | 첫 마이그레이션에 넣을 표와 칸을 더함: `group_draft`, `ai_consent_log`, `email_send_count`, 세션 표, `passage`와 `media`의 칸, 답을 고르는 과정, 낼 당시의 유형과 난이도, 규칙 버전, 단어 문제의 종류와 답을 낸 시각, 개념 번호. `ai_report`에는 목표 점수 대신 목표를 바꾼 시각만 둠 | #166 |
 | 2026-12-31 | 관리자가 한 일의 번호를 외래키 없이 둘 때 코드에서 지킬 네 가지를 적음 (D-109) | #166 |
