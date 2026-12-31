@@ -177,7 +177,7 @@
 
 | API | 로그인 안 함 | 학습자 | 콘텐츠 관리자 | 운영 관리자 | 404가 나는 때 |
 | --- | --- | --- | --- | --- | --- |
-| `POST /api/auth/email-codes` · `signup` · `login` · `password-resets`, `PUT /api/auth/password-resets` | O | O | O | O | - |
+| `GET /api/auth/consent`, `POST /api/auth/email-codes` · `signup` · `login` · `password-resets`, `PUT /api/auth/password-resets` | O | O | O | O | - |
 | `POST /api/auth/logout`, `GET /api/me`, `PUT /api/me/password` | 401 | O | O | O | - |
 | `PUT /api/me/goal` · `ai-consent`, `DELETE /api/me` | 401 | O | 403 | 403 | - |
 | `GET /api/me/plan` · `progress` · `analysis` | 401 | 본인 것 | 403 | 403 | - |
@@ -206,7 +206,41 @@
 
 ## 2. 가입·로그인
 
-`POST /api/auth/email-codes` → 204. 요청은 `{ "email": "…" }`. 이미 가입한 이메일이어도 응답은 같다. 화면은 `Date` 헤더에 유효 시간 10분과 다시 받기 1분을 더해 남은 시간을 보이고, 마지막에 받은 번호만 쓸 수 있다고 알린다 (D-097).
+`GET /api/auth/consent` → 200. 지금 쓰는 동의의 글과 버전이다. 로그인하지 않아도 부른다. 단계 M1, 요구 FR-ACC-001 (PM, 2026-12-31, #171).
+
+```json
+{
+  "version": "2026-12-v1",
+  "items": [
+    {
+      "code": "PRIVACY",
+      "required": true,
+      "label": "[필수] 개인정보 수집과 이용에 동의해요",
+      "description": null,
+      "detail": [
+        { "kind": "TEXT", "text": "학습 서비스를 드리려고 아래 정보를 모아요." },
+        { "kind": "TABLE", "headers": ["모으는 정보", "쓰는 곳", "보관하는 기간"], "rows": [["목표 점수, 시험일, 하루 문제 수", "학습 계획", "탈퇴할 때까지"]] },
+        { "kind": "LIST", "items": [ { "text": "내 풀이는 나만 볼 수 있어요. 관리자도 한 사람의 풀이는 보지 않아요.", "items": [] } ] }
+      ]
+    },
+    { "code": "AGE_18", "required": true, "label": "[필수] 만 18세 이상이에요", "description": "생일은 묻지 않아요. 만 18세가 되지 않았다면 가입할 수 없어요.", "detail": null },
+    {
+      "code": "AI_ANALYSIS",
+      "required": false,
+      "label": "[선택] AI가 내 학습 결과를 분석하는 데 동의해요",
+      "description": "동의하지 않아도 모든 문제를 풀 수 있고, 기본 분석을 보여 드려요. 내 정보에서 언제든 바꿀 수 있어요.",
+      "detail": [ { "kind": "TEXT", "text": "약한 부분을 글로 설명해 드리려고 아래 값을 Google의 AI(Gemini)에 보내요." } ]
+    }
+  ]
+}
+```
+
+- 위의 `detail`은 일부만 적은 것이다. 글의 원본은 [동의 문구](../02-planning/동의_문구.md)이고 글자까지 같아야 한다. `version`은 `consentVersion`으로 보내는 값이다. 글을 고치면 버전도 바꾼다.
+- `items`는 화면에 보일 순서다. `label`은 체크 옆의 글, `description`은 그 아래의 글, `detail`은 [자세히 보기]의 글이다. 없으면 `null`이다.
+- `detail`은 `TEXT`, `LIST`, `TABLE`을 보일 순서대로 준다 (제안). `LIST`의 줄마다 `items`에 딸린 줄을 글자 목록으로 넣고, 없으면 빈 배열이다. HTML을 주지 않고 화면은 글자로만 그린다.
+- 화면은 글을 따로 갖고 있지 않는다. 버전이 달라 400을 받으면 이 API를 다시 부른다.
+
+`POST /api/auth/email-codes` → 204. 요청은 `{ "email": "…", "consentVersion": "2026-12-v1" }`. `consentVersion`이 없거나 지금 버전과 다르면 400 `INVALID_INPUT`이고 `fields`에 `consentVersion`을 넣는다. 번호를 보내지 않고 횟수도 세지 않는다. 이 답도 가입한 이메일인지와 상관없이 같다. 동의한 버전과 시각은 여기서 남기지 않고 가입할 때 남긴다. 이미 가입한 이메일이어도 응답은 같다. 화면은 `Date` 헤더에 유효 시간 10분과 다시 받기 1분을 더해 남은 시간을 보이고, 마지막에 받은 번호만 쓸 수 있다고 알린다 (D-097).
 
 `POST /api/auth/signup` → 201, 로그인된 상태가 되고 응답은 `GET /api/me`와 같다.
 
@@ -214,7 +248,7 @@
 { "name": "김토익", "email": "learner@example.com", "password": "…", "emailCode": "123456", "consentVersion": "2026-12-v1", "aiConsent": true }
 ```
 
-동의 문구에는 만 18세 이상이라는 확인이 들어 있다. 화면은 체크해야만 이 요청을 보낼 수 있게 한다 (D-021). `consentVersion`이 서버의 현재 문구 버전과 다르면 400 `INVALID_INPUT`.
+동의 문구에는 만 18세 이상이라는 확인이 들어 있다. 화면은 체크해야만 이 요청을 보낼 수 있게 한다 (D-021). `consentVersion`이 서버의 현재 문구 버전과 다르면 400 `INVALID_INPUT`이고 `fields`에 `consentVersion`을 넣는다. 이때 인증번호는 쓰지 않은 것으로 둔다 (D-099).
 
 `POST /api/auth/login` → 200, 응답은 `GET /api/me`와 같다. 요청은 `email`, `password`.
 
@@ -874,6 +908,7 @@
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
 | 2026-12-31 | 자유 학습의 한도에 닿았을 때의 응답(429 `FREE_STUDY_LIMIT_REACHED`)을 정함 | #163 |
+| 2026-12-31 | 동의의 글과 버전을 주는 `GET /api/auth/consent`를 더하고, 가입할 인증번호를 청할 때 `consentVersion`을 받음 | #171 |
 | 2026-12-31 | 채점할 때 붙이지 않는 원인을 적음 (D-108) | #195 |
 | 2026-12-31 | 첫 진단을 Part 5로 고치고 M1에 더 적을 값을 적음 (D-102, D-103) | #191 |
 | 2026-12-31 | 인증번호의 남은 시간, 응답을 기다리는 시간, 실패를 따로 세는 것, 적용일을 적음 (D-097, D-098, D-100) | #188 |
