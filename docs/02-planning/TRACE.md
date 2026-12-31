@@ -43,8 +43,8 @@
 | FR-ACC-002 로그인·로그아웃 | M1 | `/login`, `/me`(로그아웃) | `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me` | `account`, `social_account` (D-093) | 3-3 | - |
 | FR-ACC-003 목표 설정 | M0 M1 | `/goal` | `PUT /api/me/goal`, `GET /api/me` | `learning_goal` | 3-1 #1~9 | `GoalPage`, `goal` |
 | FR-ACC-004 비밀번호 변경·재설정 | M1 | `/password`, `/password/reset` | `PUT /api/me/password` (D-087), `POST /api/auth/password-resets`, `PUT /api/auth/password-resets` | `account`, `email_code` | 3-3 | - |
-| FR-ACC-006 이메일 확인 | M1 | `/signup` | `POST /api/auth/email-codes` | `email_code` | 3-3 | - |
-| FR-ACC-007 AI 분석 동의 | M1 | `/signup`, `/goal`, `/me` | `PUT /api/me/ai-consent` | `account` | 3-3 | - |
+| FR-ACC-006 이메일 확인 | M1 | `/signup` | `POST /api/auth/email-codes` | `email_code`, `email_send_count` | 3-3 | - |
+| FR-ACC-007 AI 분석 동의 | M1 | `/signup`, `/goal`, `/me` | `PUT /api/me/ai-consent` | `account`, `ai_consent_log` | 3-3 | - |
 | FR-ACC-008 탈퇴 | M1 | `/me` | `DELETE /api/me` (D-087) | 계정의 모든 표, `withdrawal_log` | 3-3 | - |
 | FR-ACC-009 계정 운영 | M2 | `/admin/accounts` (D-087) | M2에 정함 | `role_change_log`, `account_view_log` | 3-3 | - |
 | FR-ACC-010 내 정보와 문의 | M1 | `/me`, `/login` (문의할 곳) | `GET /api/me`. 나머지는 FR-ACC-003, FR-ACC-004, FR-ACC-007, FR-ACC-008의 API | `account`, `learning_goal` (읽기만) | 3-3 | - |
@@ -81,7 +81,7 @@
 | FR-LRN-011 개념 자료 보기 | M0 칸만, M1 | `/`, `/lessons` (M1) | `GET /api/lessons/today`, `GET /api/lessons/{lessonId}` (M1) | `lesson` (읽기만) | 3-1 #18~19 | `HomePage`, `analysis` |
 | FR-LRN-012 예상 점수 | M0 M1 안내, M2 | `/progress` | `GET /api/me/progress` | 없음 (M2에 정함) | 3-1 #37 | `ProgressPage`, `progress` |
 | FR-LRN-013 LC 풀이 | M1 준비 (D-102), M2 | `/study/free` | `GET /api/media/{mediaId}`, 나머지는 #174에서 정함 | `question_group`, `media` | 3-3 | - |
-| FR-LRN-014 Part 6·7 풀이 | M1 (D-102) | `/study/free` | #174에서 정함 | `question_group`, `passage` | 3-3 | - |
+| FR-LRN-014 Part 6·7 풀이 | M1 (D-102) | `/study/free` | #174에서 정함 | `question_group`, `passage`, `group_draft` | 3-3 | - |
 | FR-LRN-015 푼 문제 다시 보기 | M1 | `/progress`에서 `/answers`로 | `GET /api/answers`, `GET /api/answers/{answerId}` | `answer`, `question` (읽기만) | 3-2 #26 | - |
 | FR-LRN-016 실제 성적 입력 | M2 | `/me` (D-087) | `PUT /api/me/official-scores/{examDate}` (값은 M2에 정함) | `official_score` | 없음 (M2) | - |
 | FR-LRN-017 자유 학습 | M1 | `/study/free` | `POST /api/study/free` | `study_set`, `study_item` | 3-4 | - |
@@ -140,6 +140,7 @@ M2 기능(FR-LRN-016, FR-AI-005)에 인수 조건이 없는 것은 요구사항�
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-31 | 메일 요청 수, AI 동의 이력, 고르던 답의 표를 더함 | #166 |
 | 2026-12-31 | 가입에 동의의 글을 주는 API를, 로그아웃에 `/me`를 더함 | #171 |
 | 2026-12-31 | Part 6·7과 LC 준비를 M1로 옮김 (D-102) | #191 |
 | 2026-12-30 | 가입과 로그인의 테이블에 `social_account`를 더함 (D-093) | #194 |
