@@ -39,10 +39,10 @@
 
 | 기능 | 단계 | 화면 | API | 테이블 | 인수 조건 | M0 테스트 |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-ACC-001 가입 | M1 | `/signup` | `GET /api/auth/consent`, `POST /api/auth/signup` | `account`, `social_account` (D-093) | 3-3 | - |
+| FR-ACC-001 가입 | M1 | `/signup` | `GET /api/auth/consent`, `POST /api/auth/signup` | `account`, `social_account` (D-093), `ai_consent_log` | 3-3 | - |
 | FR-ACC-002 로그인·로그아웃 | M1 | `/login`, `/me`(로그아웃) | `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me` | `account`, `social_account` (D-093) | 3-3 | - |
 | FR-ACC-003 목표 설정 | M0 M1 | `/goal` | `PUT /api/me/goal`, `GET /api/me` | `learning_goal` | 3-1 #1~9 | `GoalPage`, `goal` |
-| FR-ACC-004 비밀번호 변경·재설정 | M1 | `/password`, `/password/reset` | `PUT /api/me/password` (D-087), `POST /api/auth/password-resets`, `PUT /api/auth/password-resets` | `account`, `email_code` | 3-3 | - |
+| FR-ACC-004 비밀번호 변경·재설정 | M1 | `/password`, `/password/reset` | `PUT /api/me/password` (D-087), `POST /api/auth/password-resets`, `PUT /api/auth/password-resets` | `account`, `email_code`, `email_send_count` | 3-3 | - |
 | FR-ACC-006 이메일 확인 | M1 | `/signup` | `POST /api/auth/email-codes` | `email_code`, `email_send_count` | 3-3 | - |
 | FR-ACC-007 AI 분석 동의 | M1 | `/signup`, `/goal`, `/me` | `PUT /api/me/ai-consent` | `account`, `ai_consent_log` | 3-3 | - |
 | FR-ACC-008 탈퇴 | M1 | `/me` | `DELETE /api/me` (D-087) | 계정의 모든 표, `withdrawal_log` | 3-3 | - |

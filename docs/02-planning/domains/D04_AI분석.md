@@ -150,7 +150,7 @@ AI의 구성은 규칙보다 나은 것을 확인한 뒤에만 켠다. 주간 �
 
 | 테이블 | 주요 칸 | 지킬 것 |
 | --- | --- | --- |
-| `ai_report` | 계정, 종류, 대상 번호(`ANALYSIS`는 세트, `PLAN`은 계획), 날짜, 상태(`PENDING` `READY` `FALLBACK`), 정해진 문장 JSON, AI 결과 JSON(글과 구성안), 쓰지 못한 이유(여섯 가지), 부탁할 때의 목표를 바꾼 시각과 동의 시각(목표 점수는 저장하지 않음), 모델, 토큰 수, 걸린 시간, 만든 시각 | (종류, 대상 번호) UNIQUE |
+| `ai_report` | 계정, 종류, 대상 번호(`ANALYSIS`는 세트, `PLAN`은 계획), 날짜, 상태(`PENDING` `READY` `FALLBACK`), 정해진 문장 JSON, AI 결과 JSON(글과 구성안), 쓰지 못한 이유(여섯 가지), 부탁할 때의 목표를 바꾼 시각과 동의 시각(제안. 목표 점수는 저장하지 않음), 모델, 토큰 수, 걸린 시간, 만든 시각 | (종류, 대상 번호) UNIQUE |
 
 API는 `learning`에 있다: `GET /api/me/analysis`, `GET /api/me/plan` ([API 명세서](../../03-design/API명세서.md) 5·6장).
 
