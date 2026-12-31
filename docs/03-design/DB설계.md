@@ -140,7 +140,7 @@ erDiagram
 | 등록 파일 | 한 번에 올린 자료. **내용이 같은지 비교할 값과 처음 등록 결과**를 함께 기억해, 같은 파일을 다시 올리면 처음 결과를 준다 (D-052) | 콘텐츠 (제안) | [D02](../02-planning/domains/D02_콘텐츠.md)의 등록 파일 → `import_file` |
 | 문제 | 문장, 보기, 정답, 해설. 지우지 않고 숨긴다 | 콘텐츠 | `question`, `question_choice` |
 | 이어진 문제 | 정답이 틀린 옛 문제와 고친 새 문제의 관계 (D-042) | 콘텐츠 | `question`의 이어진 새 문제 |
-| 지문 묶음 | 지문이나 음원 하나를 함께 쓰는 문제들. 묶음 표는 M1에 빈 표로 만든다 (D-074) | 콘텐츠 | `question_group` (M1 빈 표), `passage`·`media` (M2) |
+| 지문 묶음 | 지문이나 음원 하나를 함께 쓰는 문제들. M1의 첫 마이그레이션에 만든다 (D-102) | 콘텐츠 | `question_group`, `passage`, `media` |
 | 단어 · 개념 자료 | 외울 단어 · 유형을 설명하는 글. 단어 하나에 뜻과 예문이 여럿일 수 있다 (기획안 5-6) | 콘텐츠 | `word`, `word_meaning` · `lesson` |
 | 고친 이력 | 공개한 문제의 해설과 해석을 누가, 언제, 왜 고쳤는지 | 콘텐츠 | [D02](../02-planning/domains/D02_콘텐츠.md)의 고친 이력 → `question_edit_log` |
 | 콘텐츠 작업 기록 | 문제, 단어, 개념 자료를 누가, 언제, 왜 숨기거나 다시 공개했는지 | 콘텐츠 | [D02](../02-planning/domains/D02_콘텐츠.md)의 콘텐츠 작업 기록 → `content_status_log` |
@@ -177,11 +177,11 @@ erDiagram
 | 고친 이력, 콘텐츠 작업 기록, 권한 기록, 조회 기록을 한곳에 둘지 나눌지. 권한 기록, 조회 기록, 탈퇴 처리 기록의 주인 | 보관 기간이 다른 기록이 섞인다 | 콘텐츠, 계정 운영, 회원·목표 |
 | 문제 오류 알리기의 주인. 학습자가 만들고 콘텐츠 관리자가 처리한다 | 쓰는 곳이 둘이 된다 | 콘텐츠, 세트·풀이·복습 |
 | 탈퇴할 때 권한 기록을 지울지 | 탈퇴와 보관 기간이 부딪친다 | 회원·목표, 계정 운영 |
-| 지문 묶음의 고르던 답(D-047, M2)과 파일럿 지표의 주 1회 합계(PRD)를 저장할 곳과 주인 | M2와 파일럿을 시작할 때 표를 다시 고친다 | 세트·풀이·복습, 집계·현황 |
+| 지문 묶음의 고르던 답(D-047, D-102로 M1)과 파일럿 지표의 주 1회 합계(PRD)를 저장할 곳과 주인 | M2와 파일럿을 시작할 때 표를 다시 고친다 | 세트·풀이·복습, 집계·현황 |
 
 ## 2. 논리 ERD
 
-> 🟡 1장의 엔티티를 표로 옮겼다. 칸과 UNIQUE는 D01~D04의 「테이블」 표를 따르고, 거기 없는 표와 칸은 **(제안)**이다. 칸 이름은 `snake_case`이고(코드컨벤션_BE), 데이터 타입, 길이, 인덱스, `ON DELETE`는 첫 마이그레이션 때 정한다 (3장). **M2 표(`passage`, `media`, `official_score`)는 넣지 않았다.** `question_group`은 M1에 빈 표로 만든다 (D-074).
+> 🟡 1장의 엔티티를 표로 옮겼다. 칸과 UNIQUE는 D01~D04의 「테이블」 표를 따르고, 거기 없는 표와 칸은 **(제안)**이다. 칸 이름은 `snake_case`이고(코드컨벤션_BE), 데이터 타입, 길이, 인덱스, `ON DELETE`는 첫 마이그레이션 때 정한다 (3장). **M2 표(`official_score`)는 넣지 않았다.** `question_group`, `passage`, `media`는 M1에 쓴다 (D-102). 두 표의 칸은 #166에서 더한다.
 
 ### 2-1. 1-5에서 정한 것
 
@@ -195,7 +195,7 @@ erDiagram
 | 6 | 기록을 한곳에 둘지, 기록의 주인 | **나눈다**: 고친 이력, 콘텐츠 작업 기록, 권한 기록, 조회 기록, 탈퇴 처리 기록이 표 하나씩. 고친 이력과 작업 기록은 콘텐츠, 권한·조회 기록은 계정 운영, 탈퇴 처리 기록은 회원·목표가 쓴다. M1에는 개발팀이 권한과 탈퇴를 처리하므로(기획안 5-8) 처리한 계정(`*_by`)을 비우고 `processed_note`에 개발팀원의 GitHub 아이디를 남긴다. 조회 기록과, 허락 상태를 고친 콘텐츠 작업 기록도 같다. 이 칸들은 개발규칙 5장의 데이터 인벤토리에 적었다 (#140). 권한·조회 기록을 누가 보는지는 D-075 | 보관 기간과 칸이 다르다 (D-049, D02). 탈퇴는 회원·목표가 묶는다 (이벤트스토밍 9·12장). 운영 관리자 계정은 M2부터 만든다 (D01) | 콘텐츠, 계정 운영, 회원·목표 |
 | 7 | 문제 오류 알리기의 주인 | **콘텐츠**. 학습은 콘텐츠의 공개 UseCase로 접수만 부탁한다 | 표와 처리 API가 D02에 있고, 의존은 학습 → 콘텐츠 한쪽뿐이다 (D-038) | 콘텐츠, 세트·풀이·복습 |
 | 8 | 탈퇴할 때 권한 기록을 지울지 | **지우지 않는다** (D-082). 계정이 지워지면 대상 계정의 번호만 남기고 권한 3년, 조회 1년이 지나면 지운다. 그래서 권한 기록과 조회 기록의 대상 계정에는 **외래키를 걸지 않는다**. 기획안 8장(탈퇴하면 한 번에 지운다)의 예외로 팀이 합의했다 | 기획안 8장(지운다)과 D-049(3년)가 부딪친다 | 회원·목표, 계정 운영 |
-| 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | **M1:** 파일럿 지표의 주 1회 합계는 M1에 저장한다. 표는 `pilot_weekly_metric`, (주, 지표)마다 한 줄이다 (D-081). 쓰는 책임은 집계·현황이다 (D-087). **M2:** 지문 묶음의 고르던 답은 양다연이 M2를 시작할 때 표를 정한다 | 기획안 10장, PRD (M1에는 주 1회 합계 저장만), D-047 | 집계·현황 (최은정, 산식은 류다연. D-088), 세트·풀이·복습 (양다연) |
+| 9 | 지문 묶음의 고르던 답, 파일럿 주 1회 합계 | **M1:** 파일럿 지표의 주 1회 합계는 M1에 저장한다. 표는 `pilot_weekly_metric`, (주, 지표)마다 한 줄이다 (D-081). 쓰는 책임은 집계·현황이다 (D-087). 지문 묶음의 고르던 답도 M1에 저장한다 (D-102). 지금까지 걸린 시간을 함께 둔다. 표는 양다연과 류다연이 #166에서 정한다 | 기획안 10장, PRD (M1에는 주 1회 합계 저장만), D-047 | 집계·현황 (최은정, 산식은 류다연. D-088), 세트·풀이·복습 (양다연) |
 
 ### 2-2. 관계 그림
 
@@ -280,7 +280,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 - `social_account`의 provider는 `GOOGLE`, `KAKAO`, `NAVER`다. 회사가 늘면 값만 더하고 칸은 더하지 않는다.
 - provider_user_id는 `VARCHAR(255)`이고 이 칸만 `ascii_bin`으로 둔다. 구글의 `sub`가 대소문자를 구분하는 ASCII 최대 255자인데([OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)), MySQL의 기본 설정은 대소문자를 같게 봐서 다른 사람을 같은 사람으로 볼 수 있다. 카카오의 번호도 문자로 담는다. ❓ 네이버 번호의 형식과 최대 길이는 첫 마이그레이션 전에 최은정이 확인한다.
-- 회사가 준 이메일과 토큰을 담는 칸은 두지 않는다. 토큰을 저장할지는 #194의 G6에서 정하고, 저장하기로 하면 그때 더한다.
+- 회사가 준 이메일과 토큰을 담는 칸은 두지 않는다. 토큰은 저장하지 않는다 (D-105).
 
 **D02 `content`**
 
@@ -291,7 +291,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `import_file` | id, kind, file_name, content_hash, row_count, uploaded_by, uploaded_at | uploaded_by → account | (kind, content_hash) |
 | `question` | id, question_no, part, group_id, group_order, type_id, body, answer, explanation, translation, difficulty, source, provider, permission_status, status, version, replaced_by_id, import_file_id, reviewed_by, reviewed_at | type_id → question_type, replaced_by_id → question, import_file_id → import_file, reviewed_by → account, group_id → question_group | (question_no), (replaced_by_id) |
 | `question_group` | id, group_no, part, script, translation | | (group_no) |
-| `question_choice` | id, question_id, label, body, wrong_reason, choice_trap | question_id → question | (question_id, label) |
+| `question_choice` | id, question_id, label, body, wrong_reason, choice_trap (목록의 값, 없으면 `UNKNOWN`. D-106) | question_id → question | (question_id, label) |
 | `word` | id, word, difficulty, provider, permission_status, status, import_file_id | import_file_id → import_file | (word) |
 | `word_meaning` | id, word_id, seq, meaning, example, example_meaning | word_id → word | (word_id, seq) |
 | `lesson` | id, part, type_id, title, body, provider, permission_status, status, import_file_id | type_id → question_type, import_file_id → import_file | (part, type_id, title) |
@@ -317,7 +317,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | `review_answer` | id, review_id, question_id, stage, round, choice, is_correct, elapsed_ms, answered_at | review_id → review, question_id → question | (review_id, round) |
 | `early_practice` | id, review_id, question_id, attempt_id, choice, is_correct, elapsed_ms, answered_at | review_id → review, question_id → question | (review_id, attempt_id) |
 | `word_set` | id, account_id, study_date | account_id → account | (account_id, study_date) |
-| `word_item` | id, word_set_id, word_id, choices, choice, is_correct, elapsed_ms | word_set_id → word_set, word_id → word | (word_set_id, word_id) |
+| `word_item` | id, word_set_id, word_id, 문제의 종류(칸 이름은 #166, D-104), choices, choice, is_correct, elapsed_ms | word_set_id → word_set, word_id → word | (word_set_id, word_id) |
 | `word_review` | id, account_id, word_id, stage, next_review_on | account_id → account, word_id → word | (account_id, word_id) |
 | `pilot_weekly_metric` | id, week_start, metric, numerator, denominator, person_count, calculated_at | | (week_start, metric) |
 
@@ -334,7 +334,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 | 도메인 | 테이블 |
 | --- | --- |
 | D01 `account` | `account`, `social_account`, `email_code`, `learning_goal`, `role_change_log`, `account_view_log`, `withdrawal_log` |
-| D02 `content` | `question`, `question_choice`, `question_group`, `passage`(M2), `media`(M2), `word`, `word_meaning`, `lesson`, `type_group`, `question_type`, `import_file`, `question_edit_log`, `content_status_log`, `question_report` |
+| D02 `content` | `question`, `question_choice`, `question_group`, `passage`, `media`, `word`, `word_meaning`, `lesson`, `type_group`, `question_type`, `import_file`, `question_edit_log`, `content_status_log`, `question_report` |
 | D03 `learning` | `study_plan`, `weekly_result`(제안), `learner_level`, `study_set`, `study_item`, `answer`, `answer_cause`, `review`, `today_review`, `review_answer`, `early_practice`, `word_set`, `word_item`, `word_review`, `pilot_weekly_metric`, `official_score`(M2) |
 | D04 `ai` | `ai_report` |
 
@@ -357,6 +357,7 @@ FK는 가리키는 표, UK는 UNIQUE다. (제안)이 붙은 표는 이름과 칸
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2026-12-31 | M1에 쓰는 묶음·지문·음원 표, 단어 문제의 종류, 보기를 고르는 이유, 토큰을 저장하지 않는 것을 적음 (D-102, D-104~D-106) | #191 |
 | 2026-12-30 | 연결된 회사 계정 표 `social_account`를 더하고 `password_hash`를 비울 수 있게 함 (D-093) | #194 |
 | 2026-12-30 | `pilot_weekly_metric`의 `metric` 값과 분모가 0인 주의 줄을 정함 (D-092) | #136 |
 | 2026-12-30 | 파일럿 지표 합계를 확인할 사람을 D-088에 맞춤 | #161 |
