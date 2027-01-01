@@ -32,7 +32,7 @@
 ### 2-2. 시연·릴리스 (develop → main)
 
 1. `ready-release-check`로 점검하고 QA가 Go/No-go를 댓글로 남긴다.
-2. 형상관리자가 `develop` → `main` PR을 연다. 제목 `chore(release): <이름>`. `Closes`는 쓰지 않는다.
+2. 형상관리자가 `develop` → `main` PR을 연다. 제목 `chore(release): <이름>`. `Closes`는 쓰지 않는다. 그 PR에 `@coderabbitai review`라고 댓글을 단다. CodeRabbit은 릴리스 PR에서만 쓰고, 지적 가운데 고칠 것은 `develop`에 먼저 고친다.
 3. 작성자가 아닌 팀원 1명의 승인을 받고, 형상관리자(부재중이면 대행자)가 **Merge commit**으로 머지한다 (D-073). `main` → `develop` 역머지는 하지 않는다.
 4. 급한 수정도 `develop`에 먼저 머지한 뒤 릴리스 PR을 연다.
 
@@ -143,6 +143,7 @@ git remote set-url origin https://github.com/Team-Crewdy-READY/Crewdy-docs.git
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2027-01-01 | CodeRabbit을 릴리스 PR에서만 쓰고 댓글로 부르는 것을 2-2장에 적음 | #79 |
 | 2026-12-31 | 충돌이 있는 PR에는 충돌을 푼 뒤에 마일스톤이 달리는 것을 적음 (1장) | #223 |
 | 2026-12-31 | 마일스톤을 PR과 다른 세 레포에도 자동으로 다는 것을 적음 (1장) | #223 |
 | 2026-12-31 | 조직과 레포의 새 이름에 맞춰 주소와 이름을 고침 (D-113) | #213 |
