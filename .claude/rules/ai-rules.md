@@ -8,10 +8,10 @@
 
 | 구분 | 대상 | 절차 |
 | --- | --- | --- |
-| **엄격** | 로그인·세션·권한, **정답 노출**(풀이 전 응답), DB 마이그레이션, 개인정보·관리자 열람, **앱이 AI에 보내는 값과 AI 판단의 검사**, `.github/`·`scripts/`·`.claude/`, **AI·승인 규칙**(`CLAUDE.md`·`CONTRIBUTING.md`·`.coderabbit.yaml`, 결정기록의 승인·AI 규칙) | 계획(파일, DB·API 영향, 테스트, 위험, 되돌리는 방법) → **사람 승인** → 구현 → 검증 → `ready-pr-review` |
+| **엄격** | 로그인·세션·권한, **정답 노출**(풀이 전 응답), DB 마이그레이션, 개인정보·관리자 열람, **앱이 AI에 보내는 값과 AI 판단의 검사**, `.github/`·`scripts/`·`deploy/`·`.claude/`, **AI·승인 규칙**(`CLAUDE.md`·`CONTRIBUTING.md`·`.coderabbit.yaml`, 결정기록의 승인·AI 규칙) | 계획(파일, DB·API 영향, 테스트, 위험, 되돌리는 방법) → **사람 승인** → 구현 → 검증 → `ready-pr-review` |
 | **일반** | 나머지 전부 | 무엇을 할지 2~3줄로 알리고 바로 구현 → 검증 |
 
-**엄격인지는 바뀐 파일과 내용으로 판정하고, 애매하면 엄격이다** (CONTRIBUTING 6-1). 위 표의 대상 가운데 지금(M0) 레포에 있는 것: `.claude/`, `.github/`, `scripts/`, `CLAUDE.md`, `CONTRIBUTING.md`, `.coderabbit.yaml`, 개발규칙 1·5장, 결정기록의 승인·AI 결정, 권한·정답 노출·개인정보·AI에 보내는 값·승인 규칙을 정하는 문서, 프론트엔드 레포의 `src/mocks/`·`src/features/*/types.ts`의 풀이 전 응답 모양.
+**엄격인지는 바뀐 파일과 내용으로 판정하고, 애매하면 엄격이다** (CONTRIBUTING 6-1). 위 표의 대상 가운데 지금(M0) 레포에 있는 것: `.claude/`, `.github/`, `scripts/`, 코드 레포의 `deploy/`, `CLAUDE.md`, `CONTRIBUTING.md`, `.coderabbit.yaml`, 개발규칙 1·5장, 결정기록의 승인·AI 결정, 권한·정답 노출·개인정보·AI에 보내는 값·승인 규칙을 정하는 문서, 프론트엔드 레포의 `src/mocks/`·`src/features/*/types.ts`의 풀이 전 응답 모양.
 
 - 둘 다 이슈 범위만 고치고 테스트를 함께 쓴다. 문서에 없는 결정이 필요하면 멈추고 ❓로 묻는다.
 - 끝나면 바꾼 파일, 테스트 결과, 남은 위험, 못 고친 것을 짧게 보고한다. 못 한 검증은 "미검증"으로 적는다 ([verification](verification.md)).
