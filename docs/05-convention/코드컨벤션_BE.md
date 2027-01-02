@@ -27,6 +27,7 @@ com.ready.toeic
 ```
 
 - **다른 도메인은 Port → Adapter → 그 도메인의 공개 UseCase로만 부른다.** 남의 Repository와 Entity를 직접 쓰지 않는다. Entity 대신 필요한 값(record)을 주고받는다.
+- **예외는 하나다.** 답 제출은 `practice`가 `account` 표의 행을 `SELECT id … FOR SHARE`로 직접 잠근다 (D-122). 세트보다 먼저 잠가야 목표를 바꾼 뒤의 세트 열기와 서로 기다리지 않는데, `practice`는 `account`를 부를 수 없다. 이 SQL은 `practice`의 `infrastructure` 한 곳에만 두고, `id` 말고 다른 칸은 읽거나 고치지 않는다.
 - `learning` 안의 세 책임끼리는 상대의 공개 UseCase를 바로 부른다. 남의 표를 읽지 않는다.
 - **다른 영역에 보이는 것은 `application/usecase/`와 `domain/event/`뿐이다.** 값(record)도 여기에 둔다. `domain/`의 enum은 밖에 내보내지 않고 공개하는 값으로 바꿔 준다. 이벤트를 받는 쪽은 `infrastructure/event/`에 둔다.
 - 인터페이스는 **밖에 공개하는 UseCase와 Port에만** 만든다. 나눈 모델의 저장소 인터페이스도 Port로 본다. 자기 Controller는 Service를 바로 부른다.
@@ -194,6 +195,7 @@ class ArchitectureTest {
 
 | 날짜 | 바꾼 내용 | 이슈 |
 | --- | --- | --- |
+| 2027-01-02 | practice가 답을 저장할 때 계정 행을 직접 잠그는 예외를 적음 | #174 |
 | 2026-12-30 | `progress`가 쓰는 표(D-081)와 API 문서를 쓰는 규칙(D-083)을 적음 | #156 |
 | 2026-12-29 | 나누지 않은 Entity와 Repository를 둘 폴더, 다른 영역에 보이는 두 폴더, 상대가 구현하는 Port, 이벤트를 받는 자리를 적고 ArchUnit 다섯 규칙이 막는 것과 테스트 코드를 적음 | #17 |
 | 2026-12-28 | 계층과 Port·Adapter, D03 안의 의존 방향, 모델을 나누는 곳, ArchUnit 검사를 D-037·D-038에 맞추고 단계 표기를 M2로 바꿈 | #19 |
